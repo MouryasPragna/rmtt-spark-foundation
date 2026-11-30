@@ -23,46 +23,6 @@
   background: var(--page-hero-overlay);
 }
 
-/* Fade (tool photographs): a softly blurred copy of the photo fills the hero; on wider screens the sharp
-   photo sits whole on the right at full hero height, masked into the blurred copy on its left, so no tool
-   is cropped. The text sits on a translucent frosted-glass panel (navy tint + backdrop blur) that keeps
-   white text above 4.5:1 contrast. Phones: the sharp photo full-bleed with the glass panel over it. */
-.photoBlur { position: absolute; inset: -40px; z-index: -3; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(28px) brightness(0.62) saturate(0.9); }
-.fade::before { background: linear-gradient(90deg, rgba(22, 36, 47, 0.35) 0%, rgba(22, 36, 47, 0) 70%); }
-.glass {
-  max-width: min(600px, 100%);
-  padding: 28px 32px;
-  border-radius: var(--radius-lg);
-  background: rgba(22, 36, 47, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 12px 32px rgba(10, 18, 26, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-}
-.glass > :global(.container) { width: 100%; padding: 0; }
-.glass > :global(.container) > :last-child { margin-bottom: 0; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass { background: rgba(22, 36, 47, 0.82); }
-}
-@media (min-width: 769px) {
-  .fade { min-height: 380px; }
-  .fade .photo {
-    left: auto;
-    right: 0;
-    width: auto;
-    max-width: 58%;
-    object-position: 100% 50%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 30%);
-  }
-  .fade .content { min-height: 380px; }
-  .glass { max-width: min(560px, 46vw); }
-}
-@media (max-width: 768px) {
-  .fade::before { background: rgba(22, 36, 47, 0.25); }
-  .glass { padding: 20px 22px; }
-}
-
 .content {
   min-height: 320px;
   display: flex;
