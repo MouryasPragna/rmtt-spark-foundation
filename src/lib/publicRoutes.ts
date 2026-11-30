@@ -1,5 +1,6 @@
 import { products } from '../data/products';
 import { categories } from '../pages/productsData';
+import { PRODUCT_REDIRECTS } from './redirects';
 
 /**
  * Every public, indexable page. The sitemap and the build-time pre-render both use
@@ -14,6 +15,6 @@ export function publicRoutes(): string[] {
       `/products/${category.id}`,
       ...category.subcategories.map(family => `/products/${category.id}/${family.id}`),
     ]),
-    ...products.filter(product => product.category !== 'pcd').map(product => `/products/${product.slug}`),
+    ...products.filter(product => product.category !== 'pcd').map(product => `/products/${product.slug}`).filter(path => !PRODUCT_REDIRECTS[path]),
   ])];
 }

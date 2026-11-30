@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrEntry = join(root, 'dist-ssr', 'entry-server.js');
-const { render, getRouteMeta, canonicalUrl, localBusinessJsonLd, publicRoutes, SITE_NAME } = await import(pathToFileURL(ssrEntry).href);
+const { render, getRouteMeta, canonicalUrl, localBusinessJsonLd, publicRoutes, PRODUCT_REDIRECTS, SITE_NAME } = await import(pathToFileURL(ssrEntry).href);
 
 const builtTemplate = readFileSync(join(dist, 'index.html'), 'utf8');
 
@@ -63,8 +63,30 @@ for (const path of routes) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
 }
+// Merged product pages: a tiny page that points search engines (canonical) and visitors (meta refresh
+// and a link) to the family page that replaced it. Static hosts can't send a real 301.
+const base = (process.env.VITE_BASE ?? '').replace(/\/$/, '') || new URL(canonicalUrl('/')).pathname.replace(/\/$/, '');
+for (const [from, to] of Object.entries(PRODUCT_REDIRECTS as Record<string, string>)) {
+  const target = attr(canonicalUrl(to));
+  const local = attr(`${base}${to}`);
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Moved to ${attr(getRouteMeta(to).title)} | ${SITE_NAME}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="${target}">
+  <meta http-equiv="refresh" content="0; url=${local}">
+</head>
+<body><p>This page has moved to <a href="${local}">${attr(getRouteMeta(to).title)}</a>.</p></body>
+</html>
+`;
+  const file = fileFor(from);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, html);
+}
 // Unknown URLs: hosts that support a custom 404 page serve this with a 404 status.
 writeFileSync(join(dist, '404.html'), page('/404', await render('/404'), { noindex: true }));
 
 rmSync(join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`prerender: wrote ${routes.length} pages and 404.html`);
+console.log(`prerender: wrote ${routes.length} pages, ${Object.keys(PRODUCT_REDIRECTS).length} redirects and 404.html`);
