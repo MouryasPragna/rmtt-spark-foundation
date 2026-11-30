@@ -1,3 +1,4 @@
+import { materialLabel } from '../lib/materials';
 import { Link } from 'react-router-dom';
 import { Settings } from 'lucide-react';
 import { products, getProductImages, type Product } from '../data/products';
@@ -18,7 +19,8 @@ export default function ProductDetail({ product }: { product: Product }) {
       <div className={styles.detailGrid}>
         <div className={styles.detailImage}><Gallery images={getProductImages(product)} icon={Settings} eager /></div>
         <div><p className={styles.catIntro}>{product.description}</p>
-          {product.applications.length > 0 && <><h2 className={`section-heading-title ${styles.subCatTitle}`}>Typical applications</h2><ul className={styles.applicationList}>{product.applications.map(application => <li key={application}>{application}</li>)}</ul></>}
+          {product.applications.length > 0 && <><h2 className={`section-heading-title ${styles.subCatTitle}`}>Applications</h2><ul className={styles.applicationList}>{product.applications.map(application => <li key={application}>{application}</li>)}</ul></>}
+          {product.materials.length > 0 && <><h2 className={`section-heading-title ${styles.subCatTitle}`}>Materials</h2><ul className={styles.applicationList}>{product.materials.map(material => <li key={material}>{materialLabel(material)}</li>)}</ul></>}
           {product.benefits?.length ? <><h2 className={`section-heading-title ${styles.subCatTitle}`}>Benefits</h2><ul className={styles.applicationList}>{product.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}</ul></> : null}
           {!!product.markings?.length && <table className={styles.specTable}><caption>Markings on the pictured tool</caption><tbody>{product.markings.map(m => <tr key={m.label}><th scope="row">{m.label}</th><td>{m.value}</td></tr>)}</tbody></table>}
           {!!product.specs?.length && <table className={styles.specTable}><caption>Specifications</caption><tbody>{product.specs.map(spec => <tr key={spec.label}><th scope="row">{spec.label}</th><td>{spec.value}</td></tr>)}</tbody></table>}

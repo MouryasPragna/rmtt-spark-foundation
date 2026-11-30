@@ -73,7 +73,7 @@ export const products: Product[] = [
               { label: 'Features', value: 'high-polished and edge-honed' },
             ],
             
-            applications: ['Slot and shoulder milling', 'Groove and chamfer milling', 'Rough and finish milling', 'High-feed milling, 3D profile milling', 'Nodular cast iron, Inconel, titanium, stainless steel, PH steels and aerospace aluminium alloys'],
+            applications: ['Slot and shoulder milling', 'Groove and chamfer milling', 'Rough and finish milling', 'High-feed milling, 3D profile milling'],
             benefits: ['Reliable milling results with a focus on cost-effectiveness and productivity', 'Application-specific milling solutions tailored to customer requirements'],
           },
 {
@@ -102,7 +102,8 @@ export const products: Product[] = [
               { label: 'Options', value: 'Special multi-step reamers' },
               { label: 'Coating', value: 'Application-specific PVD wear-resistant coating' },
             ],
-            applications: ['Grey and nodular iron, alloyed steel, stainless steel, titanium and Inconel precision bores'],
+            // Wording from the approved description and specifications above.
+            applications: ['Precision bore machining where critical bore tolerances and tight geometrical accuracy are required', 'Through and blind holes', 'Precision bores in the automotive and aerospace industries'],
             benefits: ['Very small hole tolerances — the first bore is the right bore', 'High rigidity for optimum performance', 'High surface quality and geometrical accuracy of each bore'],
           },
 {
@@ -129,7 +130,8 @@ export const products: Product[] = [
               { label: 'Coating', value: 'Application-specific PVD wear-resistant coating' },
               { label: 'Range', value: 'Standard drills and special step drills' },
             ],
-            applications: ['Grey and nodular iron, alloyed and stainless steels, PH steel, titanium and aluminium alloys'],
+            // Wording from the approved description and specifications above.
+            applications: ['Standard drilling and special multi-step drilling', 'Burnishing designs for aluminium alloy applications', 'Aerospace aluminium alloy drilling, with internal coolant supply'],
             benefits: ['Well-polished flutes for better chip flow', 'Application-matched edge honing to increase tool life'],
           },
 {
