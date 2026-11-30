@@ -1,3 +1,4 @@
+import { materialLabel } from '../lib/materials';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import styles from './Products.module.css';
 import { categories } from './productsData';
@@ -54,8 +55,10 @@ export default function FamilyPage() {
                 <aside className={styles.studioDetailSpecs} aria-label={`${product.name} specifications`}>
                   <h3 className={styles.studioSubhead}>Product range &amp; technology</h3>
                   <table className={styles.specTable}><tbody>{product.specs?.map(spec => <tr key={spec.label}><th scope="row">{spec.label}</th><td>{spec.value}</td></tr>)}</tbody></table>
-                  <h3 className={styles.studioSubhead}>Applications &amp; materials</h3>
+                  <h3 className={styles.studioSubhead}>Applications</h3>
                   <ul className={styles.applicationList}>{product.applications.map(application => <li key={application}>{application}</li>)}</ul>
+                  {product.materials.length ? <><h3 className={styles.studioSubhead}>Materials</h3>
+                  <ul className={styles.applicationList}>{product.materials.map(material => <li key={material}>{materialLabel(material)}</li>)}</ul></> : null}
                 </aside>
               </div>
             </div>
@@ -73,8 +76,10 @@ export default function FamilyPage() {
               {product.descriptionThird ? <p className={styles.catIntro}>{product.descriptionThird}</p> : null}
               <h2 className={`section-heading-title ${styles.subCatTitle}`}>Product range & technology</h2>
               <table className={styles.specTable}><tbody>{product.specs?.map(spec => <tr key={spec.label}><th scope="row">{spec.label}</th><td>{spec.value}</td></tr>)}</tbody></table>
-              <h2 className={`section-heading-title ${styles.subCatTitle}`}>Applications & materials</h2>
+              <h2 className={`section-heading-title ${styles.subCatTitle}`}>Applications</h2>
               <ul className={styles.applicationList}>{product.applications.map(application => <li key={application}>{application}</li>)}</ul>
+              {product.materials.length ? <><h2 className={`section-heading-title ${styles.subCatTitle}`}>Materials</h2>
+              <ul className={styles.applicationList}>{product.materials.map(material => <li key={material}>{materialLabel(material)}</li>)}</ul></> : null}
               {product.benefits?.length ? <><h2 className={`section-heading-title ${styles.subCatTitle}`}>Benefits</h2><ul className={styles.applicationList}>{product.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}</ul></> : null}
             </div>
           </div>) : <div className={styles.productCards}>
