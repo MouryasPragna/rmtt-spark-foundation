@@ -19,14 +19,10 @@ const processSteps = [
 export default function Technology() {
   return (
     <div className={styles.main}>
-      <PageHero image={`${import.meta.env.BASE_URL}images/hero/services-hero.webp`} alt="RIDDHI solid carbide drill and a PCD tool on a dark reflective surface" focus="70% 55%" fade>
-        <div className="container">
-          <div className="section-eyebrow">Our capabilities</div>
-          <h1 className={styles.pageTitle}>Technology & services</h1>
-          <p className={styles.pageSubtitle}>
-            The Bengaluru facility includes SAACKE grinding, VOLLMER Wire EDM and Walter Helicheck measurement equipment — supporting customers from application analysis to dispatch.
-          </p>
-        </div>
+      <PageHero image={`${import.meta.env.BASE_URL}images/hero/services-hero.webp`} alt="RIDDHI solid carbide drill and a PCD tool on a dark reflective surface" focus="75% 55%">
+        <div className="section-eyebrow">Our capabilities</div>
+        <h1>Technology & services</h1>
+        <p>The Bengaluru facility includes SAACKE grinding, VOLLMER Wire EDM and Walter Helicheck measurement equipment — supporting customers from application analysis to dispatch.</p>
       </PageHero>
 
       {/* Services — MAPAL information pattern with pending-evidence placeholders */}
