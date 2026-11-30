@@ -4,6 +4,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import styles from './Technology.module.css';
 import ZoomImage from '../components/ZoomImage';
 import ContentPending from '../components/ContentPending';
+import CaseStudies from '../components/CaseStudies';
 import { equipment } from '../data/equipment';
 import { serviceBlocks } from '../data/services';
 import { SHOW_PENDING } from '../lib/contentPending';
@@ -48,6 +49,8 @@ export default function Technology() {
           </div>
         </div>
       </section>
+
+      <CaseStudies />
 
       {/* Process */}
       <section className={styles.processSection} data-surface="dark">
