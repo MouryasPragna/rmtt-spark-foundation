@@ -6,6 +6,7 @@ import { StaticRouter } from 'react-router-dom';
 import { AppShell } from './App';
 export { getRouteMeta, canonicalUrl, localBusinessJsonLd, SITE_NAME } from './lib/routeMeta';
 export { publicRoutes } from './lib/publicRoutes';
+export { PRODUCT_REDIRECTS } from './lib/redirects';
 
 // Same basename as the browser router, so links in the pre-rendered HTML include any sub-path.
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;

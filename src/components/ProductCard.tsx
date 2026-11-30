@@ -1,3 +1,4 @@
+import { productPath } from '../lib/redirects';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Settings } from 'lucide-react';
 import type { Product } from '../data/products';
@@ -12,10 +13,10 @@ export default function ProductCard({ product, headingLevel = 3 }: { product: Pr
       {product.image ? <ZoomImage src={product.image} alt={product.name} /> : <PhotoPlaceholder icon={Settings} />}
     </div>
     <div className={styles.productBody}>
-      <Heading className={styles.productName}><Link to={`/products/${product.slug}`}>{product.name}</Link></Heading>
+      <Heading className={styles.productName}><Link to={productPath(product.slug)}>{product.name}</Link></Heading>
       <p className={styles.productDesc}>{product.description}</p>
       <div className={styles.cardActions}>
-        <Link to={`/products/${product.slug}`} className={styles.detailLink}>Tool details <ArrowRight size={14} /></Link>
+        <Link to={productPath(product.slug)} className={styles.detailLink}>Tool details <ArrowRight size={14} /></Link>
       </div>
     </div>
   </article>;

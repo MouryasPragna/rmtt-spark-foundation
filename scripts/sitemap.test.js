@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { categories } from '../src/pages/productsData';
 import { products } from '../src/data/products';
 import { siteConfig } from '../src/lib/siteConfig';
+import { PRODUCT_REDIRECTS } from '../src/lib/redirects';
 
 test('sitemap covers all current public category, family, product and published article routes', () => {
   const xml = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
@@ -11,8 +12,9 @@ test('sitemap covers all current public category, family, product and published 
   const expected = [
     '/', '/about', '/products', '/services', '/contact', '/faq', '/privacy', '/terms', '/products/pcd/pcd-tooling', '/products/pcd/pcd-technology',
     ...categories.flatMap(category => category.id === 'pcd' ? [`/products/${category.id}`] : [`/products/${category.id}`, ...category.subcategories.map(family => `/products/${category.id}/${family.id}`)]),
-    ...products.filter(product => product.category !== 'pcd').map(product => `/products/${product.slug}`),
+    ...products.filter(product => product.category !== 'pcd').map(product => `/products/${product.slug}`).filter(path => !PRODUCT_REDIRECTS[path]),
   ];
+  for (const from of Object.keys(PRODUCT_REDIRECTS)) expect(paths).not.toContain(from);
   expect(paths.sort()).toEqual([...new Set(expected)].sort());
   expect(paths).toContain('/products/solid-carbide/sc-end-mills');
   expect(paths).toContain('/products/specialized');
