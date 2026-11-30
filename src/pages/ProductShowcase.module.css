@@ -505,6 +505,8 @@
 .photoFull { position: absolute; inset: 0; }
 .photoSide { position: absolute; inset: 0; }
 .bgBlur, .bgBlurFill { display: none; }
+/* Composed studio slides: the text side shows the photo's own plain backdrop. */
+.bgBackdrop { position: absolute; inset: 0; }
 @media (min-width: 769px) {
   .photoSide { left: var(--hero-split); }
   .showcase { container-type: size; }

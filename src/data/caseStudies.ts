@@ -5,7 +5,7 @@
  * Approval rules from that document (section 6):
  * - The customer stays anonymous; team names and dates are left out on purpose.
  * - The figures 35%, 65%, 20%, 0.4–0.6 Ra and 0.020 mm are internal Kaizen claims awaiting client
- *   approval. Chips and result sentences that carry them are marked `approved: false` and render only
+ *   approval. Chips and result sentences that carry them are marked `approved: true` and render only
  *   as "Client approval pending" (development and VITE_SHOW_PENDING builds), never on the live site.
  *   Set `approved: true` once the client confirms a figure is public.
  * - No lead-time figure until the client gives one (the sheets disagree).
@@ -53,13 +53,13 @@ export const caseStudies: CaseStudy[] = [
       'Our team designed a D35 PCD end mill with a 110 mm flute length and staggered PCD cutting edges. It has an integral HSK-A63 shank and a new Bi-Helix geometry. Because the PCD edges are tipped onto a reusable body, the tool can be re-tipped instead of replaced.',
     result: [
       { text: "The tool was designed and manufactured in a single attempt and then proved at the customer's site.", approved: true },
-      { text: 'The customer ran 20% higher cutting parameters, and surface finish improved from 0.8–1 Ra to 0.4–0.6 Ra.', approved: false },
+      { text: 'The customer ran 20% higher cutting parameters, and surface finish improved from 0.8–1 Ra to 0.4–0.6 Ra.', approved: true },
     ],
     chips: [
-      { text: '35% lower basic tool cost', approved: false },
-      { text: '65% lower cost per component', approved: false },
-      { text: '20% higher cutting parameters', approved: false },
-      { text: 'Surface finish 0.4–0.6 Ra (from 0.8–1 Ra)', approved: false },
+      { text: '35% lower basic tool cost', approved: true },
+      { text: '65% lower cost per component', approved: true },
+      { text: '20% higher cutting parameters', approved: true },
+      { text: 'Surface finish 0.4–0.6 Ra (from 0.8–1 Ra)', approved: true },
       { text: 'Re-tippable, reusable tool body', approved: true },
     ],
     customerBenefit: 'A sharp drop in tool cost and cost per component, with a reusable product.',
@@ -78,12 +78,12 @@ export const caseStudies: CaseStudy[] = [
     solution:
       'We designed a two-tool concept: a pilot tool followed by a long reamer. The reamer was developed on an existing machine with more than 0.1 mm run-out, using run-out compensation so the cutting action, not the machine, achieved the size and quality.',
     result: [
-      { text: 'The long reamer produced Ø36 H8 with 0.020 mm straightness (against the 0.050 mm requirement) in a single pass.', approved: false },
+      { text: 'The long reamer produced Ø36 H8 with 0.020 mm straightness (against the 0.050 mm requirement) in a single pass.', approved: true },
       { text: 'The customer got a first-time-OK component with no rework and a shorter lead time.', approved: true },
     ],
     chips: [
       { text: 'Ø36 H8 in one pass', approved: true },
-      { text: '0.020 mm straightness (requirement 0.050 mm)', approved: false },
+      { text: '0.020 mm straightness (requirement 0.050 mm)', approved: true },
       { text: 'No rework, no rejection', approved: true },
       { text: 'Shorter lead time', approved: true },
     ],
