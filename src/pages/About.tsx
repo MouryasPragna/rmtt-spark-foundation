@@ -87,7 +87,7 @@ export default function About() {
   const [facilityPhotoUnavailable, setFacilityPhotoUnavailable] = useState(false);
   return (
     <div className={styles.main}>
-      <PageHero image={`${import.meta.env.BASE_URL}images/hero/about-hero.webp`} alt="An RMTT engineer setting up a cylindrical grinding machine on the Bengaluru shop floor" focus="50% 62%">
+      <PageHero image={`${import.meta.env.BASE_URL}images/hero/about-hero.webp`} alt="An RMTT engineer setting up a cylindrical grinding machine on the Bengaluru shop floor" focus="50% 16%">
         <div className="section-eyebrow">Who we are</div>
         <h1>Precision cutting tool manufacturer in Bengaluru</h1>
         <p className={styles.heroTagline}>Transforming raw materials into finer tools</p>
