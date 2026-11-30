@@ -123,9 +123,14 @@
   pointer-events: all;
 }
 
-.textShow {
-  animation: fadeUp 0.55s ease-out forwards;
+/* A new slide's text enters piece by piece: label, title, text, tag, then the button, 70ms apart. */
+.textShow > * {
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+.textShow > :nth-child(2) { animation-delay: 70ms; }
+.textShow > :nth-child(3) { animation-delay: 140ms; }
+.textShow > :nth-child(4) { animation-delay: 210ms; }
+.textShow > :nth-child(5) { animation-delay: 280ms; }
 
 .textHide {
   animation: fadeDown 0.25s ease-in forwards;
@@ -324,7 +329,7 @@
 /* ── REDUCED MOTION ── */
 @media (prefers-reduced-motion: reduce) {
   .bgImg { animation: none; }
-  .textShow, .textHide { animation: none; opacity: 1; transform: none; }
+  .textShow, .textHide, .textShow > * { animation: none; opacity: 1; transform: none; }
   .bgEnterNext, .bgEnterPrev { animation: none; }
 }
 /* Preserve the small dot graphic inside a generously sized hit area. */

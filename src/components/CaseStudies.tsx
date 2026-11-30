@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Camera } from 'lucide-react';
 import ContentPending from './ContentPending';
 import PhotoPlaceholder from './PhotoPlaceholder';
+import CountUpText from './CountUpText';
 import { caseStudies, caseStudiesSection, type CasePhoto } from '../data/caseStudies';
 import { SHOW_PENDING } from '../lib/contentPending';
 import styles from './CaseStudies.module.css';
@@ -55,7 +56,7 @@ export default function CaseStudies() {
                   </dl>
                   {chips.length > 0 && (
                     <ul className={styles.chips} aria-label="Results">
-                      {chips.map(chip => <li key={chip.text}>{chip.text}</li>)}
+                      {chips.map(chip => <li key={chip.text}><CountUpText text={chip.text} count={chip.count} /></li>)}
                     </ul>
                   )}
                   {pendingFigures && (

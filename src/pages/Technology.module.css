@@ -399,3 +399,8 @@
 
 /* Centred band: keep the capped paragraph centred. */
 :global(#main-content) .ctaSection p { margin-inline: auto; }
+
+/* Scroll motion: each equipment card's check marks draw in as the card reveals. */
+:global(html.js) .machinesGrid[data-reveal-group="hidden"] .specIcon :is(path, polyline) { stroke-dasharray: 24; stroke-dashoffset: 24; }
+:global(html.js) .machinesGrid[data-reveal-group="in"] .specIcon :is(path, polyline) { stroke-dasharray: 24; stroke-dashoffset: 0; transition: stroke-dashoffset 0.45s ease 0.35s; }
+@media (prefers-reduced-motion: reduce) { .specIcon :is(path, polyline) { transition: none !important; } }
