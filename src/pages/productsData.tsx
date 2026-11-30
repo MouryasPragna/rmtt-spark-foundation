@@ -4,7 +4,7 @@ import { rangePhotos } from '../data/rangePhotos';
 import pcdOverview from '../assets/home-pcd-boring.webp.asset.json';
 import solidCarbideReamers from '../assets/solid-carbide-reamers-range.webp.asset.json';
 import specializedOverview from '../assets/brazed-tool-8.webp.asset.json';
-import solidCarbideHero from '../assets/sc-hero-tools.webp';
+import solidCarbideHero from '../assets/sc-hero-group.webp';
 import scEndMillsCard from '../assets/sc-end-mills-group-card.webp';
 import scReamersCard from '../assets/sc-reamers-group-card.webp';
 import scDrillsCard from '../assets/sc-drills-group-card.webp';
@@ -97,10 +97,8 @@ export const categories: Category[] = [
     imageAlt: rangePhotos['solid-carbide'].alt,
     imageBackdrop: rangePhotos['solid-carbide'].backdrop,
     heroImage: solidCarbideHero,
-    heroAlt: 'Four RIDDHI solid carbide tools: a coated tapered ball-nose end mill, a step tool, a multi-flute end mill and a coated T-slot cutter',
+    heroAlt: 'The RIDDHI solid carbide range: end mills, reamers, drills, step drills and special form tools',
     studio: true,
-    // The client studio photo's own flat near-white backdrop.
-    studioBackdrop: '#FAFAFA',
     features: [
       'End mill diameters from 2 to 32 mm',
       '2, 3, 4, 5 and 6-flute options',

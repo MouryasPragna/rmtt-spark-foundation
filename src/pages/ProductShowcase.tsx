@@ -40,11 +40,9 @@ const slides: Slide[] = [
   },
   {
     id: 'solid-carbide-drills',
-    // Client studio photo (Nov 2026), the four tools moved closer for the slide's 1.2:1 photo area with
-    // their tips inside the safe zone; the text side shows the photo's own plain backdrop.
-    ratio: 1296 / 1080,
-    focus: '50% 50%',
-    backdrop: '#FAFAFA',
+    // Close-up from the client's Nov 2026 solid carbide studio photo, re-set on the same grey studio
+    // gradient as the PCD and Brazed slides (16:9, blurred continuation behind the text).
+    focus: '50% 45%',
     image: `${import.meta.env.BASE_URL}images/hero/sc-tools.webp`,
     mobileImage: `${import.meta.env.BASE_URL}images/hero/sc-tools-mobile.webp`,
     imageAlt: 'Four RIDDHI solid carbide tools: a coated tapered ball-nose end mill, a step tool, a multi-flute end mill and a coated T-slot cutter',
