@@ -32,7 +32,7 @@ const GROUP = [
   'contactCards', 'nextSteps',
   'industryTags', 'prodGrid', 'svcGrid', 'techRight',
   'solutionTiles', 'familiesGrid', 'capGrid', 'productCards', 'figures',
-  'servicesGrid', 'processSteps', 'machinesGrid',
+  'servicesGrid', 'processSteps', 'machinesGrid', 'caseGrid',
 ].map(name => `#main-content [class*="_${name}_"]`).join(',');
 
 /** How long to keep the transition rules after a reveal, so card hover transitions take over. */
