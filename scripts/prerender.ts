@@ -45,6 +45,9 @@ function page(path: string, body: string, options: { noindex?: boolean } = {}): 
   html = setTag(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${fullTitle}">`);
   html = setTag(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${desc}">`);
   html = setTag(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${desc}">`);
+  // Link previews (WhatsApp, LinkedIn, X, Slack…) need an absolute image URL: one branded share image.
+  const shareImage = attr(new URL('og-image.jpg', canonicalUrl('/').replace(/\/?$/, '/')).href);
+  html = setTag(html, /<\/head>/, `    <meta property="og:image" content="${shareImage}">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="Riddhi Machine Tool Technology: precision cutting tools made in Bengaluru">\n    <meta name="twitter:image" content="${shareImage}">\n  </head>`);
   const head = options.noindex
     ? `<meta name="robots" content="noindex">\n`
     : `<link rel="canonical" href="${url}">\n    <meta property="og:url" content="${url}">\n    <script type="application/ld+json">${jsonLd}</script>\n`;
