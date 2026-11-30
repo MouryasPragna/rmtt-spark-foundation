@@ -18,8 +18,9 @@ export default function PageHero({ image, alt, children, tools = false, focus, f
   const photo = <img className={styles.photo} src={src} alt={alt} width={1600} height={600} fetchPriority="high" decoding="async" style={focus ? { objectPosition: focus } : undefined} />;
   return (
     <section className={`${styles.hero} ${tools ? styles.tools : ''} ${fade ? styles.fade : ''}`} data-page-hero>
+      {fade && <img className={styles.photoBlur} src={src} alt="" aria-hidden="true" width={1600} height={600} decoding="async" />}
       {!tools && photo}
-      <div className={`container ${styles.content}`}>{children}</div>
+      <div className={`container ${styles.content}`}>{fade ? <div className={styles.glass}>{children}</div> : children}</div>
       {tools && photo}
     </section>
   );
