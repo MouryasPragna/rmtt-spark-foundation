@@ -1,8 +1,7 @@
 import { products, type Product } from '../data/products';
 import { Settings, Gem, Layers, Sparkles } from 'lucide-react';
-import solidCarbideOverview from '../assets/solid-carbide-end-mills-range.webp.asset.json';
+import { rangePhotos } from '../data/rangePhotos';
 import pcdOverview from '../assets/home-pcd-boring.webp.asset.json';
-import brazedCarbideOverview from '../assets/home-brazed-tslot.webp.asset.json';
 import solidCarbideReamers from '../assets/solid-carbide-reamers-range.webp.asset.json';
 import specializedOverview from '../assets/brazed-tool-8.webp.asset.json';
 import solidCarbideHero from '../assets/sc-hero-group.webp';
@@ -66,6 +65,8 @@ export type Category = {
   intro2?: string;
   image: string;
   imageAlt: string;
+  /** Studio backdrop behind the overview photo (see src/data/rangePhotos.ts). */
+  imageBackdrop?: string;
   heroImage?: string;
   heroAlt?: string;
   /** The hero and family photos are studio shots on the shared grey backdrop (shown on a matching band). */
@@ -92,8 +93,9 @@ export const categories: Category[] = [
       'High-performance solid carbide tools for demanding machining across grey and nodular cast iron, alloyed and stainless steels, titanium, Inconel and aluminium.',
     intro2:
       'The range includes precision end mills, reamers and drills with application-specific geometries, polished flutes, internal coolant options and wear-resistant PVD coatings — all ground on German CNC equipment in Bengaluru.',
-    image: solidCarbideOverview.url,
-    imageAlt: 'Solid carbide end mill — example from the Solid Carbide range',
+    image: rangePhotos['solid-carbide'].src,
+    imageAlt: rangePhotos['solid-carbide'].alt,
+    imageBackdrop: rangePhotos['solid-carbide'].backdrop,
     heroImage: solidCarbideHero,
     heroAlt: 'The RIDDHI solid carbide range: end mills, reamers, drills, step drills and special form tools',
     studio: true,
@@ -195,8 +197,9 @@ export const categories: Category[] = [
       'Polycrystalline diamond tooling for highly productive machining of aluminium parts in automotive and aerospace applications.',
     intro2:
       'RMTT starts with the customer’s component and application requirements, then develops a proposal, tool design and manufacturing solution to meet production and performance requirements for drilling, milling and precision boring.',
-    image: pcdOverview.url,
-    imageAlt: 'PCD boring tool — example from the PCD range',
+    image: rangePhotos['pcd'].src,
+    imageAlt: rangePhotos['pcd'].alt,
+    imageBackdrop: rangePhotos['pcd'].backdrop,
     heroImage: pcdHero,
     heroAlt: 'The RIDDHI PCD range: step drills, reamers, boring and form tools with HSK and cylindrical shanks',
     studio: true,
@@ -285,8 +288,9 @@ export const categories: Category[] = [
     headline: 'Brazed Carbide Tools',
     intro:
       'Due to the high cost of carbide raw material, RIDDHI brings a unique solution for reducing tool costs while maintaining the same performance as that of solid carbide tools by offering brazed carbide-tipped tools.',
-    image: brazedCarbideOverview.url,
-    imageAlt: 'Brazed carbide T-slot cutter — example from the Brazed Carbide range',
+    image: rangePhotos['brazed'].src,
+    imageAlt: rangePhotos['brazed'].alt,
+    imageBackdrop: rangePhotos['brazed'].backdrop,
     heroImage: brazedCarbideHero,
     heroAlt: 'RIDDHI brazed carbide-tipped tools: reamers, stepped and form tools and a T-slot cutter on heat-treated steel bodies',
     studio: true,

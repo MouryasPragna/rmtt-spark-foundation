@@ -6,10 +6,8 @@ import { serviceBlocks } from '../data/services';
 import ContentPending from '../components/ContentPending';
 import { industries } from '../data/industries';
 import ZoomImage from '../components/ZoomImage';
-import solidCarbideEndmills from '../assets/home-solid-endmill.webp.asset.json';
 import equipmentHero from '../assets/equipment-hero.webp';
-import pcdTool1 from '../assets/home-pcd-boring.webp.asset.json';
-import brazedTool1 from '../assets/home-brazed-tslot.webp.asset.json';
+import { rangePhotos } from '../data/rangePhotos';
 import specialTool from '../assets/brazed-tool-8.webp.asset.json';
 import { SHOW_PENDING } from '../lib/contentPending';
 
@@ -22,10 +20,11 @@ const products = [
     name: 'End Mills, Reamers & Drills',
     description:
       'Solid carbide tools for milling, precision bores and drilling, with application-specific geometries.',
-    imageAlt: 'Solid carbide end mill with helical cutting flutes',
+    imageAlt: rangePhotos['solid-carbide'].alt,
     color: 'var(--cat-solid)',
     bg: 'var(--cat-solid-bg)',
-    image: solidCarbideEndmills.url,
+    image: rangePhotos['solid-carbide'].src,
+    backdrop: rangePhotos['solid-carbide'].backdrop as string | undefined,
   },
   {
     id: 'pcd',
@@ -34,10 +33,11 @@ const products = [
     name: 'PCD Tools and Technology',
     description:
       'PCD tools for aluminium machining, including precision boring, reaming and milling solutions.',
-    imageAlt: 'PCD boring tool with a visible cutting tip and holder',
+    imageAlt: rangePhotos['pcd'].alt,
     color: 'var(--cat-pcd)',
     bg: 'var(--cat-pcd-bg)',
-    image: pcdTool1.url,
+    image: rangePhotos['pcd'].src,
+    backdrop: rangePhotos['pcd'].backdrop as string | undefined,
   },
   {
     id: 'brazed',
@@ -46,10 +46,11 @@ const products = [
     name: 'Special Brazed Tools',
     description:
       'Carbide-tipped tools on steel bodies, including T-slot cutters, reamers and customer-specific forms.',
-    imageAlt: 'Brazed carbide T-slot milling cutter with a wide cutting head',
+    imageAlt: rangePhotos['brazed'].alt,
     color: 'var(--cat-brazed)',
     bg: 'var(--cat-brazed-bg)',
-    image: brazedTool1.url,
+    image: rangePhotos['brazed'].src,
+    backdrop: rangePhotos['brazed'].backdrop as string | undefined,
   },
   {
     id: 'specialized',
@@ -62,6 +63,7 @@ const products = [
     color: 'var(--cat-specialized)',
     bg: 'var(--cat-specialized-bg)',
     image: specialTool.url,
+    backdrop: undefined as string | undefined,
   },
 ];
 
@@ -114,8 +116,10 @@ export default function Home() {
           >
             {products.map(p => (
               <article key={p.id} className={styles.prodCard}>
-                <div className={styles.prodCardImg}>
-                  {p.image ? (
+                <div className={`${styles.prodCardImg} ${p.backdrop ? styles.prodCardStudio : ''}`} style={p.backdrop ? { background: p.backdrop } : undefined}>
+                  {p.backdrop ? (
+                    <img src={p.image} alt={p.imageAlt} width={1000} height={1000} loading="lazy" decoding="async" draggable={false} className={styles.prodStudioImg} />
+                  ) : p.image ? (
                     <ZoomImage src={p.image} alt={p.imageAlt} width={640} height={1600} />
                   ) : (
                     <p.icon size={40} color={p.color} strokeWidth={1.5} />
