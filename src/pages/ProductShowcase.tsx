@@ -3,7 +3,6 @@ import { useCarouselPlayback } from '../hooks/useCarouselPlayback';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import styles from './ProductShowcase.module.css';
-import factoryCollage from '../assets/factory-hero-collage.jpg.asset.json';
 
 // ── TYPES ────────────────────────────────────────────────────────────────────
 interface Slide {
@@ -41,9 +40,12 @@ const slides: Slide[] = [
   },
   {
     id: 'solid-carbide-drills',
-    ratio: 1600 / 756,
-    image: factoryCollage.url,
-    imageAlt: 'Riddhi precision tool manufacturing in the factory',
+    // Close-up from the client's Nov 2026 solid carbide studio photo, re-set on the same grey studio
+    // gradient as the PCD and Brazed slides (16:9, blurred continuation behind the text).
+    focus: '50% 45%',
+    image: `${import.meta.env.BASE_URL}images/hero/sc-tools.webp`,
+    mobileImage: `${import.meta.env.BASE_URL}images/hero/sc-tools-mobile.webp`,
+    imageAlt: 'Four RIDDHI solid carbide tools: a coated tapered ball-nose end mill, a step tool, a multi-flute end mill and a coated T-slot cutter',
     category: 'Solid Carbide',
     title: 'Step Drills & Solid Carbide Drills',
     subtitle: 'High-polish flute geometry for single-pass multi-diameter drilling. Internal coolant options available for aluminium die casting and steel.',
