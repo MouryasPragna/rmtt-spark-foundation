@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Send, ArrowUpRight, Download, ArrowRight } from 'lucide-react';
-import factoryPhoto from '../assets/factory-hero-collage.jpg.asset.json';
 import styles from './Contact.module.css';
 import { siteConfig } from '../lib/siteConfig';
 import { industryNames } from '../data/industries';
@@ -53,7 +52,7 @@ export default function Contact() {
     finally { setSending(false); }
   };
   return <div className={styles.main}>
-    <section className={`${styles.pageHero} ${styles.contactHero}`}><img src={factoryPhoto.url} alt="Riddhi precision tool manufacturing facility" className={styles.heroPhoto} /><div className={`container ${styles.heroContent}`}><div className="section-eyebrow">Get in touch</div><h1 className={styles.pageTitle}>Contact us</h1><p className={styles.pageSubtitle}>Share your application details and tooling requirements with our team.</p></div></section>
+    <section className={`${styles.pageHero} ${styles.contactHero}`}><img src={`${import.meta.env.BASE_URL}images/hero/contact-hero.webp`} alt="" className={styles.heroBlur} aria-hidden="true" width={1920} height={1051} decoding="async" /><img src={`${import.meta.env.BASE_URL}images/hero/contact-hero.webp`} alt="RIDDHI PCD form tool and HSK-shank PCD tool on a dark reflective surface" className={styles.heroPhoto} width={1920} height={1051} fetchPriority="high" decoding="async" /><div className={`container ${styles.heroContent}`}><div className={styles.heroGlass}><div className="section-eyebrow">Get in touch</div><h1 className={styles.pageTitle}>Contact us</h1><p className={styles.pageSubtitle}>Share your application details and tooling requirements with our team.</p></div></div></section>
     <section className={styles.contactOverview}><div className="container">
       <h2 className={`section-heading-title ${styles.overviewTitle}`}>Get in touch</h2>
       <div className={styles.contactCards}>

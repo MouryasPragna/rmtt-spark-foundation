@@ -19,7 +19,7 @@ const processSteps = [
 export default function Technology() {
   return (
     <div className={styles.main}>
-      <PageHero image={`${import.meta.env.BASE_URL}images/hero/inspection.webp`} alt="Precision cutting tool in RMTT inspection equipment">
+      <PageHero image={`${import.meta.env.BASE_URL}images/hero/services-hero.webp`} alt="RIDDHI solid carbide drill and a PCD tool on a dark reflective surface" focus="70% 55%" fade>
         <div className="container">
           <div className="section-eyebrow">Our capabilities</div>
           <h1 className={styles.pageTitle}>Technology & services</h1>
