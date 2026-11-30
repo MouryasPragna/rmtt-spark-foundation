@@ -31,6 +31,23 @@ export default function JourneyTimeline() {
   const yearsRef = useRef<HTMLOListElement>(null);
   const current = milestones[active];
 
+  // Draw-in: the line and the year dots animate when the year list is well into view (40%). They are
+  // decoration, so a list just peeking in at load still waits for it; reduced motion skips it.
+  const [draw, setDraw] = useState<'armed' | 'play' | undefined>(undefined);
+  useEffect(() => {
+    const list = yearsRef.current;
+    if (!list || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = list.getBoundingClientRect();
+    if (r.top + r.height * 0.4 < window.innerHeight && r.bottom > 0) return;
+    setDraw('armed');
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setDraw('play'); io.disconnect(); }
+    }, { threshold: 0.4 });
+    io.observe(list);
+    return () => io.disconnect();
+  }, []);
+
   // Keep the selected year centred when the row scrolls sideways (phones).
   useEffect(() => {
     const list = yearsRef.current;
@@ -47,10 +64,10 @@ export default function JourneyTimeline() {
           <h2 id="journey-heading" className={styles.title}>Milestones of innovation</h2>
           <p className={styles.sub}>From a 2013 trading startup to a precision tool manufacturer.</p>
         </header>
-        <div className={styles.timeline}>
+        <div className={styles.timeline} data-draw={draw}>
           <ol className={styles.years} aria-label="Milestone years" ref={yearsRef}>
             {milestones.map((m, i) => (
-              <li key={m.year}>
+              <li key={m.year} style={{ ['--i' as string]: i }}>
                 <button
                   type="button"
                   className={`${styles.yearButton} ${i === active ? styles.yearActive : ''}`}

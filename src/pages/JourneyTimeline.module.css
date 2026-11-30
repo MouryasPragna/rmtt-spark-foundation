@@ -75,6 +75,26 @@
 }
 
 .yearButton:hover::before { background: var(--logo-slate); }
+
+/* Draw-in (data-draw set by the component): once the year list is 40% in view the line draws down
+   and each year's dot lights up in order. Without JavaScript, already in view at load or with reduced
+   motion it shows the finished state: line drawn, dots lit. */
+.years::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background: var(--logo-slate);
+  transform-origin: top;
+}
+.yearButton::before { background: var(--logo-steel); }
+.timeline[data-draw="armed"] .years::after { transform: scaleY(0); }
+.timeline[data-draw="armed"] .yearButton::before { background: var(--border-light); }
+.timeline[data-draw="play"] .years::after { transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s; }
+.timeline[data-draw="play"] .yearButton::before { transition: background 0.3s ease calc(200ms + var(--i, 0) * 150ms); }
+.timeline[data-draw="play"] .yearActive::before { transition-delay: calc(200ms + var(--i, 0) * 150ms); }
 .yearActive::before { background: var(--section-heading-accent); }
 .yearActive .year { color: var(--section-heading-accent); }
 
@@ -139,7 +159,7 @@
 }
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } .years::after, .yearButton::before { transition: none !important; } }
 
 @media (max-width: 900px) {
   .timeline { grid-template-columns: minmax(0, 1fr); }
@@ -155,7 +175,7 @@
     mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
   }
   .years::-webkit-scrollbar { display: none; }
-  .years::before { display: none; }
+  .years::before, .years::after { display: none; }
   .years li { scroll-snap-align: center; }
   .yearButton {
     padding: 26px 10px 8px;

@@ -14,7 +14,9 @@
 
 .list { border-top: 1px solid var(--border); }
 
-.item { border-bottom: 1px solid var(--border); }
+.item { border-bottom: 1px solid var(--border); interpolate-size: allow-keywords; }
+.item::details-content { block-size: 0; overflow: hidden; opacity: 0; transition: block-size 0.3s ease, opacity 0.3s ease, content-visibility 0.3s allow-discrete; }
+.item[open]::details-content { block-size: auto; opacity: 1; }
 
 .question {
   display: flex;
@@ -56,5 +58,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .icon { transition: none; }
+  .icon, .item::details-content { transition: none; }
 }

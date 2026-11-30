@@ -275,7 +275,17 @@ a.contactValue:hover {
   bottom: 4px;
   width: 2px;
   background: var(--logo-steel);
+  transform-origin: top;
 }
+
+/* Scroll motion: the five steps appear one after another (140ms apart) and each connector draws down
+   to the next marker, all within the reveal's 1.2s settle time. On screen at load or reduced motion:
+   shown finished. */
+.nextStep:nth-child(2) { --i: 1; } .nextStep:nth-child(3) { --i: 2; } .nextStep:nth-child(4) { --i: 3; } .nextStep:nth-child(5) { --i: 4; }
+:global(html.js) .nextSteps[data-reveal-group="in"] > .nextStep { transition-delay: calc(var(--i, 0) * 140ms); }
+:global(html.js) .nextSteps[data-reveal-group="hidden"] > .nextStep::after { transform: scaleY(0); }
+:global(html.js) .nextSteps[data-reveal-group="in"] > .nextStep::after { transition: transform 0.35s ease calc(250ms + var(--i, 0) * 140ms); }
+@media (prefers-reduced-motion: reduce) { .nextStep::after { transition: none !important; } }
 
 .nextTitle {
   font-size: var(--type-heading-size);

@@ -18,7 +18,8 @@ import case1Before from '../assets/case1-before.webp';
 import case1After from '../assets/case1-after.webp';
 import case2Before from '../assets/case2-before.webp';
 import case2After from '../assets/case2-after.webp';
-export type Approvable = { text: string; approved: boolean };
+/** `count`: the figure inside `text` that counts up when the card scrolls into view (optional). */
+export type Approvable = { text: string; approved: boolean; count?: string };
 export type CasePhoto = { src?: string; alt: string };
 
 export type CaseStudy = {
@@ -56,9 +57,9 @@ export const caseStudies: CaseStudy[] = [
       { text: 'The customer ran 20% higher cutting parameters, and surface finish improved from 0.8–1 Ra to 0.4–0.6 Ra.', approved: true },
     ],
     chips: [
-      { text: '35% lower basic tool cost', approved: true },
-      { text: '65% lower cost per component', approved: true },
-      { text: '20% higher cutting parameters', approved: true },
+      { text: '35% lower basic tool cost', approved: true, count: '35%' },
+      { text: '65% lower cost per component', approved: true, count: '65%' },
+      { text: '20% higher cutting parameters', approved: true, count: '20%' },
       { text: 'Surface finish 0.4–0.6 Ra (from 0.8–1 Ra)', approved: true },
       { text: 'Re-tippable, reusable tool body', approved: true },
     ],
@@ -83,7 +84,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     chips: [
       { text: 'Ø36 H8 in one pass', approved: true },
-      { text: '0.020 mm straightness (requirement 0.050 mm)', approved: true },
+      { text: '0.020 mm straightness (requirement 0.050 mm)', approved: true, count: '0.020 mm' },
       { text: 'No rework, no rejection', approved: true },
       { text: 'Shorter lead time', approved: true },
     ],
