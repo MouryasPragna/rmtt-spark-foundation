@@ -11,7 +11,7 @@ Source reviewed: the uploaded 17-page FINAL company deck; the shared catalogue a
 
 ## Leadership
 - Removed Suresh Kumar, Lakshmi Suresh and Karthik R. profiles, biographies and three stock portraits. These were invented, not verified people.
-- FINAL page 16 supplies portraits for Roshan Tanuk, K. Ravi Kumar and K. Syamala Kumar; those photos now appear in the carousel. TODO: client-approved roles only. No biographies.
+- Leadership portraits (Roshan Tanuk, K. Ravi Kumar, K. Syamala Kumar, from FINAL page 16) were removed from the repository on 30 Nov 2026: the site shows no leadership content, and the files were publicly reachable by URL. Re-add only with the people's consent and an approved section.
 
 ## Customers and certifications
 - Removed Automotive OEM, Two-Wheeler Major, Hydraulics Leader, Aerospace Tier-1, Precision Engineer and General Industry single-letter tiles.
