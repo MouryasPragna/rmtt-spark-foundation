@@ -76,9 +76,9 @@
 
 .yearButton:hover::before { background: var(--logo-slate); }
 
-/* Draw-in (data-draw set by the component): once the year list is 40% in view the line draws down
-   and each year's dot lights up in order. Without JavaScript, already in view at load or with reduced
-   motion it shows the finished state: line drawn, dots lit. */
+/* Scroll-linked draw (the component sets --fill 0-1 and the yearLit class as the page scrolls): a slate
+   line fills down the light track and each year's dot turns slate when the line reaches it. The selected
+   year's dot stays orange throughout. Defaults (no JavaScript, reduced motion): fully drawn and lit. */
 .years::after {
   content: '';
   position: absolute;
@@ -88,13 +88,12 @@
   width: 2px;
   background: var(--logo-slate);
   transform-origin: top;
+  transform: scaleY(var(--fill, 1));
+  transition: transform 0.15s linear;
 }
-.yearButton::before { background: var(--logo-steel); }
-.timeline[data-draw="armed"] .years::after { transform: scaleY(0); }
-.timeline[data-draw="armed"] .yearButton::before { background: var(--border-light); }
-.timeline[data-draw="play"] .years::after { transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s; }
-.timeline[data-draw="play"] .yearButton::before { transition: background 0.3s ease calc(200ms + var(--i, 0) * 150ms); }
-.timeline[data-draw="play"] .yearActive::before { transition-delay: calc(200ms + var(--i, 0) * 150ms); }
+.yearButton::before { background: var(--border-light); transition: background 0.25s ease, transform 0.25s ease; }
+.yearLit::before { background: var(--logo-slate); }
+.yearButton.yearActive::before { background: var(--section-heading-accent); }
 .yearActive::before { background: var(--section-heading-accent); }
 .yearActive .year { color: var(--section-heading-accent); }
 
