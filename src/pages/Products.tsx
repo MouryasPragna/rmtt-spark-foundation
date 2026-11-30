@@ -42,8 +42,8 @@ export default function Products() {
         {categories.map(area => (
           <Link key={area.id} to={`/products/${area.id}`} className={styles.solutionTile}>
             <h3 className={styles.solutionTileTitle}>{area.id === 'brazed' ? 'Brazed Carbide Tools' : area.label}<ChevronRight size={18} aria-hidden="true" /></h3>
-            <div className={styles.solutionTileImage}>
-              <img src={area.image} alt={area.imageAlt} width={640} height={420} loading="lazy" />
+            <div className={`${styles.solutionTileImage} ${area.imageBackdrop ? styles.solutionTileStudio : ''}`} style={area.imageBackdrop ? { background: area.imageBackdrop } : undefined}>
+              <img src={area.image} alt={area.imageAlt} width={area.imageBackdrop ? 1000 : 640} height={area.imageBackdrop ? 1000 : 420} loading="lazy" />
             </div>
           </Link>
         ))}

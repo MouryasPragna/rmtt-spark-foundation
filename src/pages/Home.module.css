@@ -164,6 +164,11 @@
   position: relative;
   background: var(--white);
 }
+.prodCardStudio { padding: 0; overflow: hidden; container-type: size; }
+.prodStudioImg { display: block; height: 100%; width: 100%; object-fit: contain; }
+/* A card taller than wide: fill it, trimming only empty backdrop at the sides. Wider than tall: the
+   whole photo shows and the sampled backdrop behind it continues the studio background. */
+@container (max-aspect-ratio: 1/1) { .prodStudioImg { object-fit: cover; object-position: 50% 100%; } }
 .prodCardImgProduct { height: 100%; max-width: 85%; width: auto; object-fit: contain; }
 .prodExpand {
   position: absolute;
