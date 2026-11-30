@@ -31,21 +31,38 @@ export default function JourneyTimeline() {
   const yearsRef = useRef<HTMLOListElement>(null);
   const current = milestones[active];
 
-  // Draw-in: the line and the year dots animate when the year list is well into view (40%). They are
-  // decoration, so a list just peeking in at load still waits for it; reduced motion skips it.
-  const [draw, setDraw] = useState<'armed' | 'play' | undefined>(undefined);
+  // Scroll-linked draw: as the page scrolls, the line fills down the year list and each year's dot
+  // lights up when the line reaches it (60% of the screen height); scrolling back up reverses it. On
+  // phones the years sit in a row, so the dots light left to right as the section scrolls in. The fill
+  // is written straight to a CSS variable (no re-render per frame); the lit count only re-renders when
+  // it changes. Without JavaScript, or with reduced motion, everything shows drawn and lit.
+  const [lit, setLit] = useState(milestones.length);
   useEffect(() => {
     const list = yearsRef.current;
-    if (!list || typeof IntersectionObserver === 'undefined') return;
+    if (!list) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const r = list.getBoundingClientRect();
-    if (r.top + r.height * 0.4 < window.innerHeight && r.bottom > 0) return;
-    setDraw('armed');
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setDraw('play'); io.disconnect(); }
-    }, { threshold: 0.4 });
-    io.observe(list);
-    return () => io.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const mark = window.innerHeight * 0.6;
+      const dots = [...list.querySelectorAll('button')];
+      const row = getComputedStyle(list).flexDirection === 'row';
+      if (row) {
+        const r = list.getBoundingClientRect();
+        const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.95 - r.top) / (window.innerHeight * 0.45)));
+        setLit(Math.round(progress * dots.length));
+        return;
+      }
+      const top = list.getBoundingClientRect().top + 20;          // the line starts 20px into the list
+      const len = list.getBoundingClientRect().height - 40;
+      list.style.setProperty('--fill', String(Math.min(1, Math.max(0, (mark - top) / len))));
+      setLit(dots.filter(d => { const r = d.getBoundingClientRect(); return r.top + r.height / 2 <= mark; }).length);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
   }, []);
 
   // Keep the selected year centred when the row scrolls sideways (phones).
@@ -64,13 +81,13 @@ export default function JourneyTimeline() {
           <h2 id="journey-heading" className={styles.title}>Milestones of innovation</h2>
           <p className={styles.sub}>From a 2013 trading startup to a precision tool manufacturer.</p>
         </header>
-        <div className={styles.timeline} data-draw={draw}>
+        <div className={styles.timeline}>
           <ol className={styles.years} aria-label="Milestone years" ref={yearsRef}>
             {milestones.map((m, i) => (
               <li key={m.year} style={{ ['--i' as string]: i }}>
                 <button
                   type="button"
-                  className={`${styles.yearButton} ${i === active ? styles.yearActive : ''}`}
+                  className={`${styles.yearButton} ${i < lit ? styles.yearLit : ''} ${i === active ? styles.yearActive : ''}`}
                   aria-current={i === active ? 'step' : undefined}
                   aria-controls="journey-panel"
                   onClick={() => setActive(i)}
