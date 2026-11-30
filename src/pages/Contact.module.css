@@ -356,8 +356,17 @@ a.contactValue:hover {
 
 /* Airox-style contact layout, using the site's own photographs and details. */
 .contactHero { position: relative; isolation: isolate; background: var(--navy); }
-.heroPhoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.contactHero::before { content: ''; position: absolute; inset: 0; background: var(--navy); opacity: .84; z-index: -1; }
+.heroPhoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 60%; z-index: -2; }
+.contactHero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(22, 36, 47, 0.9) 0%, rgba(22, 36, 47, 0.72) 100%); z-index: -1; }
+/* Wider screens: the whole tool photograph sits on the right at full hero height and fades into the navy
+   on its left edge, so neither tool is cropped or hidden under the text. */
+@media (min-width: 769px) {
+  .contactHero { min-height: 340px; display: flex; align-items: center; }
+  .contactHero .heroContent { width: 100%; }
+  .contactHero .heroContent > * { max-width: min(560px, 44vw); }
+  .heroPhoto { left: auto; right: 0; width: auto; max-width: 62%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%); mask-image: linear-gradient(90deg, transparent 0, #000 30%); }
+  .contactHero::before { display: none; }
+}
 .heroContent { position: relative; }
 .contactHero .pageTitle { color: var(--white); }
 .contactHero .pageSubtitle { color: var(--on-dark); }

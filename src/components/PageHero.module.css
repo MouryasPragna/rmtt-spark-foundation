@@ -23,6 +23,29 @@
   background: var(--page-hero-overlay);
 }
 
+/* Fade (tool photographs): on wider screens the whole photo sits on the right at full hero height and
+   fades into the navy on its left edge, so no tool is cropped or hidden under the text; the text keeps
+   to a readable column on the left. Phones: full-bleed photo under a navy overlay. */
+@media (min-width: 769px) {
+  .fade { min-height: 380px; }
+  .fade .photo {
+    left: auto;
+    right: 0;
+    width: auto;
+    max-width: 58%;
+    object-position: 100% 50%;
+    object-fit: cover;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 30%);
+  }
+  .fade::before { background: none; }
+  .fade .content { min-height: 380px; }
+  .fade .content > :global(.container) > *, .fade .content > :not(:global(.container)) { max-width: min(560px, 44vw); }
+}
+@media (max-width: 768px) {
+  .fade::before { background: linear-gradient(90deg, rgba(22, 36, 47, 0.9) 0%, rgba(22, 36, 47, 0.72) 100%); }
+}
+
 .content {
   min-height: 320px;
   display: flex;
