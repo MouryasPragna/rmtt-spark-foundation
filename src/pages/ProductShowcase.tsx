@@ -21,6 +21,7 @@ interface Slide {
   ratio?: number;       // photo width / height (default 16:9); lines the blurred copy up with the sharp crop
   titleAccent?: string; // trailing part of the title, shown in orange
   linkText?: string;
+  backdrop?: string;    // composed studio image: plain backdrop behind the text panel instead of the blurred photo
 }
 
 // ── DATA — factory photography from the company PDF ──────────────────────────
@@ -75,11 +76,16 @@ const slides: Slide[] = [
   },
   {
     id: 'tool-reconditioning',
-    ratio: 1600 / 912,
-    focus: '72% 60%',
-    image: `${import.meta.env.BASE_URL}images/hero/inspection.webp`,
-    mobileImage: `${import.meta.env.BASE_URL}images/hero/inspection-mobile.webp`,
-    imageAlt: 'Tool measuring machine with an illuminated cutting tool in its clamping fixture',
+    // Composed from the client's before/after re-tipping studio shots (Nov 2026): the same PCD tool
+    // with its worn, chipped tip and after re-tipping, each with a close-up of the cutting edge. The
+    // layout is built for the slide's photo area (1.2:1) with everything inside a central safe zone, so the
+    // cover crop keeps tools, close-ups and labels whole from near-square to wide frames.
+    ratio: 1800 / 1500,
+    focus: '50% 50%',
+    backdrop: 'linear-gradient(180deg, #D4D6D8 0%, #ECEDEE 68%, #F6F6F6 100%)',
+    image: `${import.meta.env.BASE_URL}images/hero/regrind-hero.webp`,
+    mobileImage: `${import.meta.env.BASE_URL}images/hero/regrind-hero-mobile.webp`,
+    imageAlt: 'A RIDDHI PCD tool before and after re-tipping, with close-ups of the worn, chipped PCD tip and the new tip',
     category: 'Tool Reconditioning',
     title: 'Regrinding & Reconditioning',
     subtitle: 'Worn solid carbide, PCD and brazed tools reground and reconditioned to restore cutting geometry and extend tool life.',
@@ -148,8 +154,9 @@ export default function ProductShowcase(): JSX.Element {
             {/* Split slides: behind the translucent text panel, the photo continues to the left of the
                 sharp crop (a blurred copy aligned to the same scale and position), over a softer full
                 fill for any area wider than the photo itself. */}
-            {!s.brand && <img src={s.image} alt="" aria-hidden="true" className={styles.bgBlurFill} width={1600} height={900} loading="lazy" decoding="async" />}
-            {!s.brand && <img src={s.image} alt="" aria-hidden="true" className={styles.bgBlur} width={1600} height={900} loading="lazy" decoding="async"
+            {!s.brand && s.backdrop && <div aria-hidden="true" className={styles.bgBackdrop} style={{ background: s.backdrop }} />}
+            {!s.brand && !s.backdrop && <img src={s.image} alt="" aria-hidden="true" className={styles.bgBlurFill} width={1600} height={900} loading="lazy" decoding="async" />}
+            {!s.brand && !s.backdrop && <img src={s.image} alt="" aria-hidden="true" className={styles.bgBlur} width={1600} height={900} loading="lazy" decoding="async"
               style={{ ['--fx' as string]: String(parseFloat(s.focus ?? '50%') / 100), ['--fy' as string]: (s.focus ?? '50% 50%').split(' ')[1] ?? '50%', ['--ar' as string]: String(s.ratio ?? 16 / 9) }} />}
             <div className={s.brand ? styles.photoFull : styles.photoSide}>
               <picture>
