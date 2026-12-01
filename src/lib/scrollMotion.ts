@@ -42,6 +42,8 @@ const PHOTO = [
   '[class*="_detailImage_"]',
   '[class*="_locationImgWrap_"]',
   '[class*="_splitPhoto_"]',
+  '[class*="_processPhoto_"]',
+  '[class*="_photoBand_"]',
 ].map(s => `#main-content ${s}`).join(',');
 
 /** Groups whose direct children reveal in sequence. */

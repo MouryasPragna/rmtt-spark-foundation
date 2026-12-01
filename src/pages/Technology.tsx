@@ -8,6 +8,19 @@ import CaseStudies from '../components/CaseStudies';
 import { equipment } from '../data/equipment';
 import { serviceBlocks } from '../data/services';
 import { SHOW_PENDING } from '../lib/contentPending';
+import brazingPhoto from '../assets/process-brazing.webp';
+import vollmerClosePhoto from '../assets/process-vollmer.webp';
+import pcdMachinePhoto from '../assets/process-pcd-machine.webp';
+import inspectionPhoto from '../assets/process-inspection.webp';
+
+// Client process photographs ("FOR WEBSITE / Slide/cover images", Nov 2026); captions follow the
+// client's own file names.
+const processPhotos = [
+  { src: brazingPhoto, caption: 'PCD tip brazing', alt: 'A PCD tip being brazed onto a tool body with an induction coil' },
+  { src: vollmerClosePhoto, caption: 'PCD edge machining on the VOLLMER', alt: 'Close-up of a PCD tool being machined on the VOLLMER under coolant' },
+  { src: pcdMachinePhoto, caption: 'The VOLLMER PCD machine', alt: 'The VOLLMER machine used for PCD tools, with its control panel' },
+  { src: inspectionPhoto, caption: 'Quality checking', alt: 'A tool under the ring light of the quality-checking machine' },
+];
 
 const processSteps = [
   { step: '01', title: 'Application analysis', desc: 'You share the part drawing, material, machine type and cycle requirements. We analyse and design the optimal tool geometry.' },
@@ -66,6 +79,18 @@ export default function Technology() {
               </div>
             ))}
           </div>
+          <ul className={styles.processGallery}>
+            {processPhotos.map(photo => (
+              <li key={photo.caption}>
+                <figure className={styles.processFigure}>
+                  <div className={styles.processPhoto}>
+                    <img src={photo.src} alt={photo.alt} width={720} height={960} loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption className={styles.processCaption}>{photo.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
