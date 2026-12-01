@@ -8,7 +8,6 @@ import CaseStudies from '../components/CaseStudies';
 import { equipment } from '../data/equipment';
 import { serviceBlocks } from '../data/services';
 import { SHOW_PENDING } from '../lib/contentPending';
-import brazingPhoto from '../assets/process-brazing.webp';
 import vollmerClosePhoto from '../assets/process-vollmer.webp';
 import pcdMachinePhoto from '../assets/process-pcd-machine.webp';
 import inspectionPhoto from '../assets/process-inspection.webp';
@@ -16,7 +15,6 @@ import inspectionPhoto from '../assets/process-inspection.webp';
 // Client process photographs ("FOR WEBSITE / Slide/cover images", Nov 2026); captions follow the
 // client's own file names.
 const processPhotos = [
-  { src: brazingPhoto, caption: 'PCD tip brazing', alt: 'A PCD tip being brazed onto a tool body with an induction coil' },
   { src: vollmerClosePhoto, caption: 'PCD edge machining on the VOLLMER', alt: 'Close-up of a PCD tool being machined on the VOLLMER under coolant' },
   { src: pcdMachinePhoto, caption: 'The VOLLMER PCD machine', alt: 'The VOLLMER machine used for PCD tools, with its control panel' },
   { src: inspectionPhoto, caption: 'Quality checking', alt: 'A tool under the ring light of the quality-checking machine' },

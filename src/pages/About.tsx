@@ -9,6 +9,8 @@ import missionPhoto from '../assets/about-mission-saacke.webp';
 import visionPhoto from '../assets/about-vision-helicheck.webp';
 import type { CSSProperties } from 'react';
 import PhotoPlaceholder from '../components/PhotoPlaceholder';
+import purposeImg from '../assets/about-purpose.webp';
+import valuesImg from '../assets/about-values.webp';
 import { SHOW_PENDING } from '../lib/contentPending';
 import { siteConfig } from '../lib/siteConfig';
 import { facts } from '../data/facts';
@@ -75,8 +77,8 @@ const values = [
 ];
 
 /** Client photos for Purpose and Values (to be supplied); leave undefined until then. */
-const purposePhoto: { src: string; alt: string } | undefined = undefined;
-const valuesPhoto: { src: string; alt: string } | undefined = undefined;
+const purposePhoto: { src: string; alt: string } | undefined = { src: purposeImg, alt: 'A PCD tip being brazed onto a tool body by hand at the RIDDHI facility' };
+const valuesPhoto: { src: string; alt: string } | undefined = { src: valuesImg, alt: 'A solid carbide drill held in a precision tool holder on a RIDDHI machine' };
 
 const ABOUT_SECTIONS = [
   { id: 'who-we-are', label: 'Who we are' },
