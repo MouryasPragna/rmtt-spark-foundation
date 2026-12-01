@@ -353,8 +353,9 @@ export const categories: Category[] = [
       'Application-engineered special tools manufactured to customer-specific component and process requirements.',
     intro2:
       'Combination tools consolidate multiple machining operations into a single tool to reduce tool changes and production cost; form and stepped tools are purpose-designed around the required profile and machining sequence.',
-    image: specializedOverview.url,
-    imageAlt: 'Special carbide tool — example from the Specialized Solutions range',
+    image: rangePhotos['specialized'].src,
+    imageAlt: rangePhotos['specialized'].alt,
+    imageBackdrop: rangePhotos['specialized'].backdrop,
     features: [
       'Combination tools consolidating multiple operations',
       'Purpose-designed PCD and carbide form tools',

@@ -8,7 +8,6 @@ import { industries, industryHref } from '../data/industries';
 import ZoomImage from '../components/ZoomImage';
 import equipmentHero from '../assets/equipment-hero.webp';
 import { rangePhotos } from '../data/rangePhotos';
-import specialTool from '../assets/brazed-tool-8.webp.asset.json';
 import { SHOW_PENDING } from '../lib/contentPending';
 
 
@@ -59,11 +58,11 @@ const products = [
     name: 'Special & Combination Tools',
     description:
       'Application-engineered special, form and combination tools manufactured to customer-specific requirements.',
-    imageAlt: 'Special carbide tool with a long cylindrical body',
+    imageAlt: rangePhotos['specialized'].alt,
     color: 'var(--cat-specialized)',
     bg: 'var(--cat-specialized-bg)',
-    image: specialTool.url,
-    backdrop: undefined as string | undefined,
+    image: rangePhotos['specialized'].src,
+    backdrop: rangePhotos['specialized'].backdrop as string | undefined,
   },
 ];
 
