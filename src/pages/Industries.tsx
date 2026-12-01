@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero';
 import Breadcrumbs from '../components/Breadcrumbs';
 import NotFound from './NotFound';
 import heroPhoto from '../assets/factory-hero-machining.jpg.asset.json';
-import { industries, industryHref } from '../data/industries';
+import { industries } from '../data/industries';
 import { industryMaterials, industryPage, industryPages, industryTools } from '../data/industryPages';
 import { materialLabel } from '../lib/materials';
 import styles from './Industries.module.css';
@@ -36,21 +36,20 @@ export function IndustriesOverview() {
       <section className={styles.section} aria-labelledby="industries-heading">
         <div className="container">
           <div className="section-heading">
-            <h2 id="industries-heading">Industries served</h2>
+            <h2 id="industries-heading">Explore by industry</h2>
           </div>
           <ul className={styles.industryCards}>
-            {industries.map(industry => {
-              const href = industryHref(industry.label);
-              const page = industryPages.find(entry => entry.label === industry.label);
-              const body = <>
-                <industry.icon size={28} aria-hidden="true" className={styles.industryIcon} />
-                <h3 className={styles.industryName}>{industry.label}{href && <ChevronRight size={18} aria-hidden="true" />}</h3>
-                {page && <p className={styles.industryText}>{page.heroLine}</p>}
-              </>;
+            {/* Only industries with their own page get a card. */}
+            {industryPages.map(page => {
+              const industry = industries.find(entry => entry.label === page.label);
+              const Icon = industry?.icon;
               return (
-                <li key={industry.label}>
-                  {href ? <Link to={href} className={`${styles.industryCard} ${styles.industryCardLink}`}>{body}</Link>
-                    : <div className={styles.industryCard}>{body}</div>}
+                <li key={page.slug}>
+                  <Link to={`/industries/${page.slug}`} className={`${styles.industryCard} ${styles.industryCardLink}`}>
+                    {Icon && <Icon size={28} aria-hidden="true" className={styles.industryIcon} />}
+                    <h3 className={styles.industryName}>{page.label}<ChevronRight size={18} aria-hidden="true" /></h3>
+                    <p className={styles.industryText}>{page.heroLine}</p>
+                  </Link>
                 </li>
               );
             })}

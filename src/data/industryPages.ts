@@ -1,6 +1,6 @@
 /*
- * Industry pages (/industries/<slug>). Only industries with approved content get a page; the others
- * from `industries.ts` are listed on /industries without a link until the client supplies their copy
+ * Industry pages (/industries/<slug>). Only industries with approved content get a page and a card on
+ * /industries; the others from `industries.ts` are not shown there until the client supplies their copy
  * (2–3 sentences, the products used, a photo if available). Add an entry here and the page, route,
  * sitemap and links follow.
  *
@@ -77,7 +77,7 @@ export const industryPages: IndustryPage[] = [
 ];
 
 export const INDUSTRIES_META_DESCRIPTION =
-  'Industries served by Riddhi Machine Tool Technology: automotive, aerospace, defence, energy, general engineering and hydraulic machining.';
+  'Riddhi Machine Tool Technology cutting tools for automotive and aerospace machining: PCD tools for aluminium, solid carbide drills and reamers.';
 
 export function industryPage(slug: string | undefined): IndustryPage | undefined {
   return industryPages.find(page => page.slug === slug);
