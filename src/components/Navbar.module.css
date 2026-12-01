@@ -270,3 +270,4 @@
 .drawerFamilies a:hover, .drawerArea:hover { color: var(--btn-bg); }
 @media (min-width: 1101px) { .overlay, .drawer { display: none; } }
 @media (prefers-reduced-motion: reduce) { .drawer, .drawerView, .overlay, .mega, .chevron, .megaThumb img { transition: none; animation: none; } }
+.megaLinks { display: inline-flex; align-items: center; gap: 24px; }

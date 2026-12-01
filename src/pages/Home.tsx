@@ -108,9 +108,14 @@ export default function Home() {
                 Three tool technologies, one manufacturing standard — all ground on German machinery in Bengaluru.
               </p>
             </div>
-            <Link to="/products" className={styles.sectionLink}>
-              View all products <ArrowRight size={14} />
-            </Link>
+            <div className={styles.sectionLinks}>
+              <Link to="/tool-finder" className={styles.sectionLink}>
+                Find a tool <ArrowRight size={14} />
+              </Link>
+              <Link to="/products" className={styles.sectionLink}>
+                View all products <ArrowRight size={14} />
+              </Link>
+            </div>
           </div>
           <div
             className={`${styles.prodGrid}`}

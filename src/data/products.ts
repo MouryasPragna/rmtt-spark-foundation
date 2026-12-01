@@ -55,7 +55,8 @@ export const products: Product[] = [
     category: 'solid-carbide',
     subcategory: 'sc-end-mills',
     materials: ['nodular cast iron', 'Inconel', 'titanium', 'stainless steel', 'PH steels', 'aerospace aluminium alloys'],
-    industries: [],
+    // Tagged 1 Dec 2026 at client request (to be removed if the client finds a discrepancy).
+    industries: ['Automotive', 'Aerospace'],
             name: 'Solid Carbide End Mills',
             tagline: 'Precision Milling. Consistent Performance.',
             description:

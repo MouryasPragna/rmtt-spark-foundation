@@ -760,3 +760,4 @@
 /* Neighbouring bands with the same background continue each other instead of doubling the gap. */
 .section + .section,
 .techSection + .ctaSection { padding-top: 0; }
+.sectionLinks { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }

@@ -9,7 +9,7 @@ import { industryPages } from '../data/industryPages';
  * Hidden sections (Applications, News, retired PCD families) are deliberately absent.
  */
 export function publicRoutes(): string[] {
-  const fixed = ['/', '/about', '/products', '/services', '/contact', '/faq', '/privacy', '/terms', '/products/pcd/pcd-tooling', '/products/pcd/pcd-technology', '/industries'];
+  const fixed = ['/', '/about', '/products', '/services', '/contact', '/faq', '/privacy', '/terms', '/products/pcd/pcd-tooling', '/products/pcd/pcd-technology', '/industries', '/tool-finder'];
   return [...new Set([
     ...fixed,
     ...industryPages.map(page => `/industries/${page.slug}`),

@@ -284,7 +284,7 @@ img {
 }
 
 /* Only a heading with its own link ("View all products") lays out as a row: copy left, link right. */
-#main-content .section-heading:has(> a) {
+#main-content .section-heading:is(:has(> a), :has(> [class*="_sectionLinks_"])) {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -292,7 +292,7 @@ img {
   gap: 16px 32px;
 }
 
-#main-content .section-heading:has(> a) > div {
+#main-content .section-heading:is(:has(> a), :has(> [class*="_sectionLinks_"])) > div:not([class*="_sectionLinks_"]) {
   flex: 1 1 32rem;
   min-width: 0;
 }
