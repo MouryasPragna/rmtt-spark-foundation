@@ -119,6 +119,24 @@ export function IndustryDetail() {
         </div>
       </section>
 
+      {page.featured && (
+        <section className={styles.section} aria-labelledby="featured-heading">
+          <div className={`container ${styles.featured}`}>
+            <div className={styles.featuredPhoto}>
+              <img src={page.featured.src} alt={page.featured.alt} width={960} height={1200} loading="lazy" decoding="async" />
+            </div>
+            <div>
+              <div className="section-heading">
+                <div className="section-eyebrow">Featured tool</div>
+                <h2 id="featured-heading">{page.featured.title}</h2>
+              </div>
+              <p className={styles.featuredCaption}>{page.featured.caption}</p>
+              <Link to="/contact#enquiry" className={styles.textLink}>Send your component drawing <ArrowRight size={16} aria-hidden="true" /></Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {page.highlight && (
         <section className={styles.section} aria-labelledby="highlight-heading">
           <div className={`container ${styles.highlight}`}>

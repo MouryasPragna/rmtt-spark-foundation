@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Plus } from 'lucide-react';
 import PageHero from '../components/PageHero';
-import heroPhoto from '../assets/factory-hero-floor.jpg.asset.json';
 import { faqGroups, faqItems } from '../data/faq';
 import { siteConfig } from '../lib/siteConfig';
 import styles from './Faq.module.css';
@@ -21,7 +20,7 @@ export default function Faq() {
   return (
     <div className={styles.main}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <PageHero image={heroPhoto.url} alt="RMTT manufacturing facility">
+      <PageHero image="images/hero/faq-hero.webp" alt="Close-up of the cutting edges of a RIDDHI PCD tool" focus="50% 45%">
         <div className="container">
           <h1 className={styles.pageTitle}>Frequently asked questions</h1>
           <p>Answers about our tools, how they are made and how to send an enquiry.</p>

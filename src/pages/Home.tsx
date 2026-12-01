@@ -6,6 +6,7 @@ import { serviceBlocks } from '../data/services';
 import { industries, industryHref } from '../data/industries';
 import ZoomImage from '../components/ZoomImage';
 import splitPhoto from '../assets/home-split-finishing.webp';
+import ctaPhoto from '../assets/cta-cutter-end.webp';
 import { facts } from '../data/facts';
 import CountUpText from '../components/CountUpText';
 import { rangePhotos } from '../data/rangePhotos';
@@ -193,7 +194,7 @@ export default function Home() {
       </section>
 
       {/* CTA Banner */}
-      <section className={styles.ctaSection}>
+      <section className={styles.ctaSection} data-surface="dark" style={{ ['--cta-photo' as string]: `url(${ctaPhoto})` }}>
         <div className="container">
           <div
             className={`${styles.ctaInner}`}
