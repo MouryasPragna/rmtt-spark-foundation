@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
 import { areaName, categories, productNavigation } from './productsData';
 import styles from './Products.module.css';
 
@@ -21,6 +21,7 @@ export default function Products() {
         <h2 id="solutions-heading" className={styles.catTitle}>Solution areas</h2>
         <p className={styles.sectionHeadSub}>Four tool technologies, one manufacturing standard — choose a competence to explore its programme.</p>
       </div>
+      <Link to="/tool-finder" className={styles.finderLink}>Not sure which tool? Use the tool finder <ArrowRight size={16} aria-hidden="true" /></Link>
       <div className={styles.productsLayout}>
         <nav className={styles.solutionNav} aria-label="Product solution areas" data-focus-surface="dark">
           {productNavigation.map(area => (

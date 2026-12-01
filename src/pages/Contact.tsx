@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { MATERIAL_GROUPS, OPERATIONS } from '../data/toolFinder';
 import PageHero from '../components/PageHero';
 import { MapPin, Phone, Mail, Send, ArrowUpRight, Download, ArrowRight } from 'lucide-react';
 import styles from './Contact.module.css';
@@ -21,6 +22,22 @@ const initialForm: RfqForm = { name: '', company: '', email: '', phone: '', tool
 
 export default function Contact() {
   const [form, setForm] = useState<RfqForm>(initialForm);
+  const [params] = useSearchParams();
+  // Prefill from the tool finder ("Send your drawing"). Only known labels are accepted, and it runs
+  // after mount so the pre-rendered form and the first browser render match.
+  useEffect(() => {
+    const tool = OPERATIONS.find(item => item.label === params.get('tool'))?.label;
+    const material = MATERIAL_GROUPS.find(item => item.label === params.get('material'))?.label;
+    const industry = industryOptions.find(label => label === params.get('industry'));
+    if (!tool && !material && !industry) return;
+    const frame = requestAnimationFrame(() => setForm(current => ({
+      ...current,
+      toolType: current.toolType || tool || '',
+      material: current.material || material || '',
+      industry: current.industry || industry || '',
+    })));
+    return () => cancelAnimationFrame(frame);
+  }, [params]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState('');
   const [sending, setSending] = useState(false);

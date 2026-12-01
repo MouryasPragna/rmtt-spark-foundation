@@ -39,6 +39,7 @@ export default function Footer() {
               <h2 className={styles.colTitle}>Products</h2>
               <ul className={styles.links}>
                 {productNavigation.map(area => <li key={area.href}><Link to={area.href}>{area.label}</Link></li>)}
+                <li><Link to="/tool-finder">Tool finder</Link></li>
               </ul>
             </div>
 

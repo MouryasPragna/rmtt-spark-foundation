@@ -135,7 +135,7 @@ export default function Navbar() {
                         ))}
                       </div>
                       <div className={styles.megaFoot}>
-                        <Link to="/products" className={styles.megaAll}>All products <ArrowRight size={16} aria-hidden="true" /></Link>
+                        <span className={styles.megaLinks}><Link to="/products" className={styles.megaAll}>All products <ArrowRight size={16} aria-hidden="true" /></Link><Link to="/tool-finder" className={styles.megaAll}>Tool finder <ArrowRight size={16} aria-hidden="true" /></Link></span>
                         <span>Need a special tool? <Link to="/contact#enquiry">Send your drawing</Link></span>
                       </div>
                     </div>
@@ -206,6 +206,7 @@ export default function Navbar() {
           </nav>
           <nav aria-label="Products" className={styles.drawerView} data-view="products" inert={mobileView !== 'products'}>
             <Link to="/products" className={styles.drawerLink}>All products<ChevronRight size={18} aria-hidden="true" /></Link>
+            <Link to="/tool-finder" className={styles.drawerLink}>Tool finder<ChevronRight size={18} aria-hidden="true" /></Link>
             {productOptions.map(area => (
               <div key={area.href} className={styles.drawerGroup}>
                 <Link to={area.href} className={styles.drawerArea}>

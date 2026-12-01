@@ -606,3 +606,5 @@
 /* PCD Technology: the material and manufacturing block follows the anatomy drawing. */
 .afterAnatomy { margin-top: var(--section-spacing); }
 .techBlocks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.finderLink { display: inline-flex; align-items: center; gap: 6px; margin: -12px 0 24px; color: var(--cta); font-weight: 600; font-size: var(--text-md); }
+.finderLink:hover { text-decoration: underline; text-underline-offset: 3px; }

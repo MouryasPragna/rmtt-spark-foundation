@@ -12,6 +12,7 @@ const pages: Record<string, [string, string]> = {
   '/applications': ['Applications', 'Explore cutting tool applications for automotive, aerospace and precision machining.'],
   '/services': ['Technology & services', 'Application engineering, custom solutions and the SAACKE, VOLLMER and Walter Helicheck equipment behind our tools.'],
   '/news': ['News & Articles', 'Company news and technical articles on cutting tools from Riddhi Machine Tool Technology.'],
+  '/tool-finder': ['Tool finder', 'Find the right RIDDHI cutting tool: choose milling, drilling, reaming or boring and your workpiece material to see solid carbide, PCD and brazed tools.'],
   '/industries': ['Industries', INDUSTRIES_META_DESCRIPTION],
   ...Object.fromEntries(industryPages.map(page => [`/industries/${page.slug}`, [`${page.label} cutting tools`, page.metaDescription] as [string, string]])),
   '/contact': ['Contact us', 'Contact Riddhi Machine Tool Technology to discuss your tooling requirements and download the product catalogue.'],
