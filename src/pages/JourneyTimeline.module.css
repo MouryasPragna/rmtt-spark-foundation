@@ -194,3 +194,19 @@
   .cardMark { font-size: 88px; }
   .cardBody { padding: 22px; }
 }
+
+/* Phones and small tablets: one vertical timeline with every milestone, a dot per year on a line. */
+.mobileList { display: none; }
+@media (max-width: 900px) {
+  .timeline { display: none; }
+  .mobileList { display: block; list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; }
+  .mobileList::before { content: ''; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+  .mobileItem { position: relative; padding-bottom: 32px; }
+  .mobileItem:last-child { padding-bottom: 0; }
+  .mobileItem::before { content: ''; position: absolute; left: -28px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 3px solid var(--btn-bg); box-sizing: border-box; }
+  .mobileItem:last-child::before { background: var(--btn-bg); }
+  .mobileYear { display: block; font-size: var(--text-lg); font-weight: 700; color: var(--btn-bg); line-height: 1.2; margin-bottom: 4px; }
+  .mobileTitle { font-size: var(--text-lg); font-weight: 700; color: var(--navy); margin: 0 0 6px; line-height: 1.35; }
+  .mobileText { font-size: var(--text-md); line-height: 1.6; color: var(--text-secondary); margin: 0 0 12px; }
+  .mobileImg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
+}

@@ -109,6 +109,17 @@ export default function JourneyTimeline() {
               : <div className={styles.cardMark} aria-hidden="true">{current.year}</div>}
           </article>
         </div>
+        {/* Phones and small tablets: every milestone in one vertical timeline (no sideways scrolling). */}
+        <ol className={styles.mobileList} aria-label="Milestones">
+          {milestones.map(m => (
+            <li key={m.year} className={styles.mobileItem}>
+              <span className={styles.mobileYear}>{m.year}</span>
+              <h3 className={styles.mobileTitle}>{m.title}</h3>
+              <p className={styles.mobileText}>{m.text}</p>
+              {m.image && <img className={styles.mobileImg} src={m.image} alt={m.alt ?? ''} width={640} height={360} loading="lazy" decoding="async" />}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
