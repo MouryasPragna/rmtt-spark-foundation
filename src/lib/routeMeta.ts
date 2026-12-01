@@ -22,6 +22,17 @@ const pages: Record<string, [string, string]> = {
  * a search snippet (aim: 120–160 characters). A null title keeps the page's own title.
  */
 const overrides: Record<string, [string | null, string]> = {
+  // Search snippets only (1 Dec 2026): page text is unchanged.
+  "/": [null, "Riddhi Machine Tool Technology makes solid carbide, PCD and brazed carbide cutting tools in Bengaluru for automotive, aerospace and precision engineering."],
+  "/about": [null, "About Riddhi Machine Tool Technology: a Bengaluru manufacturer of solid carbide and PCD cutting tools for automotive, aerospace and precision engineering."],
+  "/contact": [null, "Contact Riddhi Machine Tool Technology in Bengaluru to discuss your tooling requirements: send your drawing, call, email or message us on WhatsApp."],
+  "/services": [null, "Application engineering, custom solutions and case studies, backed by SAACKE 5-axis grinding, VOLLMER EDM and Walter Helicheck measurement in Bengaluru."],
+  "/products/specialized": [null, "RIDDHI specialized solutions: combination, form and stepped special tools in PCD and brazed carbide, manufactured to customer-specific requirements."],
+  "/products/brazed-carbide-form-tool": [null, "RIDDHI brazed carbide form tool: profiled carbide tips brazed to a heat-treated steel body and ground to the required form on 5-axis CNC equipment."],
+  "/products/special-carbide-tool": [null, "RIDDHI special carbide tool: an application-engineered brazed tool manufactured in Bengaluru to customer-specific component and process requirements."],
+  "/products/pcd-form-tool": [null, "RIDDHI PCD form tool: purpose-designed PCD form geometry for accurate profiles and long machining cycles on aluminium parts, made in Bengaluru."],
+  "/products/pcd-special-tool": [null, "RIDDHI PCD special tool: a custom PCD cutting solution for aluminium machining, manufactured in Bengaluru to the component and process requirements."],
+  "/products/stepped-special-tool": [null, "RIDDHI stepped special tool: a brazed carbide tool with stepped geometry, made in Bengaluru to suit the required machining sequence and component."],
   "/products/pcd/pcd-tooling": ["PCD Tool Solutions", "Application-based PCD drilling, milling, reaming and boring tools for aluminium machining, designed and manufactured by RIDDHI in Bengaluru."],
   "/products/solid-carbide/sc-end-mills": ["Solid Carbide End Mills", "RIDDHI solid carbide end mills, 2–32 mm with 2–6 flutes: multi-helix, edge-honed and coated for steel, cast iron, titanium, Inconel and aluminium."],
   "/products/solid-carbide/sc-reamers": ["Solid Carbide Reamers", "RIDDHI solid carbide reamers, 2–32 mm, with internal coolant and H6/H7 tolerances for precision bores in cast iron, steel, titanium and Inconel."],
