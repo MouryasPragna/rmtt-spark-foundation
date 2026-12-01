@@ -54,7 +54,7 @@ const GROUP = [
   'industryTags', 'industryCards', 'prodGrid', 'svcGrid', 'techRight',
   'solutionTiles', 'familiesGrid', 'capGrid', 'productCards', 'figures',
   'servicesGrid', 'processSteps', 'machinesGrid', 'keyResults',
-  'solutionsList', 'splitList', 'techBlocks', 'drawingToToolPair', 'applicationList', 'list', 'mvPoints',
+  'solutionsList', 'splitList', 'mobileList', 'techBlocks', 'drawingToToolPair', 'applicationList', 'list', 'mvPoints',
 ].map(name => `#main-content [class*="_${name}_"]`).concat('#main-content [class*="_specTable_"] tbody').join(',');
 
 /** How long to keep the transition rules after a reveal, so card hover transitions take over. */

@@ -961,32 +961,31 @@
 :global(:is(#who-we-are, #journey, #goals, #purpose, #values, #find-us)) { scroll-margin-top: 140px; }
 @media (max-width: 600px) { .sectionNavLink { padding: 0 14px; font-size: var(--text-sm); } }
 
-/* ── Purpose & values refresh (1 Dec 2026) ── */
+/* ── Purpose & values (typographic, no icons or numbers; client 1 Dec 2026) ──
+   Purpose: each principle is a row — large title left, text right — divided by hairlines; the closing
+   line is a navy pull-quote. Values: a dark navy band, four columns divided by hairlines, each with a
+   short orange rule over a large title. */
 .purposeSection { background: var(--surface); }
-.principlesGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.principleCard { position: relative; overflow: hidden; background: var(--white); border: 1px solid var(--border-light); border-top: 3px solid var(--navy); border-radius: var(--radius); padding: 32px 28px 30px; }
-.principleNum { position: absolute; top: 10px; right: 18px; font-size: 72px; line-height: 1; font-weight: 700; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px rgba(30, 51, 68, 0.12); pointer-events: none; }
-.principleIconWrap { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(185, 80, 0, 0.1); color: var(--btn-bg); margin-bottom: 20px; }
-.principleTitle { font-size: var(--type-small-heading-size); line-height: 1.3; font-weight: 700; color: var(--navy); margin: 0 0 12px; }
-.principleDesc { font-size: var(--text-md); line-height: 1.7; color: var(--text-secondary); margin: 0; }
+.principlesGrid { display: block; border-top: 1px solid var(--border); }
+.principleCard { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: baseline; padding: 32px 0; background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none; }
+.principleTitle { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; color: var(--navy); margin: 0; }
+.principleDesc { font-size: var(--text-lg); line-height: 1.7; color: var(--text-secondary); margin: 0; }
 
-.philosophyQuote { position: relative; margin: clamp(40px, 5vw, 64px) 0 0; padding: clamp(32px, 4vw, 48px) clamp(28px, 5vw, 64px); background: var(--navy); border-radius: var(--radius); border: 0; color: var(--white); }
-.quoteMark { color: var(--section-heading-accent-on-dark, #F0913A); margin-bottom: 12px; }
+.philosophyQuote { position: relative; margin: clamp(40px, 5vw, 64px) 0 0; padding: clamp(32px, 4vw, 48px) clamp(28px, 5vw, 64px); background: var(--navy); border-radius: var(--radius); border: 0; border-left: 4px solid var(--btn-bg); color: var(--white); }
 .philosophyQuote blockquote { margin: 0; }
-:global(#main-content) .philosophyQuote p { margin: 0; font-size: clamp(20px, 2.1vw, 28px); line-height: 1.45; font-weight: 600; color: var(--white); max-width: 920px; }
 
 .valuesSection { background: var(--navy); color: var(--white); }
 .valuesTitle { color: var(--section-heading-accent-on-dark, #F0913A); }
 .valuesGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
 .valueCard { background: transparent; border: 0; border-left: 1px solid rgba(255, 255, 255, 0.16); border-radius: 0; padding: 36px 28px 8px; box-shadow: none; }
 .valueCard:first-child { border-left: 0; padding-left: 0; }
-.valueCard:hover { transform: none; box-shadow: none; background: transparent; }
-.valueIcon { color: var(--section-heading-accent-on-dark, #F0913A); margin-bottom: 20px; }
 .valueTitle { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.2; font-weight: 700; color: var(--white); margin: 0 0 12px; }
+.valueTitle::before { content: ''; display: block; width: 32px; height: 3px; background: var(--btn-bg); margin-bottom: 18px; }
 .valueDesc { font-size: var(--text-md); line-height: 1.65; color: var(--on-dark-muted); margin: 0; }
 
-@media (max-width: 1000px) {
-  .principlesGrid { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+  .principleCard { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
+  .principleDesc { font-size: var(--text-md); }
   .valuesGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .valueCard:nth-child(3) { border-left: 0; padding-left: 0; }
   .valueCard:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, 0.16); }
@@ -996,4 +995,5 @@
   .valueCard { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
   .valueCard:first-child { border-top: 0; }
 }
-:global(#main-content) .valueCard:hover { transform: none; box-shadow: none; }
+:global(#main-content) :is(.valueCard, .principleCard):hover { transform: none; box-shadow: none; }
+:global(#main-content) .philosophyQuote p { margin: 0; font-size: clamp(20px, 2.1vw, 28px); line-height: 1.45; font-weight: 600; color: var(--white); max-width: 920px; }
