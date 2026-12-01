@@ -17,6 +17,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const About = lazy(() => import('./pages/About'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
 const Faq = lazy(() => import('./pages/Faq'));
+const Industries = lazy(() => import('./pages/Industries'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 /** Everything inside the router. The browser wraps it in BrowserRouter (below);
@@ -47,6 +48,8 @@ export function AppShell() {
         <Route path="/news" element={<Navigate to="/" replace />} />
         <Route path="/news/:id" element={<Navigate to="/" replace />} />
         <Route path="/faq" element={<Faq />} />
+        <Route path="/industries" element={<Industries />} />
+        <Route path="/industries/:slug" element={<Industries />} />
         <Route path="/privacy" element={<LegalPage title="Privacy Policy" />} />
         <Route path="/terms" element={<LegalPage title="Terms of Use" />} />
         <Route path="*" element={<NotFound />} />

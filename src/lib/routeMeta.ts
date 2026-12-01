@@ -2,6 +2,7 @@ import { products } from '../data/products';
 import { categories } from '../pages/productsData';
 import { getNewsById } from '../data/news';
 import { siteConfig } from './siteConfig';
+import { INDUSTRIES_META_DESCRIPTION, industryPages } from '../data/industryPages';
 
 const pages: Record<string, [string, string]> = {
   '/': ['Precision cutting tools', 'Riddhi Machine Tool Technology manufactures solid carbide, PCD and brazed carbide cutting tools in Bengaluru.'],
@@ -11,6 +12,8 @@ const pages: Record<string, [string, string]> = {
   '/applications': ['Applications', 'Explore cutting tool applications for automotive, aerospace and precision machining.'],
   '/services': ['Technology & services', 'Application engineering, custom solutions and the SAACKE, VOLLMER and Walter Helicheck equipment behind our tools.'],
   '/news': ['News & Articles', 'Company news and technical articles on cutting tools from Riddhi Machine Tool Technology.'],
+  '/industries': ['Industries', INDUSTRIES_META_DESCRIPTION],
+  ...Object.fromEntries(industryPages.map(page => [`/industries/${page.slug}`, [`${page.label} cutting tools`, page.metaDescription] as [string, string]])),
   '/contact': ['Contact us', 'Contact Riddhi Machine Tool Technology to discuss your tooling requirements and download the product catalogue.'],
 };
 

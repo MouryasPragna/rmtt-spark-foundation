@@ -44,7 +44,7 @@ const PHOTO = [
 const GROUP = [
   'factsGrid', 'missionVisionGrid', 'principlesGrid', 'valuesGrid',
   'contactCards', 'nextSteps',
-  'industryTags', 'prodGrid', 'svcGrid', 'techRight',
+  'industryTags', 'industryCards', 'prodGrid', 'svcGrid', 'techRight',
   'solutionTiles', 'familiesGrid', 'capGrid', 'productCards', 'figures',
   'servicesGrid', 'processSteps', 'machinesGrid', 'caseGrid',
   'solutionsList', 'techBlocks', 'drawingToToolPair', 'applicationList', 'list', 'mvPoints',
