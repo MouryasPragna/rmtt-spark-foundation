@@ -267,9 +267,9 @@ img {
   width: fit-content;
   max-width: 100%;
   color: var(--section-label);
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   line-height: 1.4;
   text-transform: uppercase;
   margin-bottom: 12px;
