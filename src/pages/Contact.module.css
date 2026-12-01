@@ -416,3 +416,6 @@ a.contactValue:hover {
 .legalBody .legalSection p { color: var(--text-secondary); line-height: 1.7; margin-top: 10px; }
 .legalDraft { margin: 0 0 32px; padding: 14px 18px; border: 1px solid var(--border); border-left: 3px solid var(--btn-bg); border-radius: var(--radius-lg); background: var(--white); color: var(--text); font-size: var(--text-sm); }
 .legalHeading { color: var(--section-heading-accent); }
+
+/* An odd last field takes the full row instead of sitting alone in the left column. */
+.formRow > :last-child:nth-child(odd) { grid-column: 1 / -1; }

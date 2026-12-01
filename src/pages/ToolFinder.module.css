@@ -48,3 +48,9 @@
 }
 @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .chip span { transition: none; } }
+
+/* Results: rows wrap and a short last row is centred. */
+.cards { display: flex; flex-wrap: wrap; justify-content: center; }
+.cards > li { flex: 0 1 calc((100% - 40px) / 3); }
+@media (max-width: 1200px) { .cards > li { flex-basis: calc((100% - 20px) / 2); } }
+@media (max-width: 560px) { .cards > li { flex-basis: 100%; } }

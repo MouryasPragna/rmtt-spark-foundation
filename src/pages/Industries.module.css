@@ -71,3 +71,9 @@
 @media (max-width: 600px) {
   .industryCards, .productCards { grid-template-columns: 1fr; }
 }
+
+/* Tool cards: rows wrap and a short last row is centred (no orphan in the corner). */
+.productCards { display: flex; flex-wrap: wrap; justify-content: center; }
+.productCards > li { flex: 0 1 calc((100% - 48px) / 3); }
+@media (max-width: 1000px) { .productCards > li { flex-basis: calc((100% - 24px) / 2); } }
+@media (max-width: 600px) { .productCards > li { flex-basis: 100%; } }

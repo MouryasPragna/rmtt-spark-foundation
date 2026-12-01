@@ -10,8 +10,7 @@ import visionPhoto from '../assets/about-vision-helicheck.webp';
 import type { CSSProperties } from 'react';
 import PhotoPlaceholder from '../components/PhotoPlaceholder';
 import { siteConfig } from '../lib/siteConfig';
-import { industries } from '../data/industries';
-import { categories } from './productsData';
+import { facts } from '../data/facts';
 
 // Panel backgrounds: client photos (Drive "FOR WEBSITE / Slide/cover images"), cropped to the panel shape.
 const missionVision = [
@@ -39,15 +38,6 @@ const missionVision = [
   },
 ];
 
-// Key facts, all taken from the site's own copy: founding and milestone years, the four product
-// families on the Products page, the industries list and the 5-axis grinding capability.
-const facts = [
-  { value: '2013', label: 'Founded in Bengaluru' },
-  { value: '2017', label: 'Manufacturing since' },
-  { value: String(categories.length), label: 'Product families' },
-  { value: String(industries.length), label: 'Industries served' },
-  { value: '5-axis', label: 'CNC tool grinding' },
-];
 
 const principles = [
   {
