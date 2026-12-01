@@ -11,6 +11,7 @@ import type { CSSProperties } from 'react';
 import PhotoPlaceholder from '../components/PhotoPlaceholder';
 import { siteConfig } from '../lib/siteConfig';
 import { facts } from '../data/facts';
+import otechBand from '../assets/about-otech-band.webp';
 
 // Panel backgrounds: client photos (Drive "FOR WEBSITE / Slide/cover images"), cropped to the panel shape.
 const missionVision = [
@@ -102,6 +103,14 @@ export default function About() {
       </section>
 
       <JourneyTimeline />
+
+      {/* Full-width process photograph (client, Nov 2026) with the approved tagline. */}
+      <figure className={styles.photoBand}>
+        <img src={otechBand} alt="Tool holders and a solid carbide drill on the Otech machine at the RIDDHI facility" width={1600} height={900} loading="lazy" decoding="async" />
+        <figcaption className={styles.photoBandText}>
+          <span className="container">Engineering confidence in every cut</span>
+        </figcaption>
+      </figure>
       {/* Mission & Vision */}
       <section className={styles.missionVisionSection}>
         <div className="container">

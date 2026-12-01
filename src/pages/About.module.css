@@ -949,3 +949,15 @@
 
 /* Follows the white timeline band, so it continues it rather than adding a second gap. */
 .missionVisionSection { padding-top: 0; }
+
+/* Full-width photo band: the machine sits left, the tagline on the photo's own white space right. */
+.photoBand { position: relative; margin: 0; height: clamp(280px, 46vw, 680px); overflow: hidden; background: #eef0f1; }
+.photoBand img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 70%; }
+.photoBandText { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; }
+.photoBandText > span { display: block; padding-left: 58%; font-size: clamp(26px, 3.2vw, 46px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--navy); text-align: left; text-wrap: balance; }
+@media (max-width: 700px) {
+  .photoBand { height: auto; aspect-ratio: auto; display: flex; flex-direction: column; background: var(--white); }
+  .photoBand img { position: static; height: 240px; object-position: 25% 50%; }
+  .photoBandText { position: static; padding: 24px 0 8px; }
+  .photoBandText > span { padding-left: 0; }
+}
