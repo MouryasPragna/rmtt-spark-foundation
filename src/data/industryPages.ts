@@ -11,6 +11,7 @@ import { products, type Product } from './products';
 import { categories } from '../pages/productsData';
 import { productPath } from '../lib/redirects';
 import { rangePhotos } from './rangePhotos';
+import throttleTool from '../assets/automotive-throttle-tool.webp';
 
 export type IndustryPage = {
   slug: string;
@@ -23,6 +24,8 @@ export type IndustryPage = {
   heroLine: string;
   /** Approved paragraphs for the introduction. */
   intro: string[];
+  /** Optional featured tool photo; the caption is only what is engraved on the tool. */
+  featured?: { src: string; alt: string; title: string; caption: string };
   /** Optional approved highlight block with a link to the tool it describes. */
   highlight?: { title: string; body: string; link: { to: string; label: string } };
   metaDescription: string;
@@ -55,6 +58,12 @@ export const industryPages: IndustryPage[] = [
     heroFocus: '55% 50%',
     heroLine: PCD_ALUMINIUM,
     intro: [PRECISION_BORES, REAMING_MATERIALS],
+    featured: {
+      src: throttleTool,
+      alt: 'RIDDHI tool RDH70-0423 on its flange holder, engraved TLG-2028 (Throttle Body)',
+      title: 'A tool for a throttle body',
+      caption: 'RIDDHI RDH70-0423, engraved TLG-2028 (Throttle Body).',
+    },
     metaDescription:
       'RIDDHI cutting tools for automotive machining: PCD tools for aluminium parts, solid carbide reamers for precision bores and special PCD tools.',
   },

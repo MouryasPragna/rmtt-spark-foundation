@@ -787,3 +787,10 @@
   .splitPhoto { aspect-ratio: 16 / 10; }
 }
 @media (max-width: 560px) { .splitList { grid-template-columns: 1fr; } }
+
+/* Closing band: the client's end-view photo of a PCD cutter under a navy tint (decorative background). */
+.ctaSection { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); }
+.ctaSection::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--cta-photo) center 45% / cover no-repeat; }
+.ctaSection::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(22, 36, 47, 0.94) 0%, rgba(30, 51, 68, 0.86) 55%, rgba(30, 51, 68, 0.7) 100%); }
+:global(#main-content) .ctaSection .ctaTitle { color: var(--white); }
+:global(#main-content) .ctaSection .ctaSub { color: var(--on-dark-muted); }

@@ -46,6 +46,7 @@ const PHOTO = [
   '[class*="_photos_"]',
   '[class*="_photoBand_"]',
   '[class*="_mapalPhoto_"]',
+  '[class*="_featuredPhoto_"]',
 ].map(s => `#main-content ${s}`).join(',');
 
 /** Groups whose direct children reveal in sequence. */
