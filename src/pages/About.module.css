@@ -961,39 +961,32 @@
 :global(:is(#who-we-are, #journey, #goals, #purpose, #values, #find-us)) { scroll-margin-top: 140px; }
 @media (max-width: 600px) { .sectionNavLink { padding: 0 14px; font-size: var(--text-sm); } }
 
-/* ── Purpose & values (typographic, no icons or numbers; client 1 Dec 2026) ──
-   Purpose: each principle is a row — large title left, text right — divided by hairlines; the closing
-   line is a navy pull-quote. Values: a dark navy band, four columns divided by hairlines, each with a
-   short orange rule over a large title. */
-.purposeSection { background: var(--surface); }
-.principlesGrid { display: block; border-top: 1px solid var(--border); }
-.principleCard { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: baseline; padding: 32px 0; background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none; }
-.principleTitle { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; color: var(--navy); margin: 0; }
-.principleDesc { font-size: var(--text-lg); line-height: 1.7; color: var(--text-secondary); margin: 0; }
-
-.philosophyQuote { position: relative; margin: clamp(40px, 5vw, 64px) 0 0; padding: clamp(32px, 4vw, 48px) clamp(28px, 5vw, 64px); background: var(--navy); border-radius: var(--radius); border: 0; border-left: 4px solid var(--btn-bg); color: var(--white); }
-.philosophyQuote blockquote { margin: 0; }
-
-.valuesSection { background: var(--navy); color: var(--white); }
-.valuesTitle { color: var(--section-heading-accent-on-dark, #F0913A); }
-.valuesGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
-.valueCard { background: transparent; border: 0; border-left: 1px solid rgba(255, 255, 255, 0.16); border-radius: 0; padding: 36px 28px 8px; box-shadow: none; }
-.valueCard:first-child { border-left: 0; padding-left: 0; }
-.valueTitle { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.2; font-weight: 700; color: var(--white); margin: 0 0 12px; }
-.valueTitle::before { content: ''; display: block; width: 32px; height: 3px; background: var(--btn-bg); margin-bottom: 18px; }
-.valueDesc { font-size: var(--text-md); line-height: 1.65; color: var(--on-dark-muted); margin: 0; }
-
+/* ── Purpose & values: MAPAL pattern (photo beside plain text) ── */
+.purposeSection { background: var(--white); }
+.valuesSection { background: var(--surface); color: inherit; }
+.mapalSplit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.mapalReverse { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.mapalReverse .mapalPhoto { order: 2; }
+.mapalTextOnly { grid-template-columns: minmax(0, 1fr); }
+.mapalTextOnly .mapalText { max-width: 880px; }
+.mapalPhoto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+.mapalPhoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mapalPhoto > :not(img) { position: absolute; inset: 0; }
+.mapalText :global(.section-heading) { margin-bottom: 24px; }
+.mapalList { list-style: none; margin: 0; padding: 0; }
+.mapalList > li { padding: 20px 0; border-top: 1px solid var(--border); }
+.mapalList > li:last-child { border-bottom: 1px solid var(--border); }
+.mapalValues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+.mapalValues > li:nth-last-child(2) { border-bottom: 1px solid var(--border); }
+.mapalItemTitle { font-size: var(--text-lg); font-weight: 700; color: var(--navy); margin: 0 0 6px; }
+:global(#main-content) .mapalItemText { font-size: var(--text-md); line-height: 1.65; color: var(--text-secondary); margin: 0; }
+:global(#main-content) .mapalClosing { margin: 24px 0 0; font-size: var(--text-lg); line-height: 1.6; font-weight: 600; color: var(--navy); }
 @media (max-width: 900px) {
-  .principleCard { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
-  .principleDesc { font-size: var(--text-md); }
-  .valuesGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .valueCard:nth-child(3) { border-left: 0; padding-left: 0; }
-  .valueCard:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, 0.16); }
+  .mapalSplit, .mapalReverse { grid-template-columns: minmax(0, 1fr); }
+  .mapalReverse .mapalPhoto { order: 0; }
+  .mapalPhoto { aspect-ratio: 16 / 10; }
 }
 @media (max-width: 560px) {
-  .valuesGrid { grid-template-columns: 1fr; }
-  .valueCard { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
-  .valueCard:first-child { border-top: 0; }
+  .mapalValues { grid-template-columns: 1fr; }
+  .mapalValues > li:nth-last-child(2) { border-bottom: 0; }
 }
-:global(#main-content) :is(.valueCard, .principleCard):hover { transform: none; box-shadow: none; }
-:global(#main-content) .philosophyQuote p { margin: 0; font-size: clamp(20px, 2.1vw, 28px); line-height: 1.45; font-weight: 600; color: var(--white); max-width: 920px; }

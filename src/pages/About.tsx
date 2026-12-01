@@ -1,7 +1,7 @@
 import PageHero from '../components/PageHero';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CircleCheck as CheckCircle2, MapPin, Factory } from 'lucide-react';
+import { ArrowRight, CircleCheck as CheckCircle2, MapPin, Factory, Camera } from 'lucide-react';
 import styles from './About.module.css';
 import JourneyTimeline from './JourneyTimeline';
 import factoryCollage from '../assets/factory-hero-collage.jpg.asset.json';
@@ -9,6 +9,7 @@ import missionPhoto from '../assets/about-mission-saacke.webp';
 import visionPhoto from '../assets/about-vision-helicheck.webp';
 import type { CSSProperties } from 'react';
 import PhotoPlaceholder from '../components/PhotoPlaceholder';
+import { SHOW_PENDING } from '../lib/contentPending';
 import { siteConfig } from '../lib/siteConfig';
 import { facts } from '../data/facts';
 
@@ -72,6 +73,10 @@ const values = [
     desc: 'Long-term relationships grounded in technical support and trust.',
   },
 ];
+
+/** Client photos for Purpose and Values (to be supplied); leave undefined until then. */
+const purposePhoto: { src: string; alt: string } | undefined = undefined;
+const valuesPhoto: { src: string; alt: string } | undefined = undefined;
 
 const ABOUT_SECTIONS = [
   { id: 'who-we-are', label: 'Who we are' },
@@ -175,48 +180,55 @@ export default function About() {
         </div>
       </section>
 
-      {/* Purpose & Philosophy */}
+      {/* Purpose & philosophy and Our values: MAPAL "key values" pattern — a photo beside plain text,
+          no icons, numbers or cards. Photos come from the client (set purposePhoto / valuesPhoto below);
+          until then previews show a placeholder and the live site shows the text alone. */}
       <section id="purpose" className={styles.purposeSection}>
-        <div className="container">
-          <div className={`section-heading ${styles.purposeHead}`}>
-            <div className="section-eyebrow">Our purpose</div>
-            <h2 className={styles.purposeTitle}>Purpose & philosophy</h2>
-            <p className={styles.purposeSub}>
-              Our approach is guided by three core principles.
-            </p>
+        <div className={`container ${styles.mapalSplit} ${purposePhoto || SHOW_PENDING ? '' : styles.mapalTextOnly}`}>
+          {(purposePhoto || SHOW_PENDING) && (
+            <div className={styles.mapalPhoto}>
+              {purposePhoto ? <img src={purposePhoto.src} alt={purposePhoto.alt} width={960} height={1200} loading="lazy" decoding="async" /> : <PhotoPlaceholder icon={Camera} />}
+            </div>
+          )}
+          <div className={styles.mapalText}>
+            <div className="section-heading">
+              <div className="section-eyebrow">Our purpose</div>
+              <h2>Purpose &amp; philosophy</h2>
+              <p>Our approach is guided by three core principles.</p>
+            </div>
+            <ul className={styles.mapalList}>
+              {principles.map(p => (
+                <li key={p.title}>
+                  <h3 className={styles.mapalItemTitle}>{p.title}</h3>
+                  <p className={styles.mapalItemText}>{p.desc}</p>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.mapalClosing}>These principles shape every product, every process and every partnership we build — making RMTT more than a supplier: a trusted manufacturing and technology partner.</p>
           </div>
-
-          <div className={styles.principlesGrid}>
-            {principles.map(p => (
-              <div key={p.title} className={styles.principleCard}>
-                <h3 className={styles.principleTitle}>{p.title}</h3>
-                <p className={styles.principleDesc}>{p.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <figure className={styles.philosophyQuote}>
-            <blockquote>
-              <p>These principles shape every product, every process and every partnership we build — making RMTT more than a supplier: a trusted manufacturing and technology partner.</p>
-            </blockquote>
-          </figure>
         </div>
       </section>
 
-      {/* Values */}
-      <section id="values" className={styles.valuesSection} data-surface="dark">
-        <div className="container">
-          <div className={`section-heading ${styles.valuesHead}`}>
-            <div className="section-eyebrow">What we stand for</div>
-            <h2 className={styles.valuesTitle}>Our values</h2>
-          </div>
-          <div className={styles.valuesGrid}>
-            {values.map(v => (
-              <div key={v.title} className={styles.valueCard}>
-                <h3 className={styles.valueTitle}>{v.title}</h3>
-                <p className={styles.valueDesc}>{v.desc}</p>
-              </div>
-            ))}
+      <section id="values" className={styles.valuesSection}>
+        <div className={`container ${styles.mapalSplit} ${styles.mapalReverse} ${valuesPhoto || SHOW_PENDING ? '' : styles.mapalTextOnly}`}>
+          {(valuesPhoto || SHOW_PENDING) && (
+            <div className={styles.mapalPhoto}>
+              {valuesPhoto ? <img src={valuesPhoto.src} alt={valuesPhoto.alt} width={960} height={1200} loading="lazy" decoding="async" /> : <PhotoPlaceholder icon={Camera} />}
+            </div>
+          )}
+          <div className={styles.mapalText}>
+            <div className="section-heading">
+              <div className="section-eyebrow">What we stand for</div>
+              <h2>Our values</h2>
+            </div>
+            <ul className={`${styles.mapalList} ${styles.mapalValues}`}>
+              {values.map(v => (
+                <li key={v.title}>
+                  <h3 className={styles.mapalItemTitle}>{v.title}</h3>
+                  <p className={styles.mapalItemText}>{v.desc}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
