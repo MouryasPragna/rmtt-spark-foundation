@@ -124,8 +124,10 @@
 
 /* Default browser scrolling: no smooth-scroll override. */
 
+/* clip, not hidden: hidden on both html and body turns body into its own scroll box, which stops
+   position: sticky (section tabs, filter bars) from working. */
 html, body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -265,9 +267,9 @@ img {
   width: fit-content;
   max-width: 100%;
   color: var(--section-label);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
   line-height: 1.4;
   text-transform: uppercase;
   margin-bottom: 12px;

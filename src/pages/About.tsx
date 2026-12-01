@@ -1,5 +1,5 @@
 import PageHero from '../components/PageHero';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CircleCheck as CheckCircle2, MapPin, Factory } from 'lucide-react';
 import styles from './About.module.css';
@@ -11,7 +11,6 @@ import type { CSSProperties } from 'react';
 import PhotoPlaceholder from '../components/PhotoPlaceholder';
 import { siteConfig } from '../lib/siteConfig';
 import { facts } from '../data/facts';
-import otechBand from '../assets/about-otech-band.webp';
 
 // Panel backgrounds: client photos (Drive "FOR WEBSITE / Slide/cover images"), cropped to the panel shape.
 const missionVision = [
@@ -74,6 +73,46 @@ const values = [
   },
 ];
 
+const ABOUT_SECTIONS = [
+  { id: 'who-we-are', label: 'Who we are' },
+  { id: 'journey', label: 'Our journey' },
+  { id: 'goals', label: 'Our goals' },
+  { id: 'purpose', label: 'Our purpose' },
+  { id: 'values', label: 'Our values' },
+  { id: 'find-us', label: 'Find us' },
+];
+
+/** Section tabs like the product pages' family tabs; sticky under the header, the current section is marked. */
+function AboutSectionNav() {
+  const [current, setCurrent] = useState(ABOUT_SECTIONS[0].id);
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (visible) setCurrent(visible.target.id);
+    }, { rootMargin: '-140px 0px -55% 0px' });
+    ABOUT_SECTIONS.forEach(section => { const el = document.getElementById(section.id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, []);
+  return (
+    <nav className={styles.sectionNav} aria-label="On this page">
+      <div className={`container ${styles.sectionNavInner}`}>
+        {ABOUT_SECTIONS.map(section => (
+          <a key={section.id} href={`#${section.id}`} className={styles.sectionNavLink} aria-current={current === section.id ? 'true' : undefined} onClick={event => {
+            const target = document.getElementById(section.id);
+            if (!target) return;
+            event.preventDefault();
+            const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+            history.replaceState(null, '', `#${section.id}`);
+            setCurrent(section.id);
+          }}>{section.label}</a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 export default function About() {
   const [facilityPhotoUnavailable, setFacilityPhotoUnavailable] = useState(false);
   return (
@@ -84,8 +123,10 @@ export default function About() {
         <p className={styles.heroTagline}>Transforming raw materials into finer tools</p>
       </PageHero>
 
+      <AboutSectionNav />
+
       {/* At a glance: the hero's supporting copy plus key facts */}
-      <section className={styles.factsSection} aria-labelledby="facts-heading">
+      <section id="who-we-are" className={styles.factsSection} aria-labelledby="facts-heading">
         <div className="container">
           <h2 id="facts-heading" className="visually-hidden">At a glance</h2>
           <div className={styles.factsIntro}>
@@ -104,15 +145,8 @@ export default function About() {
 
       <JourneyTimeline />
 
-      {/* Full-width process photograph (client, Nov 2026) with the approved tagline. */}
-      <figure className={styles.photoBand}>
-        <img src={otechBand} alt="Tool holders and a solid carbide drill on the Otech machine at the RIDDHI facility" width={1600} height={900} loading="lazy" decoding="async" />
-        <figcaption className={styles.photoBandText}>
-          <span className="container">Engineering confidence in every cut</span>
-        </figcaption>
-      </figure>
       {/* Mission & Vision */}
-      <section className={styles.missionVisionSection}>
+      <section id="goals" className={styles.missionVisionSection}>
         <div className="container">
           <div className={`section-heading ${styles.missionVisionHead}`}>
             <div className="section-eyebrow">Our goals</div>
@@ -142,7 +176,7 @@ export default function About() {
       </section>
 
       {/* Purpose & Philosophy */}
-      <section className={styles.purposeSection}>
+      <section id="purpose" className={styles.purposeSection}>
         <div className="container">
           <div className={`section-heading ${styles.purposeHead}`}>
             <div className="section-eyebrow">Our purpose</div>
@@ -170,7 +204,7 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className={styles.valuesSection}>
+      <section id="values" className={styles.valuesSection}>
         <div className="container">
           <div className={`section-heading ${styles.valuesHead}`}>
             <div className="section-eyebrow">What we stand for</div>
@@ -188,7 +222,7 @@ export default function About() {
       </section>
 
       {/* Location */}
-      <section className={styles.locationSection}>
+      <section id="find-us" className={styles.locationSection}>
         <div className="container">
           <div className={styles.locationGrid}>
             <div className={styles.locationBody}>

@@ -75,7 +75,7 @@ export default function JourneyTimeline() {
     list.scrollTo({ left, behavior: 'smooth' });
   }, [active]);
   return (
-    <section className={styles.section} aria-labelledby="journey-heading">
+    <section id="journey" className={styles.section} aria-labelledby="journey-heading">
       <div className="container">
         <header className={`section-heading ${styles.head}`}>
           <h2 id="journey-heading" className={styles.title}>Milestones of innovation</h2>
