@@ -406,9 +406,9 @@
 @media (prefers-reduced-motion: reduce) { .specIcon :is(path, polyline) { transition: none !important; } }
 
 /* Process photographs under the manufacturing steps (dark band). */
-.processGallery { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.processGallery { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .processFigure { margin: 0; }
 .processPhoto { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius); background: rgba(255, 255, 255, 0.06); }
 .processPhoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .processCaption { margin-top: 12px; font-size: var(--text-sm); color: var(--on-dark-muted); }
-@media (max-width: 900px) { .processGallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .processGallery { grid-template-columns: minmax(0, 1fr); } }
