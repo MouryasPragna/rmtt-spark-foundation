@@ -1,223 +1,41 @@
-.footer {
-  background: var(--dark);
-  color: var(--on-dark-muted);
-  margin-top: auto;
-}
+.footer { background: var(--dark); color: var(--on-dark-muted); margin-top: auto; }
 
-.top {
-  padding: 64px 0 48px;
-  border-bottom: 1px solid var(--border-light);
-}
+.top { padding: 64px 0 48px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1.8fr 1fr 1fr 1.2fr 1fr;  /* ← add 5th column */
-  gap: 40px;
-}
+/* Four balanced columns: brand (wider), Products, Company, Contact. */
+.grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 48px; }
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; } .brand { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr 1fr; gap: 32px 24px; } .col:last-child { grid-column: 1 / -1; } }
 
-/* New column wrapper for Follow Us */
+.logoLink { display: inline-block; }
+.logoImg { display: block; height: 52px; width: auto; }
+.tagline { margin: 18px 0 0; max-width: 360px; font-size: var(--text-sm); line-height: 1.7; color: var(--on-dark-muted); }
+.brandRow { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
 
-@media (max-width: 900px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 36px;
-  }
-  .brand { grid-column: 1 / -1; }
-  .followCol { grid-column: 1 / -1; }
-}
+/* The Make in India mark is dark on transparent: shown on its own white tile so it stays legible. */
+.makeInIndia { display: inline-flex; align-items: center; height: 56px; padding: 6px 12px; background: var(--white); border-radius: var(--radius-lg); }
+.makeInIndia img { height: 44px; width: auto; display: block; }
 
-@media (max-width: 540px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-}
+.social { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.28); color: var(--white); transition: background 0.18s ease, border-color 0.18s ease; }
+.social:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--white); }
 
-.logoImg {
-  display: inline-block;
-  height: 56px;
-  width: auto;
-  max-width: 220px;
-  object-fit: contain;
-  background: #fff;
-  padding: 8px 14px;
-  border-radius: var(--radius-lg);
-  margin-bottom: 18px;
-}
+.colTitle { margin: 0 0 18px; font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); }
 
-.logo {
-  height: 40px;
-  width: auto;
-  object-fit: contain;
-  margin-bottom: 16px;
-  filter: brightness(0) invert(1);
-  opacity: 0.9;
-}
+.links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.links a { display: inline-flex; align-items: center; min-height: 32px; font-size: var(--text-sm); color: var(--on-dark-muted); transition: color 0.18s ease; }
+.links a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
 
-.tagline {
-  font-size: var(--text-sm);
-  line-height: 1.7;
-  color: var(--on-dark-muted);
-  margin-bottom: 20px;
-  max-width: 320px;
-}
+.contactList { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.contactList li { display: flex; align-items: flex-start; gap: 10px; font-size: var(--text-sm); line-height: 1.55; color: var(--on-dark-muted); }
+.contactList a { color: var(--on-dark-muted); overflow-wrap: anywhere; }
+.contactList a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.contactIcon { flex-shrink: 0; margin-top: 3px; color: var(--logo-steel); }
 
-.socials {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
-}
+.footerCta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; padding: 0 20px; border-radius: var(--radius-pill); background: var(--btn-bg); color: var(--white); font-size: var(--text-sm); font-weight: 600; }
+.footerCta:hover { background: var(--btn-bg-hover); color: var(--white); }
 
-.social {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-lg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--navy);
-  background: var(--white);
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
-
-  transition: background 0.25s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-}
-
-.social:hover {
-  background: var(--white);
-  color: var(--navy);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-.badge {
-  display: inline-block;
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--blue-light);
-  background: var(--steel);
-  border: 1px solid rgba(59, 90, 114,0.3);
-  padding: 4px 10px;
-  border-radius: 4px;
-}
-
-.makeInIndiaImage {
-  height: 60px;
-  width: auto;
-  object-fit: contain;
-  margin-top: 20px;
-  opacity: 0.85;
-  transition: opacity 0.25s;
-}
-
-.makeInIndiaImage:hover {
-  opacity: 1;
-}
-
-.colTitle {
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--on-dark-muted);
-  margin-bottom: 16px;
-}
-
-.links {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.links a {
-  font-size: var(--text-sm);
-  color: var(--on-dark-muted);
-  transition: color 0.2s;
-}
-
-.links a:hover {
-  color: var(--on-dark-muted);
-}
-
-.contactList {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.contactList li {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  font-size: var(--text-sm);
-  color: var(--on-dark-muted);
-  line-height: 1.5;
-}
-
-.contactIcon {
-  flex-shrink: 0;
-  margin-top: 2px;
-  color: var(--blue-light);
-}
-
-.contactList a {
-  color: var(--on-dark-muted);
-  transition: color 0.2s;
-}
-
-.contactList a:hover {
-  color: var(--on-dark-muted);
-}
-
-.bottom {
-  padding: 20px 0;
-}
-
-.bottomInner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: var(--text-xs);
-  color: var(--on-dark-muted);
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.bottomLinks {
-  display: flex;
-  gap: 20px;
-}
-
-.bottomLinks a {
-  color: var(--on-dark-muted);
-  transition: color 0.2s;
-}
-
-.bottomLinks a:hover {
-  color: var(--on-dark-muted);
-}
-
-
-
-/* Remove followUs and socials from brand — they go in their own col now */
-.socials {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 0;
-  flex-wrap: nowrap;        /* ← remove flex-wrap */
-  margin-top: 0;
-}
-
-.followUs {
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--on-dark-muted);
-  margin-bottom: 16px;
-  width: auto;              /* ← remove width:100% */
-}
-
+.bottom { padding: 20px 0; }
+.bottomInner { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font-size: var(--text-xs); color: var(--on-dark-muted); }
+.bottomLinks { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.bottomLinks a { display: inline-flex; align-items: center; min-height: 32px; color: var(--on-dark-muted); }
+.bottomLinks a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }

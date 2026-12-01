@@ -1,22 +1,25 @@
 import { describe, expect, test } from 'bun:test';
 import { categories, productNavigation } from './productsData';
+import { publicRoutes } from '../lib/publicRoutes';
 
 describe('MAPAL-pattern competence data', () => {
-  test('product navigation has four destinations and each nested destination resolves to its own family', () => {
+  test('product navigation has four destinations and every nested link is a real page in its area', () => {
+    const routes = new Set(publicRoutes());
     expect(productNavigation.map(area => area.href)).toEqual(['/products/solid-carbide', '/products/pcd', '/products/brazed', '/products/specialized']);
     for (const area of productNavigation) {
       const category = categories.find(item => area.href === `/products/${item.id}`);
       expect(category).toBeDefined();
       for (const family of area.families) {
-        expect(category?.subcategories.some(item => family.href === `/products/${category.id}/${item.id}`)).toBe(true);
+        expect(family.href.startsWith(`${area.href}/`)).toBe(true);
+        expect(routes.has(family.href)).toBe(true);
       }
     }
   });
-  test('Solid Carbide second-level navigation contains the three requested families', () => {
+  test('Solid Carbide second-level navigation lists the three families by their page titles', () => {
     expect(productNavigation.find(area => area.href === '/products/solid-carbide')?.families).toEqual([
       { label: 'End Mills', href: '/products/solid-carbide/sc-end-mills' },
       { label: 'Reamers', href: '/products/solid-carbide/sc-reamers' },
-      { label: 'Drills', href: '/products/solid-carbide/sc-drills' },
+      { label: 'Drills & Step Drills', href: '/products/solid-carbide/sc-drills' },
     ]);
   });
   test('Brazed Carbide is a single page: no families, and the approved story with five solutions', () => {

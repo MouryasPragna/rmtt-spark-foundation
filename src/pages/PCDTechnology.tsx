@@ -1,3 +1,4 @@
+import Breadcrumbs from '../components/Breadcrumbs';
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import styles from './Products.module.css';
@@ -35,7 +36,7 @@ export default function PCDTechnology() {
     <div className={styles.main}>
       <section className={styles.productIntro}>
         <div className="container">
-          <Link to="/products/pcd" className={styles.detailLink}>Products / PCD Tools</Link>
+          <Breadcrumbs items={[{ label: 'Products', to: '/products' }, { label: 'PCD Tools', to: '/products/pcd' }, { label: 'PCD Technology', to: '/products/pcd/pcd-technology' }]} />
           <h1 className={styles.pageTitle}>PCD Tooling Technology</h1>
           <p className={styles.pageSubtitle}>
             Polycrystalline diamond tooling for highly productive machining of aluminium parts in automotive and aerospace applications.
