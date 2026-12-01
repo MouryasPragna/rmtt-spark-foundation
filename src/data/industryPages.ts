@@ -50,8 +50,9 @@ export const industryPages: IndustryPage[] = [
   {
     slug: 'automotive',
     label: 'Automotive',
-    heroImage: `${base}images/hero/pcd-closeup.webp`,
-    heroAlt: 'RIDDHI PCD tools for aluminium machining: a milling cutter, step reamers and boring tools',
+    heroImage: `${base}images/hero/automotive-hero.webp`,
+    heroAlt: 'A tool shank being ground under coolant on a grinding machine at the RIDDHI facility',
+    heroFocus: '55% 50%',
     heroLine: PCD_ALUMINIUM,
     intro: [PRECISION_BORES, REAMING_MATERIALS],
     metaDescription:
@@ -60,8 +61,9 @@ export const industryPages: IndustryPage[] = [
   {
     slug: 'aerospace',
     label: 'Aerospace',
-    heroImage: `${base}images/hero/sc-tools.webp`,
-    heroAlt: 'Four RIDDHI solid carbide tools: end mills, a reamer and a step drill',
+    heroImage: `${base}images/hero/aerospace-hero.webp`,
+    heroAlt: 'A solid carbide end mill clamped in the dielectric tank of an EDM machine at the RIDDHI facility',
+    heroFocus: '50% 40%',
     heroLine: PRECISION_BORES,
     intro: [ADVANCED_MATERIALS, PCD_ALUMINIUM],
     highlight: {
