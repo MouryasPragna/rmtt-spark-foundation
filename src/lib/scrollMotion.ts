@@ -29,6 +29,7 @@ const SINGLE = [
   '[class*="_techLeft_"]',
   '[class*="_storyText_"]',
   '[class*="_studioDetailText_"]',
+  '[class*="_legalSection_"]',
   '[class*="_productIntro_"] + section [class*="_catIntro_"]',
 ].map(s => `#main-content ${s}`).join(',');
 
