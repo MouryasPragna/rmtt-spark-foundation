@@ -43,6 +43,7 @@ const PHOTO = [
   '[class*="_locationImgWrap_"]',
   '[class*="_splitPhoto_"]',
   '[class*="_processPhoto_"]',
+  '[class*="_photos_"]',
   '[class*="_photoBand_"]',
 ].map(s => `#main-content ${s}`).join(',');
 
@@ -52,7 +53,7 @@ const GROUP = [
   'contactCards', 'nextSteps',
   'industryTags', 'industryCards', 'prodGrid', 'svcGrid', 'techRight',
   'solutionTiles', 'familiesGrid', 'capGrid', 'productCards', 'figures',
-  'servicesGrid', 'processSteps', 'machinesGrid', 'caseGrid',
+  'servicesGrid', 'processSteps', 'machinesGrid', 'keyResults',
   'solutionsList', 'splitList', 'techBlocks', 'drawingToToolPair', 'applicationList', 'list', 'mvPoints',
 ].map(name => `#main-content [class*="_${name}_"]`).concat('#main-content [class*="_specTable_"] tbody').join(',');
 
