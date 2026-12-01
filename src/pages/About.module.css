@@ -529,9 +529,9 @@
 .mvCard.vision { --mv-focus: 50% 40%; }
 
 .mvLabel {
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #F6AD6B;
   margin-bottom: 16px;
