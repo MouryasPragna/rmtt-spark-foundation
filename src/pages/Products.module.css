@@ -608,3 +608,23 @@
 .techBlocks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
 .finderLink { display: inline-flex; align-items: center; gap: 6px; margin: -12px 0 24px; color: var(--cta); font-weight: 600; font-size: var(--text-md); }
 .finderLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* No orphaned cards. Capabilities: six-column track so 4 blocks sit 2 × 2 and 5 blocks sit 3 + 2
+   (the last two wider). Product cards: rows wrap and a short last row is centred. */
+.capGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.capGrid > * { grid-column: span 2; }
+.capGrid:has(> :nth-child(4):last-child) > * { grid-column: span 3; }
+.capGrid:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
+.productCards { display: flex; flex-wrap: wrap; justify-content: center; }
+.productCards > * { flex: 0 1 calc((100% - 32px) / 3); min-width: 280px; }
+@media (max-width: 900px) {
+  .capGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capGrid > *, .capGrid:has(> :nth-child(4):last-child) > *, .capGrid:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 1; }
+  .capGrid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .productCards > * { flex-basis: calc((100% - 16px) / 2); }
+}
+@media (max-width: 600px) {
+  .capGrid { grid-template-columns: 1fr; }
+  .capGrid > :last-child:nth-child(odd) { grid-column: auto; }
+  .productCards > * { flex-basis: 100%; min-width: 0; }
+}

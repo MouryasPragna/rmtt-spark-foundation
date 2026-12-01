@@ -3,12 +3,12 @@ import { ArrowRight, Settings, Gem, Layers, Sparkles } from 'lucide-react';
 import styles from './Home.module.css';
 import ProductShowcase from './ProductShowcase';
 import { serviceBlocks } from '../data/services';
-import ContentPending from '../components/ContentPending';
 import { industries, industryHref } from '../data/industries';
 import ZoomImage from '../components/ZoomImage';
-import equipmentHero from '../assets/equipment-hero.webp';
+import splitPhoto from '../assets/home-split-finishing.webp';
+import { facts } from '../data/facts';
+import CountUpText from '../components/CountUpText';
 import { rangePhotos } from '../data/rangePhotos';
-import { SHOW_PENDING } from '../lib/contentPending';
 
 
 const products = [
@@ -64,6 +64,13 @@ const products = [
     image: rangePhotos['specialized'].src,
     backdrop: rangePhotos['specialized'].backdrop as string | undefined,
   },
+];
+
+// Approved copy from the former Services cards (services.ts) and Key capabilities blocks.
+const splitPoints = [
+  ...serviceBlocks.filter(block => !block.pending).map(block => ({ title: block.title, body: block.body })),
+  { title: 'Latest production equipment', body: 'The Bengaluru facility includes SAACKE grinding, VOLLMER Wire EDM and Walter Helicheck optical measurement.' },
+  { title: 'For every workpiece material', body: 'Geometries for cast iron, alloyed and stainless steels, titanium, Inconel and aluminium, with application-specific PVD wear-resistant coatings.' },
 ];
 
 export default function Home() {
@@ -144,76 +151,42 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services */}
-      <section className={styles.section} aria-labelledby="home-services-heading">
+      {/* Numbers band: figures already published on the About page (src/data/facts.ts). */}
+      <section className={styles.numbersBand} data-surface="dark" aria-label="Riddhi in numbers">
         <div className="container">
-          <div
-            className={`section-heading ${styles.sectionHead}`}
-          >
-            <div>
-              <div className="section-eyebrow">Beyond manufacturing</div>
-              <h2 id="home-services-heading" className={styles.sectionTitle}>Services</h2>
-              <p className={styles.sectionSub}>
-                Support around the tools themselves, from the first enquiry to long-term supply.
-              </p>
-            </div>
-            <Link to="/services" className={styles.sectionLink}>
-              All services <ArrowRight size={14} />
-            </Link>
-          </div>
-          <div
-            className={`${styles.svcGrid}`}
-          >
-            {serviceBlocks.filter(block => SHOW_PENDING || !block.pending).map(block => (
-              <div key={block.id} className={styles.svcBlock}>
-                <h3 className={styles.svcTitle}>{block.title}</h3>
-                {block.pending
-                  ? <ContentPending tone="inline" what="This service" />
-                  : <p className={styles.svcBody}>{block.body}</p>}
+          <dl className={styles.figures}>
+            {facts.map(fact => (
+              <div key={fact.label} className={styles.figure}>
+                <dt className={styles.figureLabel}>{fact.label}</dt>
+                <dd className={styles.figureValue}><CountUpText text={fact.value} count={fact.count} /></dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* Technology highlight */}
-      <section className={styles.techSection}>
-        <div className="container">
-          <div className={styles.techGrid}>
-            <div
-              className={`${styles.techLeft}`}
-            >
-              <header className="section-heading"><div className="section-eyebrow" style={{ background: 'var(--blue-xlight)', color: 'var(--steel)' }}>
-                Key capabilities
-              </div>
-              <h2 className={styles.techTitle}>What defines our tools</h2></header>
-              <div className={styles.capBlocks}>
-                <div className={styles.capBlock}>
-                  <h3 className={styles.capBlockTitle}>Latest production equipment</h3>
-                  <p className={styles.capBlockBody}>The Bengaluru facility includes SAACKE grinding, VOLLMER Wire EDM and Walter Helicheck optical measurement.</p>
-                </div>
-                <div className={styles.capBlock}>
-                  <h3 className={styles.capBlockTitle}>For every workpiece material</h3>
-                  <p className={styles.capBlockBody}>Geometries for cast iron, alloyed and stainless steels, titanium, Inconel and aluminium, with application-specific PVD wear-resistant coatings.</p>
-                </div>
-                <div className={styles.capBlock}>
-                  <h3 className={styles.capBlockTitle}>Customer-specific solutions</h3>
-                  <p className={styles.capBlockBody}>Special machining tasks require special tools — solutions are engineered individually from the customer's component and production requirements.</p>
-                </div>
-              </div>
-              <Link to="/services" className={styles.techLink}>
-                See all technology <ArrowRight size={14} />
-              </Link>
+      {/* Services and capabilities: one image-and-text split (approved copy from both former sections). */}
+      <section className={styles.splitSection} aria-labelledby="home-split-heading">
+        <div className={`container ${styles.split}`}>
+          <div className={styles.splitPhoto}>
+            <img src={splitPhoto} alt="A PCD tool in the finishing operation on a cylindrical grinding machine, under coolant" width={960} height={1439} loading="lazy" decoding="async" />
+          </div>
+          <div className={styles.splitText}>
+            <div className="section-heading">
+              <div className="section-eyebrow">Beyond manufacturing</div>
+              <h2 id="home-split-heading">What defines our tools</h2>
+              <p>Support around the tools themselves, from the first enquiry to long-term supply.</p>
             </div>
-            <div
-              className={`${styles.techRight}`}
-            >
-              <img
-                src={equipmentHero}
-                alt="SAACKE grinding, VOLLMER Wire EDM and Walter measurement machines at the RMTT facility"
-                className={styles.techPhoto}
-                loading="lazy"
-              />
+            <ul className={styles.splitList}>
+              {splitPoints.map(point => (
+                <li key={point.title}>
+                  <h3 className={styles.splitTitle}>{point.title}</h3>
+                  <p className={styles.splitBody}>{point.body}</p>
+                </li>
+              ))}
+            </ul>
+            <div className={styles.splitLinks}>
+              <Link to="/services" className={styles.sectionLink}>Services &amp; technology <ArrowRight size={14} aria-hidden="true" /></Link>
             </div>
           </div>
         </div>

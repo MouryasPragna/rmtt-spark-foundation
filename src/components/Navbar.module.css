@@ -44,7 +44,7 @@
   border-bottom: 1px solid var(--border-light);
   box-shadow: var(--shadow-sm);
 
-  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 /* Scrolled state: slightly more opaque for readability */
@@ -271,3 +271,40 @@
 @media (min-width: 1101px) { .overlay, .drawer { display: none; } }
 @media (prefers-reduced-motion: reduce) { .drawer, .drawerView, .overlay, .mega, .chevron, .megaThumb img { transition: none; animation: none; } }
 .megaLinks { display: inline-flex; align-items: center; gap: 24px; }
+
+/* Shrink on scroll: the quick-contact bar slides away, the header moves up into its place and gets
+   slimmer, and the logo scales down. Both bars are fixed, so nothing on the page moves. */
+.topBar { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.topBarHidden { transform: translateY(-100%); }
+.topBarHidden:focus-within { transform: none; }
+.header.scrolled { transform: translateY(-36px); box-shadow: 0 6px 24px rgba(30, 51, 68, 0.08); }
+.inner { transition: height 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.header.scrolled .inner { height: 56px; }
+.logoImg { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: left center; }
+.header.scrolled .logoImg { transform: scale(0.88); }
+@media (max-width: 600px) { .header.scrolled { transform: none; } }
+
+/* Mega menu: area cards and the footer row come in one after another. */
+@keyframes megaItemIn { from { opacity: 0; transform: translateY(10px); } }
+.megaInner > * { animation: megaItemIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.megaInner > :nth-child(2) { animation-delay: 50ms; }
+.megaInner > :nth-child(3) { animation-delay: 100ms; }
+.megaInner > :nth-child(4) { animation-delay: 150ms; }
+.megaFoot { animation: megaItemIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
+
+/* Drawer: links slide in from the right one after another each time a view opens. */
+@keyframes drawerItemIn { from { opacity: 0; transform: translateX(24px); } }
+.drawerOpen .drawerViews[data-view-current="main"] .drawerView[data-view="main"] > *,
+.drawerOpen .drawerViews[data-view-current="products"] .drawerView[data-view="products"] > * { animation: drawerItemIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.drawerView > :nth-child(1) { animation-delay: 80ms; }
+.drawerView > :nth-child(2) { animation-delay: 120ms; }
+.drawerView > :nth-child(3) { animation-delay: 160ms; }
+.drawerView > :nth-child(4) { animation-delay: 200ms; }
+.drawerView > :nth-child(5) { animation-delay: 240ms; }
+.drawerView > :nth-child(6) { animation-delay: 280ms; }
+.drawerView > :nth-child(n+7) { animation-delay: 320ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .topBar, .header, .inner, .logoImg { transition: none; }
+  .megaInner > *, .megaFoot, .drawerView > * { animation: none !important; }
+}

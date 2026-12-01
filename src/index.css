@@ -447,7 +447,29 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1
    tagged by src/lib/scrollMotion.ts after hydration: hidden → in → done; "done" drops these rules so
    each card's own hover transition applies again. */
 html.js [data-reveal="hidden"] { opacity: 0; transform: translateY(36px); }
-html.js [data-reveal="hidden"][data-reveal-kind="photo"] { transform: translateY(20px) scale(0.97); }
+/* Photos: a left-to-right clip wipe while the picture inside drifts from 106% to 100%. clip-path and
+   transforms never change layout. */
+html.js [data-reveal="hidden"][data-reveal-kind="photo"] { opacity: 1; transform: none; clip-path: inset(0 100% 0 0); }
+html.js [data-reveal="hidden"][data-reveal-kind="photo"] img { transform: scale(1.06); }
+html.js [data-reveal="in"][data-reveal-kind="photo"] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1100ms cubic-bezier(0.77, 0, 0.18, 1);
+}
+html.js [data-reveal="in"][data-reveal-kind="photo"] img { transform: none; transition: transform 1600ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Section headings: the heading rises line by line (a masked copy laid over it, see scrollMotion.ts);
+   the eyebrow, intro and link fade up after it. */
+html.js [data-reveal="hidden"][data-reveal-kind="heading"] { opacity: 1; transform: none; }
+html.js [data-reveal-kind="heading"][data-reveal="hidden"] :is(h1, h2),
+html.js :is(h1, h2)[data-reveal-kind="heading"][data-reveal="hidden"] { visibility: hidden; }
+html.js [data-reveal-kind="heading"]:is([data-reveal="hidden"], [data-reveal="in"]) :is(.section-eyebrow, p, a) { transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+html.js [data-reveal-kind="heading"][data-reveal="hidden"] :is(.section-eyebrow, p, a) { opacity: 0; transform: translateY(14px); }
+html.js [data-reveal-kind="heading"][data-reveal="in"] p { transition-delay: 220ms; }
+html.js [data-reveal-kind="heading"][data-reveal="in"] a { transition-delay: 320ms; }
+html.js [data-lines="run"] { visibility: hidden; }
+.motion-lines { position: absolute; z-index: 5; margin: 0; padding: 0; pointer-events: none; }
+.motion-line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.motion-line > span { display: block; transform: translateY(105%); transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1); }
 html.js [data-reveal-group="hidden"] > * { opacity: 0; transform: translateY(28px) scale(0.98); }
 html.js [data-reveal="in"],
 html.js [data-reveal-group="in"] > * {
@@ -481,4 +503,27 @@ html.js img[data-img="loading"] { opacity: 0; }
   #main-content :is([class*="_prodCard_"], [class*="_svcBlock_"], [class*="_solutionTile_"], [class*="_productCard_"],
     [class*="_familyCard_"], [class*="_capBlock_"], [class*="_serviceBlock_"], [class*="_machineCard_"],
     [class*="_contactCard_"], [class*="_principleCard_"], [class*="_valueCard_"]):hover { transform: none; }
+}
+
+/* Animated underlines for text links: the line fades in and rises to the text on hover/focus. */
+:is(#main-content, footer) :is([class*="_sectionLink_"], [class*="_prodLink_"], [class*="_techLink_"], [class*="_detailLink_"],
+  [class*="_textLink_"], [class*="_finderLink_"], [class*="_sectionLink_"]),
+footer [class*="_links_"] a,
+nav[aria-label="Breadcrumb"] a,
+header [class*="_megaFamilies_"] a,
+#main-content a :is([class*="_cardLink_"], [class*="_toolLink_"]) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 9px;
+  transition: text-decoration-color 250ms ease, text-underline-offset 300ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms ease;
+}
+:is(#main-content, footer) :is([class*="_sectionLink_"], [class*="_prodLink_"], [class*="_techLink_"], [class*="_detailLink_"],
+  [class*="_textLink_"], [class*="_finderLink_"]):is(:hover, :focus-visible),
+footer [class*="_links_"] a:is(:hover, :focus-visible),
+nav[aria-label="Breadcrumb"] a:is(:hover, :focus-visible),
+header [class*="_megaFamilies_"] a:is(:hover, :focus-visible),
+#main-content a:is(:hover, :focus-visible) :is([class*="_cardLink_"], [class*="_toolLink_"]) {
+  text-decoration-color: currentColor;
+  text-underline-offset: 4px;
 }

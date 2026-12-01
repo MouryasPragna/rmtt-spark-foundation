@@ -1,7 +1,10 @@
 /**
  * Site-wide scroll motion (website build standards, "Motion & scroll"):
- * - Section headings, single blocks and closing bands fade in with a 36px rise (800ms, once).
- * - Photos (product photos, studio bands) fade in while settling from 97% scale.
+ * - Section headings: the heading text rises into place line by line (each line slides up from
+ *   behind a mask, 110ms apart) while the eyebrow, intro and link fade up after it. Other single
+ *   blocks and closing bands fade in with a 36px rise (800ms, once).
+ * - Photos (product photos, studio bands, split photos) are revealed by a left-to-right clip wipe
+ *   while the picture inside drifts from 106% to 100% scale.
  * - Groups (card grids, lists, spec table rows) reveal their children 120ms apart (six steps).
  * - Reveals start when an element is 15% of the screen height into view, so the motion happens
  *   where the visitor is looking rather than at the bottom edge.
@@ -38,6 +41,7 @@ const PHOTO = [
   '[data-studio-photo]',
   '[class*="_detailImage_"]',
   '[class*="_locationImgWrap_"]',
+  '[class*="_splitPhoto_"]',
 ].map(s => `#main-content ${s}`).join(',');
 
 /** Groups whose direct children reveal in sequence. */
@@ -47,7 +51,7 @@ const GROUP = [
   'industryTags', 'industryCards', 'prodGrid', 'svcGrid', 'techRight',
   'solutionTiles', 'familiesGrid', 'capGrid', 'productCards', 'figures',
   'servicesGrid', 'processSteps', 'machinesGrid', 'caseGrid',
-  'solutionsList', 'techBlocks', 'drawingToToolPair', 'applicationList', 'list', 'mvPoints',
+  'solutionsList', 'splitList', 'techBlocks', 'drawingToToolPair', 'applicationList', 'list', 'mvPoints',
 ].map(name => `#main-content [class*="_${name}_"]`).concat('#main-content [class*="_specTable_"] tbody').join(',');
 
 /** How long to keep the transition rules after a reveal, so card hover transitions take over. */
@@ -59,6 +63,65 @@ export function startScrollMotion(): () => void {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
 
   const timers = new Set<number>();
+  const clones = new Set<HTMLElement>();
+
+  /** The heading inside a section heading (or the heading itself) when it holds plain text only. */
+  const lineTarget = (el: HTMLElement): HTMLElement | null => {
+    const h = el.matches('h1, h2') ? el : el.querySelector<HTMLElement>(':scope > h2, :scope > div > h2');
+    return h && h.childElementCount === 0 && h.textContent?.trim() ? h : null;
+  };
+
+  /**
+   * Line-by-line rise. React owns the heading's text, so it is never touched: an aria-hidden copy
+   * is laid over it (same font, width and position), split into its rendered lines, and each line
+   * slides up inside a mask. The real heading stays in place (hidden, so layout never changes) and
+   * is shown again, with the copy removed, once the last line has landed.
+   */
+  const riseLines = (h: HTMLElement) => {
+    const r = h.getBoundingClientRect();
+    const cs = getComputedStyle(h);
+    const copy = document.createElement('div');
+    copy.setAttribute('aria-hidden', 'true');
+    copy.className = 'motion-lines';
+    Object.assign(copy.style, {
+      left: `${r.left + window.scrollX}px`, top: `${r.top + window.scrollY}px`, width: `${r.width}px`,
+      fontFamily: cs.fontFamily, fontSize: cs.fontSize, fontWeight: cs.fontWeight, fontStyle: cs.fontStyle,
+      lineHeight: cs.lineHeight, letterSpacing: cs.letterSpacing, wordSpacing: cs.wordSpacing,
+      color: cs.color, textAlign: cs.textAlign, textTransform: cs.textTransform,
+    });
+    copy.style.setProperty('text-wrap', cs.getPropertyValue('text-wrap'));
+    const words = (h.textContent ?? '').trim().split(/\s+/);
+    copy.append(...words.flatMap((word, i) => { const span = document.createElement('span'); span.textContent = word; return i ? [' ', span] : [span]; }));
+    document.body.append(copy);
+    const lines: string[][] = [];
+    let top = -Infinity;
+    copy.querySelectorAll('span').forEach(span => {
+      if (span.offsetTop > top + 2) { lines.push([]); top = span.offsetTop; }
+      lines[lines.length - 1].push(span.textContent ?? '');
+    });
+    copy.textContent = '';
+    const inners = lines.map((line, i) => {
+      const mask = document.createElement('span');
+      mask.className = 'motion-line';
+      const inner = document.createElement('span');
+      inner.textContent = line.join(' ');
+      inner.style.transitionDelay = `${i * 110}ms`;
+      mask.append(inner);
+      copy.append(mask);
+      return inner;
+    });
+    clones.add(copy);
+    h.dataset.lines = 'run';
+    void copy.offsetHeight;
+    inners.forEach(inner => { inner.style.transform = 'none'; });
+    const id = window.setTimeout(() => {
+      delete h.dataset.lines;
+      copy.remove();
+      clones.delete(copy);
+      timers.delete(id);
+    }, 900 + lines.length * 110);
+    timers.add(id);
+  };
   const settle = (el: HTMLElement, attr: 'reveal' | 'revealGroup') => {
     const id = window.setTimeout(() => { el.dataset[attr] = 'done'; timers.delete(id); }, SETTLE_MS);
     timers.add(id);
@@ -71,6 +134,7 @@ export function startScrollMotion(): () => void {
       io.unobserve(el);
       const attr = el.dataset.revealGroup !== undefined ? 'revealGroup' : 'reveal';
       el.dataset[attr] = 'in';
+      if (el.dataset.revealKind === 'heading') { const h = lineTarget(el); if (h) riseLines(h); }
       settle(el, attr);
     }
   }, { rootMargin: '0px 0px -15% 0px', threshold: 0 });
@@ -82,6 +146,7 @@ export function startScrollMotion(): () => void {
     // A block inside a group (e.g. a heading in a revealing card) moves with its group.
     if (attr === 'reveal' && el.closest('[data-reveal-group]')) return;
     if (onScreen(el)) { el.dataset[attr] = 'done'; return; }
+    if (attr === 'reveal' && lineTarget(el)) el.dataset.revealKind = 'heading';
     el.dataset[attr] = 'hidden';
     io.observe(el);
   };
@@ -115,5 +180,7 @@ export function startScrollMotion(): () => void {
     io.disconnect();
     if (frame) cancelAnimationFrame(frame);
     timers.forEach(id => clearTimeout(id));
+    clones.forEach(copy => copy.remove());
+    main.querySelectorAll<HTMLElement>('[data-lines]').forEach(h => { delete h.dataset.lines; });
   };
 }
