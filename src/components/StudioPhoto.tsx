@@ -18,7 +18,7 @@ type Props = {
  */
 export default function StudioPhoto({ src, alt, eager = false, maxWidth = 1200, backdrop }: Props) {
   return (
-    <div className={styles.band} style={backdrop ? { background: backdrop } : undefined}>
+    <div className={styles.band} data-studio-photo style={backdrop ? { background: backdrop } : undefined}>
       <img
         className={styles.photo}
         src={src}

@@ -442,23 +442,24 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1
   #main-content > div { animation: none; }
 }
 
-/* Scroll motion (standards): fade + 16px rise, 600ms, once; groups stagger 90ms, four steps at
-   most. Elements are tagged by src/lib/scrollMotion.ts after hydration: hidden → in → done.
-   "done" drops these rules so each card's own hover transition applies again. */
-html.js [data-reveal="hidden"],
-html.js [data-reveal-group="hidden"] > * {
-  opacity: 0;
-  transform: translateY(16px);
-}
+/* Scroll motion: blocks fade in with a 36px rise, group children with a 28px rise from 98% scale,
+   photos settle from 97% scale; 800ms expo-out, once. Groups stagger 120ms (six steps). Elements are
+   tagged by src/lib/scrollMotion.ts after hydration: hidden → in → done; "done" drops these rules so
+   each card's own hover transition applies again. */
+html.js [data-reveal="hidden"] { opacity: 0; transform: translateY(36px); }
+html.js [data-reveal="hidden"][data-reveal-kind="photo"] { transform: translateY(20px) scale(0.97); }
+html.js [data-reveal-group="hidden"] > * { opacity: 0; transform: translateY(28px) scale(0.98); }
 html.js [data-reveal="in"],
 html.js [data-reveal-group="in"] > * {
   opacity: 1;
   transform: none;
-  transition: opacity 600ms cubic-bezier(0.25, 0.1, 0.25, 1), transform 600ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1), transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-html.js [data-reveal-group="in"] > :nth-child(2) { transition-delay: 90ms; }
-html.js [data-reveal-group="in"] > :nth-child(3) { transition-delay: 180ms; }
-html.js [data-reveal-group="in"] > :nth-child(n+4) { transition-delay: 270ms; }
+html.js [data-reveal-group="in"] > :nth-child(2) { transition-delay: 120ms; }
+html.js [data-reveal-group="in"] > :nth-child(3) { transition-delay: 240ms; }
+html.js [data-reveal-group="in"] > :nth-child(4) { transition-delay: 360ms; }
+html.js [data-reveal-group="in"] > :nth-child(5) { transition-delay: 480ms; }
+html.js [data-reveal-group="in"] > :nth-child(n+6) { transition-delay: 600ms; }
 
 /* Lazy images fade in once loaded instead of popping in. */
 html.js img[data-img] { transition: opacity 400ms ease; }

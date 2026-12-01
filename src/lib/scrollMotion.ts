@@ -1,7 +1,10 @@
 /**
  * Site-wide scroll motion (website build standards, "Motion & scroll"):
- * - Section headings, single blocks and closing bands fade in with a 16px rise (600ms, once).
- * - Card groups reveal their children one after another, 90ms apart (at most four steps).
+ * - Section headings, single blocks and closing bands fade in with a 36px rise (800ms, once).
+ * - Photos (product photos, studio bands) fade in while settling from 97% scale.
+ * - Groups (card grids, lists, spec table rows) reveal their children 120ms apart (six steps).
+ * - Reveals start when an element is 15% of the screen height into view, so the motion happens
+ *   where the visitor is looking rather than at the bottom edge.
  * - Lazy images fade in when they finish loading instead of popping in.
  *
  * Elements are tagged here, client-side, after hydration — never in the markup — so the
@@ -24,6 +27,16 @@ const SINGLE = [
   '[class*="_locationGrid_"]',
   '[class*="_timeline_"]',
   '[class*="_techLeft_"]',
+  '[class*="_storyText_"]',
+  '[class*="_studioDetailText_"]',
+  '[class*="_productIntro_"] + section [class*="_catIntro_"]',
+].map(s => `#main-content ${s}`).join(',');
+
+/** Photos: revealed as one piece with a gentle settle from 97% scale. */
+const PHOTO = [
+  '[data-studio-photo]',
+  '[class*="_detailImage_"]',
+  '[class*="_locationImgWrap_"]',
 ].map(s => `#main-content ${s}`).join(',');
 
 /** Groups whose direct children reveal in sequence. */
@@ -33,10 +46,11 @@ const GROUP = [
   'industryTags', 'prodGrid', 'svcGrid', 'techRight',
   'solutionTiles', 'familiesGrid', 'capGrid', 'productCards', 'figures',
   'servicesGrid', 'processSteps', 'machinesGrid', 'caseGrid',
-].map(name => `#main-content [class*="_${name}_"]`).join(',');
+  'solutionsList', 'techBlocks', 'drawingToToolPair', 'applicationList', 'list', 'mvPoints',
+].map(name => `#main-content [class*="_${name}_"]`).concat('#main-content [class*="_specTable_"] tbody').join(',');
 
 /** How long to keep the transition rules after a reveal, so card hover transitions take over. */
-const SETTLE_MS = 1200;
+const SETTLE_MS = 1700;
 
 export function startScrollMotion(): () => void {
   const main = document.getElementById('main-content');
@@ -58,7 +72,7 @@ export function startScrollMotion(): () => void {
       el.dataset[attr] = 'in';
       settle(el, attr);
     }
-  }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
+  }, { rootMargin: '0px 0px -15% 0px', threshold: 0 });
 
   const onScreen = (el: Element) => el.getBoundingClientRect().top < window.innerHeight;
 
@@ -82,6 +96,7 @@ export function startScrollMotion(): () => void {
   const scan = () => {
     main.querySelectorAll<HTMLElement>(GROUP).forEach(el => tag(el, 'revealGroup'));
     main.querySelectorAll<HTMLElement>(SINGLE).forEach(el => tag(el, 'reveal'));
+    main.querySelectorAll<HTMLElement>(PHOTO).forEach(el => { if (el.dataset.reveal === undefined && !el.closest('[data-reveal-group]')) el.dataset.revealKind = 'photo'; tag(el, 'reveal'); });
     main.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach(fadeImage);
   };
 

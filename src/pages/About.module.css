@@ -621,7 +621,7 @@
 .principleCard {
   background: #fff;
   border: 1px solid var(--border-light);
-  border-top: 3px solid var(--accent);
+  border-top: 3px solid var(--navy);
   border-radius: var(--radius-lg);
   padding: 28px;
   transition: box-shadow 0.25s, transform 0.2s;
@@ -669,7 +669,7 @@
 .philosophyQuote {
   margin: 48px 0 0;
   padding: 8px 0 8px 32px;
-  border-left: 4px solid var(--cta);
+  border-left: 4px solid var(--navy);
 }
 
 .philosophyQuote p {
