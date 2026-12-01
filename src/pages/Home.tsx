@@ -69,7 +69,7 @@ const products = [
 
 // Approved copy from the former Services cards (services.ts) and Key capabilities blocks.
 const splitPoints = [
-  ...serviceBlocks.filter(block => !block.pending).map(block => ({ title: block.title, body: block.body })),
+  ...serviceBlocks.filter(block => block.id === 'engineering' || block.id === 'custom').map(block => ({ title: block.title, body: block.body })),
   { title: 'Latest production equipment', body: 'The Bengaluru facility includes SAACKE grinding, VOLLMER Wire EDM and Walter Helicheck optical measurement.' },
   { title: 'For every workpiece material', body: 'Geometries for cast iron, alloyed and stainless steels, titanium, Inconel and aluminium, with application-specific PVD wear-resistant coatings.' },
 ];
