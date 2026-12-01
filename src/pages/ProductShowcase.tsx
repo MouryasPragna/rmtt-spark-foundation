@@ -99,8 +99,9 @@ const slides: Slide[] = [
 // ── COMPONENT ────────────────────────────────────────────────────────────────
 export default function ProductShowcase(): JSX.Element {
   const [current, setCurrent] = useState(0);
-  // Standards: no auto-moving content by default. The hero starts paused; Play is offered.
-  const playback = useCarouselPlayback(slides.length, { autoplay: false });
+  // Auto-rotates every 6s (client decision, 1 Dec 2026); the visible Pause button,
+  // hover, keyboard focus, touch and reduced motion all stop it.
+  const playback = useCarouselPlayback(slides.length);
   const [animating, setAnimating] = useState(false);
   const [direction, setDirection] = useState<'next' | 'prev'>('next');
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -126,7 +127,7 @@ export default function ProductShowcase(): JSX.Element {
   // Auto-advance
   useEffect(() => {
     if (!playback.playing) return;
-    timerRef.current = setInterval(next, 5000);
+    timerRef.current = setInterval(next, 6000);
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
   }, [playback.playing, next]);
 
