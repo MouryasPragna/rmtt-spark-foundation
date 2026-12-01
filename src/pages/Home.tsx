@@ -4,7 +4,7 @@ import styles from './Home.module.css';
 import ProductShowcase from './ProductShowcase';
 import { serviceBlocks } from '../data/services';
 import ContentPending from '../components/ContentPending';
-import { industries } from '../data/industries';
+import { industries, industryHref } from '../data/industries';
 import ZoomImage from '../components/ZoomImage';
 import equipmentHero from '../assets/equipment-hero.webp';
 import { rangePhotos } from '../data/rangePhotos';
@@ -82,12 +82,13 @@ export default function Home() {
           <div
             className={`${styles.industryTags}`}
           >
-            {industries.map(ind => (
-              <div key={ind.label} className={styles.industryTag}>
-                <ind.icon size={14} />
-                {ind.label}
-              </div>
-            ))}
+            {industries.map(ind => {
+              const href = industryHref(ind.label);
+              const content = <><ind.icon size={14} aria-hidden="true" />{ind.label}</>;
+              return href
+                ? <Link key={ind.label} to={href} className={styles.industryTag}>{content}</Link>
+                : <div key={ind.label} className={styles.industryTag}>{content}</div>;
+            })}
           </div>
         </div>
       </section>

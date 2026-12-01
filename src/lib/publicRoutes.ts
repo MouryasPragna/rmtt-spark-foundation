@@ -1,6 +1,7 @@
 import { products } from '../data/products';
 import { categories } from '../pages/productsData';
 import { PRODUCT_REDIRECTS } from './redirects';
+import { industryPages } from '../data/industryPages';
 
 /**
  * Every public, indexable page. The sitemap and the build-time pre-render both use
@@ -8,9 +9,10 @@ import { PRODUCT_REDIRECTS } from './redirects';
  * Hidden sections (Applications, News, retired PCD families) are deliberately absent.
  */
 export function publicRoutes(): string[] {
-  const fixed = ['/', '/about', '/products', '/services', '/contact', '/faq', '/privacy', '/terms', '/products/pcd/pcd-tooling', '/products/pcd/pcd-technology'];
+  const fixed = ['/', '/about', '/products', '/services', '/contact', '/faq', '/privacy', '/terms', '/products/pcd/pcd-tooling', '/products/pcd/pcd-technology', '/industries'];
   return [...new Set([
     ...fixed,
+    ...industryPages.map(page => `/industries/${page.slug}`),
     ...categories.flatMap(category => category.id === 'pcd' ? [`/products/${category.id}`] : [
       `/products/${category.id}`,
       ...category.subcategories.map(family => `/products/${category.id}/${family.id}`),

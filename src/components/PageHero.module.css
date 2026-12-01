@@ -66,3 +66,5 @@
 @media (max-width: 768px) {
   .content { min-height: 280px; padding-top: 28px; padding-bottom: 28px; }
 }
+/* Breadcrumbs on the dark photo hero (industry pages). */
+.content :global(nav[aria-label="Breadcrumb"]) svg { color: var(--on-dark-muted); }
