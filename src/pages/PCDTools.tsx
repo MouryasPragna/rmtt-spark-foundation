@@ -1,3 +1,4 @@
+import Breadcrumbs from '../components/Breadcrumbs';
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import styles from './Products.module.css';
@@ -35,7 +36,7 @@ export default function PCDTools() {
     <div className={styles.main}>
       <section className={styles.productIntro}>
         <div className="container">
-          <Link to="/products/pcd" className={styles.detailLink}>Products / PCD Tools</Link>
+          <Breadcrumbs items={[{ label: 'Products', to: '/products' }, { label: 'PCD Tools', to: '/products/pcd' }, { label: 'PCD Tool Solutions', to: '/products/pcd/pcd-tooling' }]} />
           <h1 className={styles.pageTitle}>Precision PCD Tooling for High-Performance Machining</h1>
           <p className={styles.pageSubtitle}>
             PCD (Polycrystalline Diamond) tools are the top choice for highly productive machining of aluminium parts in the automotive and aerospace industries.

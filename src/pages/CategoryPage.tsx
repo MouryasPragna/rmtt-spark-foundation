@@ -1,8 +1,9 @@
+import Breadcrumbs from '../components/Breadcrumbs';
 import { useEffect } from 'react';
 import { useParams, useLocation, Link, Navigate } from 'react-router-dom';
 import { ArrowRight, CircleCheck } from 'lucide-react';
 import styles from './Products.module.css';
-import { categories, type Category } from './productsData';
+import { areaName, categories, type Category } from './productsData';
 import ContentPending from '../components/ContentPending';
 import PageHero from '../components/PageHero';
 import StudioPhoto from '../components/StudioPhoto';
@@ -36,14 +37,14 @@ export default function CategoryPage() {
       {cat.heroImage && cat.studio ? (
         <section className={styles.studioHero} data-page-hero>
           <div className={`container ${styles.studioHeroHead}`}>
-            <div className="section-eyebrow">{cat.label}</div>
+            <Breadcrumbs items={[{ label: 'Products', to: '/products' }, { label: areaName(cat.id), to: `/products/${cat.id}` }]} />
             <h1 className={styles.pageTitle}>{cat.headline}</h1>
           </div>
           <StudioPhoto src={cat.heroImage} alt={cat.heroAlt ?? ''} eager maxWidth={1280} backdrop={cat.studioBackdrop} />
         </section>
       ) : cat.heroImage ? (
         <PageHero image={cat.heroImage} alt={cat.heroAlt ?? ''} tools>
-          <div className="section-eyebrow">{cat.label}</div>
+          <Breadcrumbs items={[{ label: 'Products', to: '/products' }, { label: areaName(cat.id), to: `/products/${cat.id}` }]} />
           <h1 className={styles.pageTitle}>{cat.headline}</h1>
         </PageHero>
       ) : null}
@@ -51,7 +52,7 @@ export default function CategoryPage() {
         <div className="container">
           {cat.heroImage ? null : (
             <>
-              <div className="section-eyebrow">{cat.label}</div>
+              <Breadcrumbs items={[{ label: 'Products', to: '/products' }, { label: areaName(cat.id), to: `/products/${cat.id}` }]} />
               <h1 className={styles.pageTitle}>{cat.headline}</h1>
             </>
           )}

@@ -66,7 +66,7 @@ export default function Contact() {
         <article className={styles.contactCard}><h3>Visit us</h3><p>{siteConfig.address.street}, {siteConfig.address.cityLine}</p><a className={styles.directionsLink} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${siteConfig.address.street}, ${siteConfig.address.cityLine}`)}`} target="_blank" rel="noopener noreferrer"><MapPin size={18} aria-hidden="true" />View on Google Maps<ArrowUpRight size={16} aria-hidden="true" /></a></article>
       </div>
     </div></section>
-    <section className={`${styles.contactSection} ${styles.enquirySection}`}><div className="container"><div className={styles.contactGrid}>
+    <section id="enquiry" className={`${styles.contactSection} ${styles.enquirySection}`}><div className="container"><div className={styles.contactGrid}>
       <div className={styles.formWrap}>
         <form ref={formRef} className={styles.form} onSubmit={handleSubmit} noValidate>
           <div className={styles.honeypot} aria-hidden="true"><label htmlFor="website">Website</label><input id="website" name="website" tabIndex={-1} autoComplete="off" maxLength={fieldLimits.website} value={form.website} onChange={event => change('website', event.target.value)} /></div>

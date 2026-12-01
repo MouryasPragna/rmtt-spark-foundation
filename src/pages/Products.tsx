@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
-import { categories, productNavigation } from './productsData';
+import { areaName, categories, productNavigation } from './productsData';
 import styles from './Products.module.css';
 
 /** MAPAL products-overview pattern: the four solution areas, each linking to its competence page. */
@@ -41,7 +41,7 @@ export default function Products() {
         <div className={styles.solutionTiles}>
         {categories.map(area => (
           <Link key={area.id} to={`/products/${area.id}`} className={styles.solutionTile}>
-            <h3 className={styles.solutionTileTitle}>{area.id === 'brazed' ? 'Brazed Carbide Tools' : area.label}<ChevronRight size={18} aria-hidden="true" /></h3>
+            <h3 className={styles.solutionTileTitle}>{areaName(area.id)}<ChevronRight size={18} aria-hidden="true" /></h3>
             <div className={`${styles.solutionTileImage} ${area.imageBackdrop ? styles.solutionTileStudio : ''}`} style={area.imageBackdrop ? { background: area.imageBackdrop } : undefined}>
               <img src={area.image} alt={area.imageAlt} width={area.imageBackdrop ? 1000 : 640} height={area.imageBackdrop ? 1000 : 420} loading="lazy" />
             </div>

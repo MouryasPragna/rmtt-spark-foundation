@@ -410,13 +410,20 @@ export const categories: Category[] = [
 ];
 
 /** Shared two-level navigation; family pages keep their fuller range titles. */
+/** Navigation names: one name per page, used by the header menus, footer, overview and breadcrumbs. */
+const AREA_NAMES: Record<string, string> = { 'solid-carbide': 'Solid Carbide Tools', pcd: 'PCD Tools', brazed: 'Brazed Carbide Tools', specialized: 'Specialized Solutions' };
+export const areaName = (id: string) => AREA_NAMES[id] ?? categories.find(area => area.id === id)?.label ?? id;
+
 export const productNavigation = categories.map(area => ({
-  label: area.id === 'brazed' ? 'Brazed Carbide Tools' : area.label,
+  id: area.id,
+  label: areaName(area.id),
   href: `/products/${area.id}`,
-  families: area.id === 'solid-carbide' || area.id === 'brazed'
-    ? area.subcategories.map(family => ({
-      label: family.id === 'sc-drills' ? 'Drills' : family.title,
-      href: `/products/${area.id}/${family.id}`,
-    }))
-    : [],
+  image: area.image,
+  imageAlt: area.imageAlt,
+  imageBackdrop: area.imageBackdrop,
+  families: area.id === 'solid-carbide'
+    ? area.subcategories.map(family => ({ label: family.title, href: `/products/${area.id}/${family.id}` }))
+    : area.id === 'pcd'
+      ? [{ label: 'PCD Tool Solutions', href: '/products/pcd/pcd-tooling' }, { label: 'PCD Technology', href: '/products/pcd/pcd-technology' }]
+      : [],
 }));

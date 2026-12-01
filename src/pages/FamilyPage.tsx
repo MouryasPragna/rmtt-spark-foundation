@@ -1,7 +1,8 @@
+import Breadcrumbs from '../components/Breadcrumbs';
 import { materialLabel } from '../lib/materials';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import styles from './Products.module.css';
-import { categories } from './productsData';
+import { areaName, categories } from './productsData';
 import ProductCard from '../components/ProductCard';
 import Gallery from '../components/Gallery';
 import StudioPhoto from '../components/StudioPhoto';
@@ -20,7 +21,7 @@ export default function FamilyPage() {
     <div className={styles.main}>
       <section className={styles.productIntro}>
         <div className="container">
-          <Link to={`/products/${cat.id}`} className={styles.detailLink}>Products / {cat.label}</Link>
+          <Breadcrumbs items={[{ label: 'Products', to: '/products' }, { label: areaName(cat.id), to: `/products/${cat.id}` }, { label: family.title, to: `/products/${cat.id}/${family.id}` }]} />
           <h1 className={styles.pageTitle}>{family.title}</h1>
           <p className={styles.pageSubtitle}>{family.blurb}</p>
           <div className={styles.jumpLinks}>

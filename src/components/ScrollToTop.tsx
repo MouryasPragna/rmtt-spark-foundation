@@ -7,7 +7,17 @@ import { useLocation } from 'react-router-dom';
 export default function ScrollToTop() {
   const { pathname, search, hash } = useLocation();
   useLayoutEffect(() => {
-    if (hash) return;
+    if (hash) {
+      // Lazy pages render after navigation: wait for the target, then bring it below the fixed header.
+      let tries = 0;
+      const find = () => {
+        const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (target) { window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 110, behavior: 'instant' as ScrollBehavior }); return; }
+        if (tries++ < 40) requestAnimationFrame(find);
+      };
+      requestAnimationFrame(find);
+      return;
+    }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   }, [pathname, search, hash]);
   return null;

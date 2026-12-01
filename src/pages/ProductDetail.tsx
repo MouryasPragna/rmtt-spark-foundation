@@ -1,18 +1,24 @@
+import Breadcrumbs from '../components/Breadcrumbs';
 import { materialLabel } from '../lib/materials';
-import { Link } from 'react-router-dom';
 import { Settings } from 'lucide-react';
 import { products, getProductImages, type Product } from '../data/products';
-import { categories } from './productsData';
+import { areaName, categories } from './productsData';
 import ProductCard from '../components/ProductCard';
 import Gallery from '../components/Gallery';
 import styles from './Products.module.css';
 
 export default function ProductDetail({ product }: { product: Product }) {
   const category = categories.find(cat => cat.id === product.category);
+  const family = category?.subcategories.find(sub => sub.id === product.subcategory);
   const related = products.filter(tool => tool.category === product.category && tool.slug !== product.slug).sort((a, b) => Number(b.subcategory === product.subcategory) - Number(a.subcategory === product.subcategory)).slice(0, 3);
   return <div className={styles.main}>
     <section className={styles.productIntro}><div className="container">
-      <Link to={`/products?cat=${product.category}`} className={styles.detailLink}>Products / {category?.label}</Link>
+      <Breadcrumbs items={[
+        { label: 'Products', to: '/products' },
+        { label: areaName(product.category), to: `/products/${product.category}` },
+        ...(family && product.category !== 'pcd' ? [{ label: family.title, to: `/products/${product.category}/${family.id}` }] : []),
+        { label: product.name, to: `/products/${product.slug}` },
+      ]} />
       <h1 className={styles.pageTitle}>{product.name}</h1>
     </div></section>
     <section className={styles.catalogueSection}><div className="container">
