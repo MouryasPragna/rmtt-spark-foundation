@@ -1,3 +1,4 @@
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Camera, Check } from 'lucide-react';
 import ContentPending from './ContentPending';
@@ -24,6 +25,18 @@ function Photo({ photo, label }: { photo: CasePhoto; label: string }) {
  * and a results card on the right. Copy and approval state live in src/data/caseStudies.ts.
  */
 export default function CaseStudies() {
+  const [active, setActive] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const onKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = caseStudies.length - 1;
+    const next = event.key === 'ArrowRight' ? (index === last ? 0 : index + 1)
+      : event.key === 'ArrowLeft' ? (index === 0 ? last : index - 1)
+      : event.key === 'Home' ? 0 : event.key === 'End' ? last : -1;
+    if (next < 0) return;
+    event.preventDefault();
+    setActive(next);
+    tabs.current[next]?.focus();
+  };
   return (
     <section className={styles.section} aria-labelledby="case-studies-heading">
       <div className="container">
@@ -31,13 +44,32 @@ export default function CaseStudies() {
           <h2 id="case-studies-heading">{caseStudiesSection.heading}</h2>
           <p>{caseStudiesSection.intro}</p>
         </div>
+        <div className={styles.tabs} role="tablist" aria-label="Case studies">
+          {caseStudies.map((study, index) => (
+            <button
+              key={study.id}
+              ref={el => { tabs.current[index] = el; }}
+              type="button"
+              role="tab"
+              id={`case-tab-${study.id}`}
+              aria-controls={`case-panel-${study.id}`}
+              aria-selected={active === index}
+              tabIndex={active === index ? 0 : -1}
+              className={styles.tab}
+              onClick={() => setActive(index)}
+              onKeyDown={event => onKey(event, index)}
+            >
+              {study.tabLabel}
+            </button>
+          ))}
+        </div>
       </div>
       {caseStudies.map((study, index) => {
         const hasPhotos = Boolean(study.images.before.src && study.images.after.src);
         const pendingFigures = [...study.result, ...study.chips].filter(item => !item.approved);
         const chips = study.chips.filter(chip => chip.approved);
         return (
-          <article key={study.id} className={styles.study} aria-labelledby={`case-${study.id}`}>
+          <article key={study.id} className={styles.study} id={`case-panel-${study.id}`} role="tabpanel" aria-labelledby={`case-tab-${study.id}`} hidden={active !== index} tabIndex={0}>
             {(hasPhotos || SHOW_PENDING) && (
               <div className={`container ${styles.band}`}>
                 <div className={styles.photos}>
@@ -50,7 +82,7 @@ export default function CaseStudies() {
               {!hasPhotos && <ContentPending note="Before and after photos will be added once the original images are supplied." />}
               <div className={styles.grid}>
                 <div className={styles.text}>
-                  <p className={styles.tag}>Case study {index + 1} · {study.tag}</p>
+                  <p className={styles.tag}>{study.tag}</p>
                   <h3 id={`case-${study.id}`} className={`section-heading-title ${styles.title}`}>{study.title}</h3>
                   <h4 className={styles.subhead}>The challenge</h4>
                   <p className={styles.para}>{study.challenge}</p>

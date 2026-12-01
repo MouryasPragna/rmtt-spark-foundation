@@ -1,8 +1,18 @@
 .section { padding: var(--section-spacing) 0; background: var(--white); }
-.head { margin-bottom: 40px; }
+.head { margin-bottom: 28px; }
 
 /* One case study per band, in the Solid Carbide family-page pattern. */
-.study + .study { margin-top: clamp(56px, 7vw, 96px); }
+.study[hidden] { display: none; }
+.study:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+
+/* Tabs, in the product family-tab style: one case study shown at a time. */
+.tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+.tab { display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; font: 600 var(--text-md) var(--font-body); color: var(--text-secondary); cursor: pointer; transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease; }
+.tab:first-child { padding-left: 0; }
+.tab:hover { color: var(--navy); }
+.tab[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--btn-bg); }
+.tab:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+@media (max-width: 600px) { .tab { padding: 0 14px; font-size: var(--text-sm); } }
 
 /* Banner: the two wide (3:1) photos stack, Before above After, at the content width (each photo
    carries its own studio backdrop, so no band colour behind them). */

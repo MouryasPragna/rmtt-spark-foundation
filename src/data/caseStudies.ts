@@ -24,6 +24,8 @@ export type CasePhoto = { src?: string; alt: string };
 
 export type CaseStudy = {
   id: string;
+  /** Short label for the case study tab (from the title). */
+  tabLabel: string;
   tag: string;
   title: string;
   challenge: string;
@@ -46,6 +48,7 @@ export const caseStudiesSection = {
 export const caseStudies: CaseStudy[] = [
   {
     id: 'pcd-end-mill',
+    tabLabel: 'Re-tippable PCD end mill',
     tag: 'PCD tooling · Cost reduction',
     title: 'A re-tippable PCD end mill in place of solid carbide',
     challenge:
@@ -72,6 +75,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'long-bore-reamer',
+    tabLabel: '450 mm long bore reaming',
     tag: 'Reaming · Quality and lead time',
     title: 'Reaming a 450 mm long bore to H8 in a single pass',
     challenge:
