@@ -24,13 +24,15 @@ export const serviceBlocks: ServiceBlock[] = [
   {
     id: 'reconditioning',
     title: 'Regrinding & reconditioning',
-    body: '',
-    pending: true,
+    // Same approved line as the Home hero "Regrinding & Reconditioning" slide.
+    body: 'Worn solid carbide, PCD and brazed tools reground and reconditioned to restore cutting geometry and extend tool life.',
+    pending: false,
   },
   {
     id: 'quote',
     title: 'Quote & delivery',
-    body: '',
-    pending: true,
+    // Approved FAQ answer ("What happens after I send an enquiry?"), first two sentences.
+    body: 'Our engineers review your application requirements and send a technical proposal with the recommended tool design and pricing. Sample tools are then made for your approval before the full production order.',
+    pending: false,
   },
 ];
