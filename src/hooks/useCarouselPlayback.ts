@@ -28,7 +28,15 @@ export function useCarouselPlayback(count: number, { autoplay = true }: { autopl
       // Focus or touch inside the carousel pauses it, except on the play/pause
       // button itself: that button sets the state explicitly, so pausing on its
       // focus would make the first click resume instead of pause.
-      onFocusCapture: (event: { target: EventTarget }) => { if (!isToggle(event.target)) setPaused(true); },
+      // Only keyboard focus pauses: a mouse click on an arrow or dot changes the
+      // slide and restarts the timer instead of stopping rotation for good.
+      onFocusCapture: (event: { target: EventTarget }) => {
+        const target = event.target;
+        if (isToggle(target) || !(target instanceof Element)) return;
+        let keyboard = true;
+        try { keyboard = target.matches(':focus-visible'); } catch { /* older browsers: treat as keyboard */ }
+        if (keyboard) setPaused(true);
+      },
       onTouchStart: (event: { target: EventTarget }) => { if (!isToggle(event.target)) setPaused(true); },
     },
   };
