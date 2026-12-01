@@ -358,7 +358,7 @@ a.contactValue:hover {
 .contactOverview { padding: 48px 0 0; background: var(--white); }
 .overviewTitle { margin-bottom: 28px; }
 .contactCards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.contactCard { min-width: 0; padding: 28px 24px; background: var(--surface); border: 1px solid var(--border-light); border-top: 3px solid var(--accent); border-radius: var(--radius-lg); text-align: center; }
+.contactCard { min-width: 0; padding: 28px 24px; background: var(--surface); border: 1px solid var(--border-light); border-top: 3px solid var(--navy); border-radius: var(--radius-lg); text-align: center; }
 .contactCard h3 { margin-bottom: 14px; }
 .contactCard a { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; max-width: 100%; overflow-wrap: anywhere; }
 .contactCard a:hover { color: var(--accent); }

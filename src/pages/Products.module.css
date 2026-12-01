@@ -522,7 +522,7 @@
 .solutionNavFamilies { padding: 0 0 10px 16px; }
 .solutionNavFamily { min-height: 44px; padding: 8px 0; border-top: 1px solid var(--accent); }
 .solutionTiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.solutionTile { min-width: 0; border: 1px solid var(--border-light); border-top: 3px solid var(--navy-mid); background: var(--white); }
+.solutionTile { min-width: 0; border: 1px solid var(--border-light); border-top: 3px solid var(--navy); background: var(--white); }
 .solutionTile:hover { border-color: var(--navy-mid); }
 .solutionTileTitle { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px 0; margin: 0; color: var(--navy); overflow-wrap: anywhere; }
 .solutionTileTitle svg { flex-shrink: 0; }
@@ -594,7 +594,7 @@
 .drawingToToolArrow { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--btn-bg); color: var(--white); }
 .drawingToTool figcaption { margin-top: 12px; font-size: var(--text-sm); color: var(--text-muted); text-align: center; }
 .solutionsList { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; }
-.solutionsList li { display: flex; gap: 12px; align-items: flex-start; background: var(--white); border: 1px solid var(--border-light); border-left: 3px solid var(--btn-bg); border-radius: var(--radius-lg); padding: 16px 18px; font-size: var(--text-md); color: var(--text); line-height: 1.5; }
+.solutionsList li { display: flex; gap: 12px; align-items: flex-start; background: var(--white); border: 1px solid var(--border-light); border-left: 3px solid var(--navy); border-radius: var(--radius-lg); padding: 16px 18px; font-size: var(--text-md); color: var(--text); line-height: 1.5; }
 .solutionsList li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .solutionsList svg { flex: none; color: var(--btn-bg); margin-top: 2px; }
 @media (max-width: 900px) {
