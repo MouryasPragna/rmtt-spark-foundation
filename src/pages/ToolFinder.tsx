@@ -90,6 +90,7 @@ export default function ToolFinder() {
           </form>
 
           <div className={styles.results}>
+            <h2 className="visually-hidden">Results</h2>
             <p className={styles.count} role="status" aria-live="polite">
               {count === 0 ? 'No standard tool matches these choices.' : `${count} ${count === 1 ? 'result' : 'results'}`}
             </p>
