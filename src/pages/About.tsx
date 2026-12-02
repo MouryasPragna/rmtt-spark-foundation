@@ -241,7 +241,7 @@ export default function About() {
         <div className={`container ${styles.breakerInner}`}>
           <div className={styles.breakerText}>
             <div className="section-heading">
-              <h2 id="breaker-heading" className={styles.breakerTitle}>Engineering confidence in every cut.</h2>
+              <h2 id="breaker-heading" className={styles.breakerTitle}>Engineering Confidence in Every Cut.</h2>
               <p className={styles.breakerSub}>Solid carbide, PCD and brazed carbide cutting tools, made in Bengaluru.</p>
             </div>
           </div>
