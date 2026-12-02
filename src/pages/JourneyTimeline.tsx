@@ -37,14 +37,34 @@ export default function JourneyTimeline() {
   // is written straight to a CSS variable (no re-render per frame); the lit count only re-renders when
   // it changes. Without JavaScript, or with reduced motion, everything shows drawn and lit.
   const [lit, setLit] = useState(milestones.length);
+  // Phones: how many milestones the scroll has reached (lit dots and filled line), and how many
+  // have been revealed at least once (their text and photo stay shown when scrolling back up).
+  const mobileRef = useRef<HTMLOListElement>(null);
+  const [mobileLit, setMobileLit] = useState(milestones.length);
+  const [mobileSeen, setMobileSeen] = useState(milestones.length);
+  // As the page scrolls past each year, that year's story and photo replace the panel's content.
+  const lastLit = useRef(-1);
   useEffect(() => {
     const list = yearsRef.current;
     if (!list) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let frame = 0;
+    let seen = 0;
     const update = () => {
       frame = 0;
       const mark = window.innerHeight * 0.6;
+      const mobile = mobileRef.current;
+      if (mobile && mobile.offsetParent !== null) {
+        const items = [...mobile.children] as HTMLElement[];
+        const mMark = window.innerHeight * 0.72;
+        const n = items.filter(item => item.getBoundingClientRect().top + 12 <= mMark).length;
+        const r = mobile.getBoundingClientRect();
+        mobile.style.setProperty('--fill', String(Math.min(1, Math.max(0, (mMark - r.top - 8) / (r.height - 16)))));
+        setMobileLit(n);
+        seen = Math.max(seen, items.filter(item => item.getBoundingClientRect().top <= window.innerHeight * 0.92).length);
+        setMobileSeen(seen);
+        return;
+      }
       const dots = [...list.querySelectorAll('button')];
       const row = getComputedStyle(list).flexDirection === 'row';
       if (row) {
@@ -56,7 +76,11 @@ export default function JourneyTimeline() {
       const top = list.getBoundingClientRect().top + 20;          // the line starts 20px into the list
       const len = list.getBoundingClientRect().height - 40;
       list.style.setProperty('--fill', String(Math.min(1, Math.max(0, (mark - top) / len))));
-      setLit(dots.filter(d => { const r = d.getBoundingClientRect(); return r.top + r.height / 2 <= mark; }).length);
+      const n = dots.filter(d => { const r = d.getBoundingClientRect(); return r.top + r.height / 2 <= mark; }).length;
+      setLit(n);
+      // Follow the scroll: the latest year the line has reached is the one shown. A click still picks
+      // any year; the next scroll past a new dot takes over again.
+      if (n !== lastLit.current) { lastLit.current = n; setActive(Math.max(0, n - 1)); }
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -105,14 +129,14 @@ export default function JourneyTimeline() {
               <p className={styles.text}>{current.text}</p>
             </div>
             {current.image
-              ? <img className={styles.cardImg} src={current.image} alt={current.alt ?? ''} loading="lazy" />
+              ? <img className={styles.cardImg} src={current.image} alt={current.alt ?? ''} loading="lazy" decoding="async" />
               : <div className={styles.cardMark} aria-hidden="true">{current.year}</div>}
           </article>
         </div>
         {/* Phones and small tablets: every milestone in one vertical timeline (no sideways scrolling). */}
-        <ol className={styles.mobileList} aria-label="Milestones">
-          {milestones.map(m => (
-            <li key={m.year} className={styles.mobileItem}>
+        <ol className={styles.mobileList} aria-label="Milestones" ref={mobileRef}>
+          {milestones.map((m, i) => (
+            <li key={m.year} className={`${styles.mobileItem} ${i < mobileLit ? styles.mobileLit : ''} ${i < mobileSeen ? styles.mobileSeen : styles.mobileHidden}`}>
               <span className={styles.mobileYear}>{m.year}</span>
               <h3 className={styles.mobileTitle}>{m.title}</h3>
               <p className={styles.mobileText}>{m.text}</p>
