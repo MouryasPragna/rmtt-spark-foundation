@@ -1,11 +1,45 @@
 import Breadcrumbs from '../components/Breadcrumbs';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { useCarouselPlayback } from '../hooks/useCarouselPlayback';
 import styles from './Products.module.css';
 import pcdToolingRange from '../assets/pcd-tool-range-photo.webp.asset.json';
 import boringDrawing from '../assets/pcd-boring-drawing.webp';
 import boringTool from '../assets/pcd-boring-tool.webp';
+
+// Detail-column slides: the customer's drawing, the finished tool made to it, then the range photo.
+const SLIDES = [
+  { src: boringDrawing, alt: 'Customer drawing of a PCD boring tool: Ø30.085 ±0.003 cutting diameter, 265 mm overall length, Ø70 flange', label: "Customer's drawing" },
+  { src: boringTool, alt: 'The finished RIDDHI PCD boring tool RDH70-0412 (Ø30.085 × 265.0), made to that drawing', label: 'Finished tool: RIDDHI RDH70-0412' },
+  { src: pcdToolingRange.url, alt: 'PCD tools from the RIDDHI range — pictured examples', label: 'PCD tools from the RIDDHI range' },
+];
+const SLIDE_MS = 4000;
+
+function DetailSlider() {
+  const [index, setIndex] = useState(0);
+  const { playing, interactionProps } = useCarouselPlayback(SLIDES.length);
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setTimeout(() => setIndex(i => (i + 1) % SLIDES.length), SLIDE_MS);
+    return () => window.clearTimeout(id);
+  }, [playing, index]);
+  return (
+    <div className={styles.pcdSlider} {...interactionProps} role="group" aria-roledescription="carousel" aria-label="PCD tool images">
+      <div className={styles.pcdSlides}>
+        {SLIDES.map((slide, i) => (
+          <img key={slide.label} src={slide.src} alt={slide.alt} width={495} height={840} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" draggable={false}
+            className={`${styles.protectedImg} ${i === index ? styles.pcdSlideActive : ''}`} aria-hidden={i === index ? undefined : true} />
+        ))}
+      </div>
+      <p className={styles.pcdSlideLabel} aria-live="polite">{SLIDES[index].label}</p>
+      <div className={styles.pcdDots}>
+        {SLIDES.map((slide, i) => (
+          <button key={slide.label} type="button" className={styles.pcdDot} aria-label={`Show image ${i + 1}: ${slide.label}`} aria-current={i === index ? 'true' : undefined} onClick={() => setIndex(i)} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const WHY_PCD = [
   'PCD cutting material has the highest hardness of any other cutting material and a very smooth chip surface. Aluminium has an affinity to attract built-up edges at the cutting zone due to its soft nature and the heat generated while cutting, thus sticking quickly to the cutting edge. This is very bad for machining performance, especially if the tools are made with solid carbide material.',
@@ -59,16 +93,7 @@ export default function PCDTools() {
           <h2 id="pcd-tooling-heading" className="visually-hidden">PCD tooling detail</h2>
           <div className={styles.detailGrid}>
             <div className={styles.detailImage}>
-              <img
-                src={pcdToolingRange.url}
-                alt="PCD tools from the RIDDHI range — pictured examples"
-                width={800}
-                height={800}
-                loading="eager"
-                decoding="async"
-                draggable={false}
-                className={styles.protectedImg}
-              />
+              <DetailSlider />
             </div>
             <div>
               <p className={styles.catIntro}>
@@ -81,28 +106,6 @@ export default function PCDTools() {
                 {BENEFITS.map(benefit => <li key={benefit}>{benefit}</li>)}
               </ul>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Drawing to finished tool, in the same pattern as the brazed carbide page. The caption states
-          only what is on the drawing and engraved on the tool. */}
-      <section className={styles.storySection} aria-labelledby="pcd-drawing-heading">
-        <div className="container">
-          <div className={styles.pcdPairGrid}>
-            <div>
-              <h2 id="pcd-drawing-heading" className={`section-heading-title ${styles.catTitle}`}>From drawing to finished tool</h2>
-              <p className={styles.storyText}>A PCD boring tool made to the customer's drawing: a Ø30.085 ±0.003 mm cutting diameter on a 265 mm tool with a Ø70 mm flange.</p>
-              <p className={styles.storyText}>Each tool is checked against the drawing on the Walter Helicheck before dispatch.</p>
-            </div>
-            <figure className={styles.drawingToTool}>
-              <div className={styles.drawingToToolPair}>
-                <img src={boringDrawing} alt="Customer drawing of a PCD boring tool: Ø30.085 ±0.003 cutting diameter, 265 mm overall length, Ø70 flange" width={700} height={1050} loading="lazy" decoding="async" />
-                <span className={styles.drawingToToolArrow} aria-hidden="true"><ArrowRight size={22} /></span>
-                <img src={boringTool} alt="The finished RIDDHI PCD boring tool RDH70-0412 on its flange" width={700} height={1050} loading="lazy" decoding="async" />
-              </div>
-              <figcaption>From the customer's drawing to the finished tool: RIDDHI RDH70-0412, Ø30.085 × 265.0</figcaption>
-            </figure>
           </div>
         </div>
       </section>
