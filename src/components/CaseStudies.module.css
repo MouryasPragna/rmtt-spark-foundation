@@ -24,14 +24,14 @@
 .nextCase:hover .nextTitle { color: var(--btn-bg); }
 .nextCase:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
 
-/* Banner: the two wide (3:1) photos stack, Before above After, at the content width (each photo
-   carries its own studio backdrop, so no band colour behind them). */
+/* Before and After side by side (each a whole 3:1 photo, about 610×203), so both fit on a laptop
+   screen together; they stack on phones. */
 .band { line-height: 0; }
-.photos { display: grid; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-light); }
-.photo { position: relative; margin: 0; line-height: 0; }
+.photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.photo { position: relative; margin: 0; line-height: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-light); }
 .photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; }
 .placeholder { aspect-ratio: 3 / 1; display: grid; place-items: center; }
-.photo + .photo { border-top: 2px solid var(--white); }
+
 .photoLabel { position: absolute; top: 14px; left: 14px; padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(22, 36, 47, 0.8); color: var(--white); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.5; }
 
 .detail { padding-top: 48px; }
@@ -57,3 +57,5 @@
   .detail { padding-top: 32px; }
 }
 @media (max-width: 600px) { .tabs { gap: 10px; margin-bottom: 28px; } }
+
+@media (max-width: 700px) { .photos { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
