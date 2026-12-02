@@ -11,7 +11,7 @@ export interface ServiceBlock {
   title: string;
   body: string;
   pending: boolean;
-  /** Client studio photograph shown beside the text on the Services page (1200×900). */
+  /** Client studio photograph on the shared studio backdrop, shown beside the text (1400×1050). */
   image: string;
   imageAlt: string;
 }
@@ -20,7 +20,7 @@ export const serviceBlocks: ServiceBlock[] = [
   {
     id: 'engineering',
     image: engineeringPhoto,
-    imageAlt: 'A range of RIDDHI PCD tools with HSK and flange holders, each built for a different application',
+    imageAlt: 'Five RIDDHI PCD tools on HSK and flange holders, each engineered for a different application',
     title: 'Application engineering',
     body: 'You share the part drawing, material, machine type and cycle requirements. We analyse and design the optimal tool geometry, applying Design for Manufacturability to balance performance and cost.',
     pending: false,
@@ -28,7 +28,7 @@ export const serviceBlocks: ServiceBlock[] = [
   {
     id: 'custom',
     image: customPhoto,
-    imageAlt: 'A RIDDHI special form PCD tool with stepped cutting edges',
+    imageAlt: 'A RIDDHI special form PCD tool with stepped cutting edges on a parallel shank',
     title: 'Custom solutions',
     body: 'Special machining tasks require special tools — custom tools are individually tailored to the customer’s requirements.',
     pending: false,
@@ -36,7 +36,7 @@ export const serviceBlocks: ServiceBlock[] = [
   {
     id: 'reconditioning',
     image: regrindingPhoto,
-    imageAlt: 'Close-up of the PCD-tipped cutting edges of a RIDDHI step drill',
+    imageAlt: 'End view of a brazed cutter showing its worn cutting tips',
     title: 'Regrinding & reconditioning',
     // Same approved line as the Home hero "Regrinding & Reconditioning" slide.
     body: 'Worn solid carbide, PCD and brazed tools reground and reconditioned to restore cutting geometry and extend tool life.',

@@ -8,18 +8,31 @@ import CaseStudies from '../components/CaseStudies';
 import { equipment } from '../data/equipment';
 import { serviceBlocks } from '../data/services';
 import { SHOW_PENDING } from '../lib/contentPending';
-import analysisDrawing from '../assets/process-analysis.webp';
-import designPhoto from '../assets/process-design.webp';
 import vollmerClosePhoto from '../assets/process-vollmer.webp';
-import inspectionPhoto from '../assets/process-inspection.webp';
+import pcdMachinePhoto from '../assets/process-pcd-machine.webp';
 
-// Each process step sits beside one client image; rows alternate photo left / photo right.
-// focus keeps the subject in frame when a 3:4 process photo is shown in the 4:3 frame.
-const processSteps = [
-  { title: 'Application analysis', desc: 'You share the part drawing, material, machine type and cycle requirements. We analyse and design the optimal tool geometry.', image: analysisDrawing, alt: 'Engineering drawing of a RIDDHI shell cutter, section and end view', focus: '50% 50%', contain: true },
-  { title: 'Tool design & DFM', desc: 'Our engineers create the tool design optimised for your application. We apply Design for Manufacturability to balance performance and cost.', image: designPhoto, alt: 'End view of a multi-flute RIDDHI PCD tool showing its cutting geometry', focus: '50% 50%', contain: false },
-  { title: 'Manufacturing', desc: 'Tool is manufactured on SAACKE grinding or VOLLMER EDM, with edge preparation and appropriate coating applied.', image: vollmerClosePhoto, alt: 'Close-up of a PCD tool being machined on the VOLLMER under coolant', focus: '50% 55%', contain: false },
-  { title: 'Inspection & dispatch', desc: 'The facility includes Walter Helicheck measurement equipment.', image: inspectionPhoto, alt: 'A tool under the ring light of the quality-checking machine', focus: '50% 30%', contain: false },
+// Two process stages, each beside one client photo not used anywhere else on the site.
+const processStages = [
+  {
+    label: 'Engineering',
+    image: pcdMachinePhoto,
+    alt: 'The VOLLMER machine used for PCD tools, with its control panel',
+    focus: '50% 40%',
+    steps: [
+      { step: '01', title: 'Application analysis', desc: 'You share the part drawing, material, machine type and cycle requirements. We analyse and design the optimal tool geometry.' },
+      { step: '02', title: 'Tool design & DFM', desc: 'Our engineers create the tool design optimised for your application. We apply Design for Manufacturability to balance performance and cost.' },
+    ],
+  },
+  {
+    label: 'Production',
+    image: vollmerClosePhoto,
+    alt: 'Close-up of a PCD tool being machined on the VOLLMER under coolant',
+    focus: '50% 55%',
+    steps: [
+      { step: '03', title: 'Manufacturing', desc: 'Tool is manufactured on SAACKE grinding or VOLLMER EDM, with edge preparation and appropriate coating applied.' },
+      { step: '04', title: 'Inspection & dispatch', desc: 'The facility includes Walter Helicheck measurement equipment.' },
+    ],
+  },
 ];
 
 export default function Technology() {
@@ -43,9 +56,10 @@ export default function Technology() {
             {serviceBlocks.filter(block => SHOW_PENDING || !block.pending).map((block, i) => (
               <article key={block.id} className={`${styles.zigRow} ${i % 2 ? styles.zigReverse : ''}`}>
                 <div className={styles.zigPhoto} data-wipe={i % 2 ? 'rtl' : undefined}>
-                  <img src={block.image} alt={block.imageAlt} width={1200} height={900} loading="lazy" decoding="async" />
+                  <img src={block.image} alt={block.imageAlt} width={1400} height={1050} loading="lazy" decoding="async" />
                 </div>
                 <div className={styles.zigText} data-from={i % 2 ? 'left' : 'right'}>
+                  <span className={styles.zigIndex}>{String(i + 1).padStart(2, '0')}</span>
                   <h3 className={styles.zigTitle}>{block.title}</h3>
                   {block.pending
                     ? <ContentPending tone="inline" what="This service" />
@@ -67,19 +81,29 @@ export default function Technology() {
             <h2 className={styles.processTitle}>Our manufacturing process</h2>
             <p className={styles.processSub}>Transparent, fast and technical — from your requirement to a precision tool at your machine.</p>
           </div>
-          <ol className={`${styles.zigzag} ${styles.zigDark}`}>
-            {processSteps.map((p, i) => (
-              <li key={p.title} className={`${styles.zigRow} ${i % 2 ? styles.zigReverse : ''}`}>
-                <div className={`${styles.zigPhoto} ${p.contain ? styles.zigPaper : ''}`} data-wipe={i % 2 ? 'rtl' : undefined}>
-                  <img src={p.image} alt={p.alt} width={1200} height={900} loading="lazy" decoding="async" style={{ objectPosition: p.focus }} />
+          <div className={`${styles.zigzag} ${styles.zigDark}`}>
+            {processStages.map((stage, i) => (
+              <div key={stage.label} className={`${styles.zigRow} ${i % 2 ? styles.zigReverse : ''}`}>
+                <div className={styles.zigPhoto} data-wipe={i % 2 ? 'rtl' : undefined}>
+                  <img src={stage.image} alt={stage.alt} width={720} height={960} loading="lazy" decoding="async" style={{ objectPosition: stage.focus }} />
                 </div>
                 <div className={styles.zigText} data-from={i % 2 ? 'left' : 'right'}>
-                  <h3 className={styles.zigTitle}>{p.title}</h3>
-                  <p className={styles.zigBody}>{p.desc}</p>
+                  <span className={styles.zigIndex}>{stage.label}</span>
+                  <ol className={styles.stageSteps}>
+                    {stage.steps.map(step => (
+                      <li key={step.step} className={styles.stageStep}>
+                        <span className={styles.stageNum} aria-hidden="true">{step.step}</span>
+                        <div>
+                          <h3 className={styles.zigTitle}>{step.title}</h3>
+                          <p className={styles.zigBody}>{step.desc}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
-              </li>
+              </div>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
