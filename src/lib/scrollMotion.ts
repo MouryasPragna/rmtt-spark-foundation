@@ -34,6 +34,7 @@ const SINGLE = [
   '[class*="_studioDetailText_"]',
   '[class*="_legalSection_"]',
   '[class*="_breakerTool_"]',
+  '[class*="_breakerText_"]',
   '[class*="_zigText_"]',
   '[class*="_productIntro_"] + section [class*="_catIntro_"]',
 ].map(s => `#main-content ${s}`).join(',');
@@ -198,16 +199,36 @@ export function startScrollMotion(): () => void {
     main.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach(fadeImage);
   };
 
+  // Scroll-linked drift for section breakers: --drift goes from -1 (band entering at the bottom)
+  // to 1 (band leaving at the top); CSS turns it into a gentle parallax.
+  let driftFrame = 0;
+  const drift = () => {
+    driftFrame = 0;
+    main.querySelectorAll<HTMLElement>('[class*="_breaker_"]').forEach(band => {
+      const r = band.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      const p = 1 - 2 * ((r.top + r.height) / (window.innerHeight + r.height));
+      band.style.setProperty('--drift', Math.max(-1, Math.min(1, p)).toFixed(3));
+    });
+  };
+  const onScroll = () => { if (!driftFrame) driftFrame = requestAnimationFrame(drift); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+
   // Routes load lazily and swap content, so rescan whenever #main-content changes.
   let frame = 0;
   const mo = new MutationObserver(() => {
     if (frame) return;
-    frame = requestAnimationFrame(() => { frame = 0; scan(); });
+    frame = requestAnimationFrame(() => { frame = 0; scan(); drift(); });
   });
   mo.observe(main, { childList: true, subtree: true });
   scan();
+  drift();
 
   return () => {
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
+    if (driftFrame) cancelAnimationFrame(driftFrame);
     mo.disconnect();
     io.disconnect();
     if (frame) cancelAnimationFrame(frame);

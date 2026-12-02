@@ -240,13 +240,13 @@ export default function About() {
       <section className={styles.breaker} aria-labelledby="breaker-heading">
         <div className={`container ${styles.breakerInner}`}>
           <div className={styles.breakerText}>
-            <div className="section-heading">
+            <div className={`section-heading ${styles.breakerDrift}`}>
               <h2 id="breaker-heading" className={styles.breakerTitle}>Engineering Confidence in Every Cut.</h2>
               <p className={styles.breakerSub}>Solid carbide, PCD and brazed carbide cutting tools, made in Bengaluru.</p>
             </div>
           </div>
           <div className={styles.breakerTool}>
-            <img src={breakerTool} alt="A RIDDHI T-slot cutter with a coated head on a parallel shank" width={1400} height={727} loading="lazy" decoding="async" />
+            <img className={styles.breakerImg} src={breakerTool} alt="A RIDDHI T-slot cutter with a coated head on a parallel shank" width={1400} height={727} loading="lazy" decoding="async" />
           </div>
         </div>
       </section>

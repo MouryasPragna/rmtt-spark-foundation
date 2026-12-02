@@ -996,7 +996,7 @@
 .breaker { position: relative; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #eef0f2 100%); padding: clamp(72px, 10vw, 144px) 0; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
 .breakerInner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
 .breakerText :global(.section-heading) { margin: 0; }
-:global(#main-content) .breakerTitle { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); line-height: 1.1; letter-spacing: -0.025em; color: var(--navy); margin: 0 0 20px; text-wrap: balance; }
+:global(#main-content .section-heading) h2.breakerTitle { font-size: clamp(1.875rem, 1.2rem + 2.4vw, 3rem); line-height: 1.12; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 20px; text-wrap: balance; }
 :global(#main-content) .breakerSub { font-size: var(--text-lg); line-height: 1.6; color: var(--text-secondary); margin: 0; max-width: 40ch; }
 .breakerTool { position: relative; }
 .breakerTool img { display: block; width: 100%; height: auto; }
@@ -1007,3 +1007,10 @@
   .breakerInner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .breakerTool { max-width: 560px; justify-self: center; width: 100%; }
 }
+
+/* Scroll-linked drift (--drift runs -1 → 1 as the band crosses the screen, set in scrollMotion.ts):
+   the cutter rolls forward and the brand line eases the other way, on top of their entrance motion. */
+.breakerImg { transform: translateX(calc(var(--drift, 0) * -64px)) rotate(calc(var(--drift, 0) * -10deg)); will-change: transform; }
+.breakerDrift { transform: translateX(calc(var(--drift, 0) * 28px)); }
+:global(html.js) .breakerText[data-reveal="hidden"] { opacity: 0; transform: translateX(-56px); }
+:global(html.js) .breakerText[data-reveal="in"] { opacity: 1; transform: none; transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1), transform 1200ms cubic-bezier(0.16, 1, 0.3, 1); }
