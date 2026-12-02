@@ -416,8 +416,8 @@
 /* Alternating image-and-text rows (Services and Manufacturing process): photo left, then right.
    No card chrome: one consistent 3:2 studio frame; heading, rule and text aligned to the top of the photo. */
 .zigzag { display: grid; gap: clamp(56px, 7vw, 104px); }
-.zigRow { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
-.zigReverse { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.zigRow { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.zigReverse { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
 .zigReverse .zigPhoto { order: 2; }
 .zigPhoto { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: #e8eaec; }
 .zigPhoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -426,9 +426,9 @@
 :global(#main-content) .zigBody { font-size: var(--text-md); line-height: 1.7; color: var(--text-secondary); margin: 0; max-width: 46ch; }
 .stageSteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 44px; }
 .stageStep .zigTitle { font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem); }
-.zigDark .zigPhoto { aspect-ratio: 4 / 5; background: rgba(255, 255, 255, 0.06); }
-.zigDark .zigRow { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-.zigDark .zigReverse { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.zigDark .zigPhoto { aspect-ratio: 3 / 4; background: rgba(255, 255, 255, 0.06); }
+.zigDark .zigRow { grid-template-columns: 340px minmax(0, 1fr); }
+.zigDark .zigReverse { grid-template-columns: minmax(0, 1fr) 340px; }
 .zigDark .zigTitle { color: var(--white); }
 :global(#main-content) .zigDark .zigBody { color: var(--on-dark-muted); }
 
@@ -453,6 +453,21 @@
 @media (max-width: 860px) {
   .zigRow, .zigReverse, .zigDark .zigRow, .zigDark .zigReverse { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .zigReverse .zigPhoto { order: 0; }
-  .zigDark .zigPhoto { aspect-ratio: 4 / 3; }
+  .zigDark .zigPhoto { aspect-ratio: 3 / 4; max-width: 340px; }
 }
 .zigDark .zigRule { background: var(--section-heading-accent-on-dark); }
+
+/* Photos are shown whole at their own proportions (3:2 studio shots, 3:4 process photos), capped so
+   they sit beside the text rather than dominate it. */
+.zigPhoto { width: 100%; max-width: 560px; }
+.zigRow:not(.zigReverse) .zigPhoto { justify-self: start; }
+.zigReverse .zigPhoto { justify-self: end; }
+.zigDark .zigPhoto { max-width: 340px; }
+@media (max-width: 860px) { .zigPhoto, .zigReverse .zigPhoto { justify-self: stretch; max-width: none; } .zigDark .zigPhoto { max-width: 340px; } }
+
+/* Equipment: a shorter image band on each card (whole machine shown, not cropped), so the machine
+   photos sit at a similar scale to the process photos instead of filling half the page width. */
+.machineImg { aspect-ratio: 2 / 1; padding: 20px; box-sizing: border-box; }
+.machineImg > span, .machineImg > span > span { display: block; width: 100%; height: 100%; }
+.machineImg img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 900px) { .machineImg { aspect-ratio: 16 / 10; padding: 16px; } }
