@@ -427,8 +427,8 @@
 .stageSteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 44px; }
 .stageStep .zigTitle { font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem); }
 .zigDark .zigPhoto { aspect-ratio: 3 / 4; background: rgba(255, 255, 255, 0.06); }
-.zigDark .zigRow { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
-.zigDark .zigReverse { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+.zigDark .zigRow { grid-template-columns: 340px minmax(0, 1fr); }
+.zigDark .zigReverse { grid-template-columns: minmax(0, 1fr) 340px; }
 .zigDark .zigTitle { color: var(--white); }
 :global(#main-content) .zigDark .zigBody { color: var(--on-dark-muted); }
 
@@ -464,3 +464,10 @@
 .zigReverse .zigPhoto { justify-self: end; }
 .zigDark .zigPhoto { max-width: 340px; }
 @media (max-width: 860px) { .zigPhoto, .zigReverse .zigPhoto { justify-self: stretch; max-width: none; } .zigDark .zigPhoto { max-width: 340px; } }
+
+/* Equipment: a shorter image band on each card (whole machine shown, not cropped), so the machine
+   photos sit at a similar scale to the process photos instead of filling half the page width. */
+.machineImg { aspect-ratio: 2 / 1; padding: 20px; box-sizing: border-box; }
+.machineImg > span, .machineImg > span > span { display: block; width: 100%; height: 100%; }
+.machineImg img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 900px) { .machineImg { aspect-ratio: 16 / 10; padding: 16px; } }
