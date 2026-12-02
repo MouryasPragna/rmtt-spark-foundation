@@ -33,6 +33,7 @@ const SINGLE = [
   '[class*="_storyText_"]',
   '[class*="_studioDetailText_"]',
   '[class*="_legalSection_"]',
+  '[class*="_zigText_"]',
   '[class*="_productIntro_"] + section [class*="_catIntro_"]',
 ].map(s => `#main-content ${s}`).join(',');
 
@@ -47,6 +48,7 @@ const PHOTO = [
   '[class*="_photoBand_"]',
   '[class*="_mapalPhoto_"]',
   '[class*="_featuredPhoto_"]',
+  '[class*="_zigPhoto_"]',
 ].map(s => `#main-content ${s}`).join(',');
 
 /** Groups whose direct children reveal in sequence. */

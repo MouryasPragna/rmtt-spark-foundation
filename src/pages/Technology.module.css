@@ -412,3 +412,26 @@
 .processPhoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .processCaption { margin-top: 12px; font-size: var(--text-sm); color: var(--on-dark-muted); }
 @media (max-width: 700px) { .processGallery { grid-template-columns: minmax(0, 1fr); } }
+
+/* Alternating image-and-text rows (Services and Manufacturing process): photo left, then right. */
+.zigzag { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(40px, 6vw, 88px); }
+.zigRow { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.zigReverse { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.zigReverse .zigPhoto { order: 2; }
+.zigPhoto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius); background: #f2f3f3; }
+.zigPhoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.zigPaper { background: var(--white); }
+.zigPaper img { object-fit: contain; }
+.zigText { max-width: 520px; border-top: 2px solid var(--navy); padding-top: 24px; }
+.zigTitle { font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem); font-weight: 700; color: var(--navy); margin: 0 0 14px; line-height: 1.25; letter-spacing: -0.01em; }
+:global(#main-content) .zigBody { font-size: var(--text-md); line-height: 1.7; color: var(--text-secondary); margin: 0; }
+.zigDark .zigText { border-top-color: var(--on-dark); }
+.zigDark .zigTitle { color: var(--white); }
+:global(#main-content) .zigDark .zigBody { color: var(--on-dark-muted); }
+.zigDark .zigPhoto { background: rgba(255, 255, 255, 0.06); }
+.zigDark .zigPaper { background: var(--white); }
+@media (max-width: 860px) {
+  .zigRow, .zigReverse { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .zigReverse .zigPhoto { order: 0; }
+  .zigText { max-width: none; }
+}
