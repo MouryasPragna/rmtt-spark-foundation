@@ -1,4 +1,5 @@
 import Breadcrumbs from '../components/Breadcrumbs';
+import ImageSlider from '../components/ImageSlider';
 import { useEffect } from 'react';
 import { useParams, useLocation, Link, Navigate } from 'react-router-dom';
 import { ArrowRight, CircleCheck } from 'lucide-react';
@@ -79,18 +80,20 @@ export default function CategoryPage() {
       {cat.story && <section className={styles.storySection} aria-labelledby="construction-heading">
         <div className="container">
           <div className={styles.storyGrid}>
+            <div className={styles.storySlider}>
+              <ImageSlider
+                label="From the customer's drawing to the finished tool"
+                ratio="2 / 3" width={700} height={1050} background="#f1f2f4"
+                slides={[
+                  { src: cat.story.drawingToTool.drawing, alt: cat.story.drawingToTool.drawingAlt, label: "Customer's drawing" },
+                  { src: cat.story.drawingToTool.tool, alt: cat.story.drawingToTool.toolAlt, label: `Finished tool: RIDDHI ${cat.story.drawingToTool.model}` },
+                ]}
+              />
+            </div>
             <div>
               <h2 id="construction-heading" className={`section-heading-title ${styles.catTitle}`}>{cat.story.construction.heading}</h2>
               {cat.story.construction.paragraphs.map(text => <p key={text} className={styles.storyText}>{text}</p>)}
             </div>
-            <figure className={styles.drawingToTool}>
-              <div className={styles.drawingToToolPair}>
-                <img src={cat.story.drawingToTool.drawing} alt={cat.story.drawingToTool.drawingAlt} width={700} height={1050} loading="lazy" decoding="async" />
-                <span className={styles.drawingToToolArrow} aria-hidden="true"><ArrowRight size={22} /></span>
-                <img src={cat.story.drawingToTool.tool} alt={cat.story.drawingToTool.toolAlt} width={700} height={1050} loading="lazy" decoding="async" />
-              </div>
-              <figcaption>From the customer's drawing to the finished tool: {cat.story.drawingToTool.model}</figcaption>
-            </figure>
           </div>
         </div>
       </section>}
