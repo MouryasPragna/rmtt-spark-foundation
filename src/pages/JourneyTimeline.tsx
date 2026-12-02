@@ -52,7 +52,7 @@ export default function JourneyTimeline() {
     let seen = 0;
     const update = () => {
       frame = 0;
-      const mark = window.innerHeight * 0.6;
+      let mark = window.innerHeight * 0.6;
       const mobile = mobileRef.current;
       if (mobile && mobile.offsetParent !== null) {
         const items = [...mobile.children] as HTMLElement[];
@@ -73,8 +73,14 @@ export default function JourneyTimeline() {
         setLit(Math.round(progress * dots.length));
         return;
       }
+      // Desktop: the panel is pinned under the header while the years scroll past it, and the year
+      // level with the middle of the panel is the one shown, so the panel is always on screen.
+      const card = list.parentElement?.querySelector<HTMLElement>('#journey-panel');
+      const cr = card?.getBoundingClientRect();
+      if (cr) mark = Math.min(window.innerHeight * 0.6, cr.top + cr.height / 2);
       const top = list.getBoundingClientRect().top + 20;          // the line starts 20px into the list
-      const len = list.getBoundingClientRect().height - 40;
+      const lastDot = dots[dots.length - 1]?.getBoundingClientRect();
+      const len = (lastDot ? lastDot.top + lastDot.height / 2 : top) - top;
       list.style.setProperty('--fill', String(Math.min(1, Math.max(0, (mark - top) / len))));
       const n = dots.filter(d => { const r = d.getBoundingClientRect(); return r.top + r.height / 2 <= mark; }).length;
       setLit(n);

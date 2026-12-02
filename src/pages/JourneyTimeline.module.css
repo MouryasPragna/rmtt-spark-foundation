@@ -241,3 +241,12 @@
   .cardYear, .cardTitle, .text, .cardImg { animation: none; }
   .mobileItem > * { transition: none; }
 }
+
+/* Desktop: the panel stays pinned under the header and section tabs while the years scroll past,
+   so every year (including 2022 and 2025) is read with its panel on screen. The extra space below
+   the list lets the last year reach the middle of the pinned panel before the section moves on. */
+@media (min-width: 901px) {
+  .card { position: sticky; top: 132px; }
+  .years { gap: 28px; padding-bottom: 240px; }
+  .years::before, .years::after { bottom: 260px; }
+}
