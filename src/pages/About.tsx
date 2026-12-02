@@ -1,4 +1,5 @@
 import PageHero from '../components/PageHero';
+import breakerTool from '../assets/about-breaker-tslot.webp';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CircleCheck as CheckCircle2, MapPin, Factory, Camera } from 'lucide-react';
@@ -231,6 +232,21 @@ export default function About() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Section breaker: the client's T-slot cutter studio shot with the brand line (footer copy). */}
+      <section className={styles.breaker} aria-labelledby="breaker-heading">
+        <div className={`container ${styles.breakerInner}`}>
+          <div className={styles.breakerText}>
+            <div className="section-heading">
+              <h2 id="breaker-heading" className={styles.breakerTitle}>Engineering confidence in every cut.</h2>
+              <p className={styles.breakerSub}>Solid carbide, PCD and brazed carbide cutting tools, made in Bengaluru.</p>
+            </div>
+          </div>
+          <div className={styles.breakerTool}>
+            <img src={breakerTool} alt="A RIDDHI T-slot cutter with a coated head on a parallel shank" width={1400} height={727} loading="lazy" decoding="async" />
           </div>
         </div>
       </section>
