@@ -628,3 +628,8 @@
   .capGrid > :last-child:nth-child(odd) { grid-column: auto; }
   .productCards > * { flex-basis: 100%; min-width: 0; }
 }
+
+/* PCD Tools: drawing-to-tool pair beside a short text, text top-aligned. */
+.pcdPairGrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.pcdPairGrid .drawingToTool { margin: 0; max-width: 620px; justify-self: end; width: 100%; }
+@media (max-width: 900px) { .pcdPairGrid { grid-template-columns: minmax(0, 1fr); } .pcdPairGrid .drawingToTool { justify-self: stretch; max-width: none; } }
