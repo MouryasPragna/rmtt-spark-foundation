@@ -59,7 +59,9 @@ export default function CaseStudies() {
               onClick={() => setActive(index)}
               onKeyDown={event => onKey(event, index)}
             >
-              {study.tabLabel}
+              <span className={styles.tabTag}>{study.tag}</span>
+              <span className={styles.tabTitle}>{study.tabLabel}</span>
+              <span className={styles.tabCue} aria-hidden="true">{active === index ? 'Showing below' : 'View case study'}{active === index ? null : <ArrowRight size={15} />}</span>
             </button>
           ))}
         </div>
@@ -111,6 +113,19 @@ export default function CaseStudies() {
                   </Link>
                 </aside>
               </div>
+              {caseStudies.length > 1 && (() => {
+                const nextIndex = (index + 1) % caseStudies.length;
+                return (
+                  <button type="button" className={styles.nextCase} onClick={() => {
+                    setActive(nextIndex);
+                    tabs.current[nextIndex]?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+                    tabs.current[nextIndex]?.focus({ preventScroll: true });
+                  }}>
+                    <span className={styles.nextLabel}>{nextIndex > index ? 'Next case study' : 'Back to first case study'}</span>
+                    <span className={styles.nextTitle}>{caseStudies[nextIndex].tabLabel} <ArrowRight size={18} aria-hidden="true" /></span>
+                  </button>
+                );
+              })()}
             </div>
           </article>
         );
