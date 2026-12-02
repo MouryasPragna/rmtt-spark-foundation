@@ -138,7 +138,7 @@ export default function About() {
         <div className="container">
           <h2 id="facts-heading" className="visually-hidden">At a glance</h2>
           <div className={styles.factsIntro}>
-            <p>Riddhi Machine Tool Technology is a Bengaluru-based precision metal cutting tools manufacturer delivering solid carbide and PCD solutions through advanced and innovative technologies, serving the automotive, aerospace and precision engineering industries in line with the vision of <strong>Make in India</strong>.</p>
+            <p>Riddhi Machine Tool Technology is a precision metal-cutting tools manufacturer delivering solid carbide and PCD solutions through advanced and innovative technologies. The company designs and manufactures tools using state-of-the-art CNC, 5-axis SAACKE grinding, and VOLLMER Wire EDM machines, serving the automotive, aerospace, and precision engineering industries, in line with the vision of <strong>“Make in India.”</strong></p>
           </div>
           <dl className={styles.factsGrid}>
             {facts.map(f => (
