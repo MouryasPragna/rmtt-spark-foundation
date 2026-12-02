@@ -1,6 +1,5 @@
 import { products } from '../data/products';
 import { categories } from '../pages/productsData';
-import { getNewsById } from '../data/news';
 import { siteConfig } from './siteConfig';
 import { INDUSTRIES_META_DESCRIPTION, industryPages } from '../data/industryPages';
 
@@ -65,10 +64,8 @@ export function getRouteMeta(pathname: string): { title: string; description: st
   const id = /^\/products\/[^/]+$/.test(path) ? segments[1] : undefined;
   const product = products.find(tool => tool.slug === id);
   const category = categories.find(cat => cat.id === id);
-  const article = /^\/news\/[^/]+$/.test(path) ? getNewsById(segments[1]) : undefined;
   const family = isFamily ? categories.find(cat => cat.id === segments[1])?.subcategories.find(sub => sub.id === segments[2]) : undefined;
-  const [title, description] = article ? [article.title, article.summary]
-    : product ? [product.name, product.description]
+  const [title, description] = product ? [product.name, product.description]
     : family ? [family.title, family.blurb]
     : category ? [category.label, category.intro]
     : pages[path] || ['Page not found', 'Explore Riddhi Machine Tool Technology cutting tools.'];
