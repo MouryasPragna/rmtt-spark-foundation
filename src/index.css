@@ -456,9 +456,6 @@ html.js [data-reveal="hidden"][data-reveal-kind="photo"] img { transform: scale(
 /* Alternating rows: a photo on the right wipes in from the right, and the text beside a photo
    slides in from the far side, so each row opens out from the gap between photo and text. */
 html.js [data-reveal="hidden"][data-reveal-kind="photo"][data-wipe="rtl"] { clip-path: inset(0 0 0 100%); }
-html.js [data-reveal="hidden"][data-from="right"] { transform: translateX(48px); }
-html.js [data-reveal="hidden"][data-from="left"] { transform: translateX(-48px); }
-html.js [data-reveal="in"][data-from] { transition-delay: 180ms; }
 html.js [data-reveal="in"][data-reveal-kind="photo"] {
   clip-path: inset(0 0 0 0);
   transition: clip-path 1100ms cubic-bezier(0.77, 0, 0.18, 1);

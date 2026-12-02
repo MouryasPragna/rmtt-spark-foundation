@@ -11,7 +11,7 @@ export interface ServiceBlock {
   title: string;
   body: string;
   pending: boolean;
-  /** Client studio photograph on the shared studio backdrop, shown beside the text (1400×1050). */
+  /** Client studio photograph on the shared studio backdrop, shown beside the text (1500×1000). */
   image: string;
   imageAlt: string;
 }
@@ -36,7 +36,7 @@ export const serviceBlocks: ServiceBlock[] = [
   {
     id: 'reconditioning',
     image: regrindingPhoto,
-    imageAlt: 'End view of a brazed cutter showing its worn cutting tips',
+    imageAlt: 'A RIDDHI solid carbide step drill with a coated cutting head',
     title: 'Regrinding & reconditioning',
     // Same approved line as the Home hero "Regrinding & Reconditioning" slide.
     body: 'Worn solid carbide, PCD and brazed tools reground and reconditioned to restore cutting geometry and extend tool life.',

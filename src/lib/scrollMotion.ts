@@ -61,6 +61,9 @@ const GROUP = [
   'solutionsList', 'splitList', 'mobileList', 'techBlocks', 'drawingToToolPair', 'applicationList', 'list', 'mvPoints',
 ].map(name => `#main-content [class*="_${name}_"]`).concat('#main-content [class*="_specTable_"] tbody').join(',');
 
+/** Rows that animate even when already on screen at load (below the hero, so no flicker). */
+const ALWAYS_ANIMATE = '[class*="_zigPhoto_"], [class*="_zigText_"]';
+
 /** How long to keep the transition rules after a reveal, so card hover transitions take over. */
 const SETTLE_MS = 1700;
 
@@ -152,7 +155,8 @@ export function startScrollMotion(): () => void {
     if (el.dataset.reveal !== undefined || el.dataset.revealGroup !== undefined) return;
     // A block inside a group (e.g. a heading in a revealing card) moves with its group.
     if (attr === 'reveal' && el.closest('[data-reveal-group]')) return;
-    if (onScreen(el)) { el.dataset[attr] = 'done'; return; }
+    // Alternating photo/text rows always play their entrance, even the first one on screen at load.
+    if (onScreen(el) && !el.matches(ALWAYS_ANIMATE)) { el.dataset[attr] = 'done'; return; }
     if (attr === 'reveal' && lineTarget(el)) el.dataset.revealKind = 'heading';
     el.dataset[attr] = 'hidden';
     io.observe(el);
