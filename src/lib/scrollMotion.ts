@@ -74,6 +74,8 @@ export function startScrollMotion(): () => void {
 
   const timers = new Set<number>();
   const clones = new Set<HTMLElement>();
+  const restores = new Map<HTMLElement, () => void>();
+  const hostUse = new Map<HTMLElement, { count: number; inline: string | null }>();
 
   /** The heading inside a section heading (or the heading itself) when it holds plain text only. */
   const lineTarget = (el: HTMLElement): HTMLElement | null => {
@@ -88,13 +90,23 @@ export function startScrollMotion(): () => void {
    * is shown again, with the copy removed, once the last line has landed.
    */
   const riseLines = (h: HTMLElement) => {
+    // The copy lives inside the heading's own parent, so it moves with any ancestor that is still
+    // rising or settling (a closing band, a revealing block) instead of staying where it started.
+    const host = h.parentElement ?? document.body;
+    // Several headings can share one parent: position it once and restore it after the last copy.
+    if (!hostUse.has(host)) {
+      hostUse.set(host, { count: 0, inline: getComputedStyle(host).position === 'static' ? host.style.position : null });
+      if (hostUse.get(host)!.inline !== null) host.style.position = 'relative';
+    }
+    hostUse.get(host)!.count += 1;
     const r = h.getBoundingClientRect();
+    const hr = host.getBoundingClientRect();
     const cs = getComputedStyle(h);
     const copy = document.createElement('div');
     copy.setAttribute('aria-hidden', 'true');
     copy.className = 'motion-lines';
     Object.assign(copy.style, {
-      left: `${r.left + window.scrollX}px`, top: `${r.top + window.scrollY}px`, width: `${r.width}px`,
+      left: `${r.left - hr.left - host.clientLeft}px`, top: `${r.top - hr.top - host.clientTop}px`, width: `${r.width}px`,
       fontFamily: cs.fontFamily, fontSize: cs.fontSize, fontWeight: cs.fontWeight, fontStyle: cs.fontStyle,
       lineHeight: cs.lineHeight, letterSpacing: cs.letterSpacing, wordSpacing: cs.wordSpacing,
       color: cs.color, textAlign: cs.textAlign, textTransform: cs.textTransform,
@@ -102,7 +114,13 @@ export function startScrollMotion(): () => void {
     copy.style.setProperty('text-wrap', cs.getPropertyValue('text-wrap'));
     const words = (h.textContent ?? '').trim().split(/\s+/);
     copy.append(...words.flatMap((word, i) => { const span = document.createElement('span'); span.textContent = word; return i ? [' ', span] : [span]; }));
-    document.body.append(copy);
+    host.append(copy);
+    restores.set(copy, () => {
+      const use = hostUse.get(host);
+      if (!use || --use.count > 0) return;
+      if (use.inline !== null) host.style.position = use.inline;
+      hostUse.delete(host);
+    });
     const lines: string[][] = [];
     let top = -Infinity;
     copy.querySelectorAll('span').forEach(span => {
@@ -127,6 +145,8 @@ export function startScrollMotion(): () => void {
     const id = window.setTimeout(() => {
       delete h.dataset.lines;
       copy.remove();
+      restores.get(copy)?.();
+      restores.delete(copy);
       clones.delete(copy);
       timers.delete(id);
     }, 900 + lines.length * 110);
@@ -191,7 +211,7 @@ export function startScrollMotion(): () => void {
     io.disconnect();
     if (frame) cancelAnimationFrame(frame);
     timers.forEach(id => clearTimeout(id));
-    clones.forEach(copy => copy.remove());
+    clones.forEach(copy => { copy.remove(); restores.get(copy)?.(); });
     main.querySelectorAll<HTMLElement>('[data-lines]').forEach(h => { delete h.dataset.lines; });
   };
 }
