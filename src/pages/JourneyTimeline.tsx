@@ -1,11 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './JourneyTimeline.module.css';
 import img2013 from '../assets/journey-2013.webp';
-import img2017 from '../assets/journey-2017.jpg.asset.json';
-import img2018 from '../assets/journey-2018.jpg.asset.json';
-import img2020 from '../assets/journey-2020.jpg.asset.json';
-import img2022 from '../assets/journey-2022.jpg.asset.json';
-import img2025 from '../assets/journey-2025.jpg.asset.json';
 
 interface Milestone {
   year: string;
@@ -19,11 +14,11 @@ interface Milestone {
 
 const milestones: Milestone[] = [
   { year: '2013', label: 'Founded', title: 'Started as a trading company', image: img2013, alt: 'Multi-spindle tool holder with a solid carbide drill', text: 'We began our journey in 2013 as a startup trading company in Bengaluru, laying the foundation for our presence in the precision tooling industry.' },
-  { year: '2017', label: 'Manufacturing unit', title: 'From trading to production', image: img2017.url, alt: 'Tool being ground on a SAACKE machine', text: 'Established a dedicated manufacturing unit for solid carbide tools, marking the shift from trading to production.' },
-  { year: '2018', label: '5-axis grinding', title: 'High-precision CNC grinding', image: img2018.url, alt: 'SAACKE 5-axis grinding machine running', text: 'Strategic investment in a 5-axis CNC tool grinding machine strengthened capabilities in high-precision tool manufacturing.' },
-  { year: '2020', label: 'PCD tooling', title: 'Expansion into PCD tools', image: img2020.url, alt: 'Vollmer machine for PCD tools', text: 'Expanded into PCD tool manufacturing with the addition of a Vollmer EDM machine, enabling advanced specialised tooling solutions.' },
-  { year: '2022', label: 'Added capacity', title: 'Second CNC grinding machine', image: img2022.url, alt: 'Tool face grinding on a CNC machine', text: 'Capacity and efficiency further enhanced with the installation of a second CNC tool grinding machine.' },
-  { year: '2025', label: 'Inspection', title: 'Advanced quality control', image: img2025.url, alt: 'Tool inspection on a Walter Helicheck machine', text: 'Integration of a Walter Helicheck Pro measuring machine for advanced inspection and quality control.' },
+  { year: '2017', label: 'Manufacturing unit', title: 'From trading to production', image: `${import.meta.env.BASE_URL}images/assets/journey-2017.webp`, alt: 'Tool being ground on a SAACKE machine', text: 'Established a dedicated manufacturing unit for solid carbide tools, marking the shift from trading to production.' },
+  { year: '2018', label: '5-axis grinding', title: 'High-precision CNC grinding', image: `${import.meta.env.BASE_URL}images/assets/journey-2018.webp`, alt: 'SAACKE 5-axis grinding machine running', text: 'Strategic investment in a 5-axis CNC tool grinding machine strengthened capabilities in high-precision tool manufacturing.' },
+  { year: '2020', label: 'PCD tooling', title: 'Expansion into PCD tools', image: `${import.meta.env.BASE_URL}images/assets/journey-2020.webp`, alt: 'Vollmer machine for PCD tools', text: 'Expanded into PCD tool manufacturing with the addition of a Vollmer EDM machine, enabling advanced specialised tooling solutions.' },
+  { year: '2022', label: 'Added capacity', title: 'Second CNC grinding machine', image: `${import.meta.env.BASE_URL}images/assets/journey-2022.webp`, alt: 'Tool face grinding on a CNC machine', text: 'Capacity and efficiency further enhanced with the installation of a second CNC tool grinding machine.' },
+  { year: '2025', label: 'Inspection', title: 'Advanced quality control', image: `${import.meta.env.BASE_URL}images/assets/journey-2025.webp`, alt: 'Tool inspection on a Walter Helicheck machine', text: 'Integration of a Walter Helicheck Pro measuring machine for advanced inspection and quality control.' },
 ];
 
 export default function JourneyTimeline() {
