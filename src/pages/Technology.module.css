@@ -453,7 +453,7 @@
 @media (max-width: 860px) {
   .zigRow, .zigReverse, .zigDark .zigRow, .zigDark .zigReverse { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .zigReverse .zigPhoto { order: 0; }
-  .zigDark .zigPhoto { aspect-ratio: 3 / 4; max-width: 420px; }
+  .zigDark .zigPhoto { aspect-ratio: 3 / 4; max-width: 340px; }
 }
 .zigDark .zigRule { background: var(--section-heading-accent-on-dark); }
 
@@ -462,5 +462,5 @@
 .zigPhoto { width: 100%; max-width: 560px; }
 .zigRow:not(.zigReverse) .zigPhoto { justify-self: start; }
 .zigReverse .zigPhoto { justify-self: end; }
-.zigDark .zigPhoto { max-width: 400px; }
-@media (max-width: 860px) { .zigPhoto, .zigReverse .zigPhoto { justify-self: stretch; max-width: none; } .zigDark .zigPhoto { max-width: 420px; } }
+.zigDark .zigPhoto { max-width: 340px; }
+@media (max-width: 860px) { .zigPhoto, .zigReverse .zigPhoto { justify-self: stretch; max-width: none; } .zigDark .zigPhoto { max-width: 340px; } }
