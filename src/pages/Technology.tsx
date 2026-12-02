@@ -56,7 +56,7 @@ export default function Technology() {
             {serviceBlocks.filter(block => SHOW_PENDING || !block.pending).map((block, i) => (
               <article key={block.id} className={`${styles.zigRow} ${i % 2 ? styles.zigReverse : ''}`}>
                 <div className={styles.zigPhoto} data-wipe={i % 2 ? 'rtl' : undefined}>
-                  <img src={block.image} alt={block.imageAlt} width={1500} height={1000} loading="lazy" decoding="async" />
+                  <img src={block.image} alt={block.imageAlt} width={1500} height={1000} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />
                 </div>
                 <div className={styles.zigText} data-from={i % 2 ? 'left' : 'right'}>
                   <h3 className={styles.zigTitle}>{block.title}</h3>

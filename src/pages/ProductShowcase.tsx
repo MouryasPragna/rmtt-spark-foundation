@@ -9,6 +9,7 @@ interface Slide {
   id: string;
   image: string;
   mobileImage?: string; // optional crop for narrow screens
+  imageSrcSet?: string; // optional widths of the same photo, so phones download a smaller file
   imageAlt: string;
   category: string;
   title: string;
@@ -28,7 +29,8 @@ const slides: Slide[] = [
   {
     id: 'brand',
     brand: true,
-    image: `${import.meta.env.BASE_URL}images/hero/home-hero-brand.jpg`,
+    image: `${import.meta.env.BASE_URL}images/hero/home-hero-brand.webp`,
+    imageSrcSet: `${import.meta.env.BASE_URL}images/hero/home-hero-brand-900.webp 900w, ${import.meta.env.BASE_URL}images/hero/home-hero-brand.webp 1672w`,
     imageAlt: 'Grinding wheel sending up sparks as it regrinds a precision cutting tool',
     category: 'Precision Cutting Tool Manufacturer',
     title: 'Riddhi Machine Tool Technology',
@@ -166,6 +168,8 @@ export default function ProductShowcase(): JSX.Element {
                 {s.mobileImage && <source media="(max-width: 768px)" srcSet={s.mobileImage} />}
               <img
                 src={s.image}
+                srcSet={s.imageSrcSet}
+                sizes={s.imageSrcSet ? '100vw' : undefined}
                 alt={s.imageAlt}
                 className={styles.bgImg}
                 style={s.focus ? { objectPosition: s.focus } : undefined}

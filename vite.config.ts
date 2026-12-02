@@ -42,7 +42,18 @@ export default defineConfig({
   base,
   // One stylesheet for the whole site: pre-rendered pages then arrive fully styled. With per-page
   // CSS chunks each page's styles only loaded with its script, so heroes and grids jumped (CLS 0.3–0.8).
-  build: { cssCodeSplit: false },
+  build: {
+    cssCodeSplit: false,
+    // React, React DOM and the router change rarely: a separate file stays cached in the browser
+    // across site updates, so a returning visitor only downloads the site's own (small) code again.
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (/node_modules\/(react|react-dom|scheduler|react-router|react-router-dom)\//.test(id)) return 'vendor';
+        },
+      },
+    },
+  },
   // Dependencies may be symlinked outside the workspace in the preview sandbox.
   server: { fs: { allow: [searchForWorkspaceRoot(process.cwd()), realpathSync('node_modules')] } },
 })
