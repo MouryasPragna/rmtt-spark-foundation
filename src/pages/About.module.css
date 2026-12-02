@@ -964,17 +964,17 @@
 /* ── Purpose & values: MAPAL pattern (photo beside plain text) ── */
 .purposeSection { background: var(--white); }
 .valuesSection { background: var(--surface); color: inherit; }
-.mapalSplit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
-.mapalReverse { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.mapalSplit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.mapalReverse { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .mapalReverse .mapalPhoto { order: 2; }
 .mapalTextOnly { grid-template-columns: minmax(0, 1fr); }
 .mapalTextOnly .mapalText { max-width: 880px; }
-.mapalPhoto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+.mapalPhoto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
 .mapalPhoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mapalPhoto > :not(img) { position: absolute; inset: 0; }
 .mapalText :global(.section-heading) { margin-bottom: 24px; }
 .mapalList { list-style: none; margin: 0; padding: 0; }
-.mapalList > li { padding: 20px 0; border-top: 1px solid var(--border); }
+.mapalList > li { position: relative; padding: 20px 0; border-top: 1px solid var(--border); }
 .mapalList > li:last-child { border-bottom: 1px solid var(--border); }
 .mapalValues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
 .mapalValues > li:nth-last-child(2) { border-bottom: 1px solid var(--border); }
@@ -1014,3 +1014,27 @@
 .breakerDrift { transform: translateX(calc(var(--drift, 0) * 28px)); }
 :global(html.js) .breakerText[data-reveal="hidden"] { opacity: 0; transform: translateX(-56px); }
 :global(html.js) .breakerText[data-reveal="in"] { opacity: 1; transform: none; transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1), transform 1200ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Purpose and values: like the Services rows, each item's top rule draws across, then the title
+   slides in and the text follows, one item after another (the list is a GROUP reveal). */
+:global(html.js) .mapalList[data-reveal-group] > li { border-top-color: transparent; }
+.mapalList > li::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--border); transform-origin: left center; }
+:global(html.js) .mapalList[data-reveal-group="hidden"] > li::before { transform: scaleX(0); }
+:global(html.js) .mapalList[data-reveal-group="in"] > li::before { transform: none; transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1); transition-delay: inherit; }
+:global(html.js) .mapalList[data-reveal-group] > li > * { transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+:global(html.js) .mapalList[data-reveal-group="hidden"] > li > .mapalItemTitle { opacity: 0; transform: translateX(-24px); }
+:global(html.js) .mapalList[data-reveal-group="hidden"] > li > .mapalItemText { opacity: 0; transform: translateY(10px); }
+:global(html.js) .mapalList[data-reveal-group="in"] > li > .mapalItemTitle { transition-delay: calc(var(--d, 0ms) + 200ms); }
+:global(html.js) .mapalList[data-reveal-group="in"] > li > .mapalItemText { transition-delay: calc(var(--d, 0ms) + 340ms); }
+.mapalList > li:nth-child(2) { --d: 120ms; } .mapalList > li:nth-child(3) { --d: 240ms; } .mapalList > li:nth-child(4) { --d: 360ms; }
+@media (max-width: 900px) { .mapalPhoto { aspect-ratio: 16 / 10; } }
+
+/* Closing statement under the principles: an orange bar draws down beside it while the statement
+   is wiped in from the left, after the last principle has landed. */
+:global(#main-content) .mapalClosing { position: relative; padding-left: 20px; }
+.mapalClosing::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--section-heading-accent); transform-origin: top; }
+:global(html.js) .mapalClosing[data-reveal="hidden"] { opacity: 1; transform: none; }
+:global(html.js) .mapalClosing[data-reveal="hidden"]::before { transform: scaleY(0); }
+:global(html.js) .mapalClosing[data-reveal="in"]::before { transform: none; transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1) 250ms; }
+:global(html.js) .mapalClosing[data-reveal="hidden"] { clip-path: inset(0 100% 0 0); }
+:global(html.js) .mapalClosing[data-reveal="in"] { clip-path: inset(0 0 0 0); transition: clip-path 1300ms cubic-bezier(0.16, 1, 0.3, 1) 350ms; }

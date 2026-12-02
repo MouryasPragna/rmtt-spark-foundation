@@ -35,6 +35,7 @@ const SINGLE = [
   '[class*="_legalSection_"]',
   '[class*="_breakerTool_"]',
   '[class*="_breakerText_"]',
+  '[class*="_mapalClosing_"]',
   '[class*="_zigText_"]',
   '[class*="_productIntro_"] + section [class*="_catIntro_"]',
 ].map(s => `#main-content ${s}`).join(',');
@@ -60,7 +61,7 @@ const GROUP = [
   'industryTags', 'industryCards', 'prodGrid', 'svcGrid', 'techRight',
   'solutionTiles', 'familiesGrid', 'capGrid', 'productCards', 'figures',
   'servicesGrid', 'processSteps', 'machinesGrid', 'keyResults',
-  'solutionsList', 'splitList', 'techBlocks', 'drawingToToolPair', 'applicationList', 'list', 'mvPoints',
+  'solutionsList', 'splitList', 'mapalList', 'techBlocks', 'drawingToToolPair', 'applicationList', 'list', 'mvPoints',
 ].map(name => `#main-content [class*="_${name}_"]`).concat('#main-content [class*="_specTable_"] tbody').join(',');
 
 /** Rows that animate even when already on screen at load (below the hero, so no flicker). */
