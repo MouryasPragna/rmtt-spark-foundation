@@ -16,7 +16,7 @@ const FIGURES: Figure[] = [
     src: carbide.url, alt: 'RMTT PCD tool with a solid carbide body, showing PCD cutting tips and smooth flutes',
     ratio: 0.733, photo: { left: 0, top: 0, width: 40, height: 100 },
     callouts: [
-      { n: 1, title: 'Well-balanced PCD material', desc: 'PCD grade selected to suit the workpiece material and application.', points: [[5.4, 3.6]], label: [48, 4], align: 'left' },
+      { n: 1, title: 'Well-balanced PCD material', desc: 'PCD grade selected to suit the workpiece material and application.', points: [[7.6, 4.6]], label: [48, 4], align: 'left' },
       { n: 2, title: 'High-quality pocket seats', desc: 'Precisely machined seats hold each PCD tip securely in position.', points: [[6.4, 14]], label: [48, 27], align: 'left' },
       { n: 3, title: 'Perfect smooth flutes', desc: 'Polished flutes guide chips cleanly away from the cutting zone.', points: [[12.4, 35]], label: [48, 50], align: 'left' },
       { n: 4, title: 'Solid carbide body', desc: 'A rigid carbide body for stable, vibration-resistant cutting.', points: [[20.8, 74]], label: [48, 74], align: 'left' },
