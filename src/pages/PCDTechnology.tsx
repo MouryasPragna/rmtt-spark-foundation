@@ -13,6 +13,7 @@ export default function PCDTechnologySection() {
       <div className="container">
         <div className={`section-heading ${styles.sectionHeadRow}`}>
           <h2 id="pcd-technology-heading" className={styles.catTitle}>PCD Technology</h2>
+          <p className={styles.sectionHeadSub}>How an RMTT PCD tool is built: seven details, from the PCD grade to the tool body, that decide how long a PCD tool cuts accurately.</p>
         </div>
         <PcdAnatomy />
       </div>

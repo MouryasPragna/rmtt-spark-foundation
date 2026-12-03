@@ -81,11 +81,9 @@ export default function PcdAnatomy() {
 
   return (
     <section ref={ref} className={`${styles.anatomy} ${armed ? styles.armed : ''} ${inView ? styles.inView : ''}`} aria-labelledby="pcd-anatomy-heading">
-      <header className={`section-heading ${styles.heading}`}>
-        <div className="section-eyebrow">Tool construction</div>
-        <h2 id="pcd-anatomy-heading">How an RMTT PCD tool is built</h2>
-        <p>Seven details, from the PCD grade to the tool body, that decide how long a PCD tool cuts accurately.<span className={styles.hint}> Select a number or a label to see each detail.</span></p>
-      </header>
+      {/* Part of the PCD Technology section, whose heading and sub-line introduce it; only the how-to hint stays here. */}
+      <h3 id="pcd-anatomy-heading" className="visually-hidden">How an RMTT PCD tool is built</h3>
+      <p className={`${styles.heading} ${styles.hint}`}>Select a number or a label to see each detail.</p>
       <div className={styles.figures}>
         {FIGURES.map((fig, fi) => (
           <figure key={fig.src} className={styles.figure} style={{ ['--ratio' as string]: String(fig.ratio), ['--photo-ratio' as string]: String(fig.ratio * fig.photo.width / fig.photo.height), ['--fi' as string]: fi }}>

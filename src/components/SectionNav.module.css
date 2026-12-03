@@ -1,0 +1,9 @@
+.nav { position: sticky; top: 56px; z-index: 50; background: var(--white); border-bottom: 1px solid var(--border); box-shadow: 0 4px 16px rgba(30, 51, 68, 0.04); }
+.inner { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+.inner::-webkit-scrollbar { display: none; }
+.link { flex: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; font-size: var(--text-md); font-weight: 600; color: var(--text-secondary); border-bottom: 3px solid transparent; white-space: nowrap; transition: color 0.18s ease, border-color 0.18s ease; }
+.link:first-child { padding-left: 0; }
+.link:hover { color: var(--navy); text-decoration: none; }
+.link[aria-current="true"] { color: var(--navy); border-bottom-color: var(--btn-bg); }
+.link:focus-visible { outline: 2px solid var(--navy); outline-offset: -4px; }
+@media (max-width: 600px) { .link { padding: 0 14px; font-size: var(--text-sm); } }

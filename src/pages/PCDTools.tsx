@@ -1,3 +1,4 @@
+import { ArrowDown } from 'lucide-react';
 import ImageSlider from '../components/ImageSlider';
 import styles from './Products.module.css';
 import pcdToolingRange from '../assets/pcd-tool-range-photo.webp.asset.json';
@@ -39,12 +40,19 @@ export default function PCDToolsSection() {
               <p className={styles.catIntro}>
                 Our approach begins with understanding the customer's component and application requirements. Based on these insights, we provide application-specific engineering solutions, covering the complete PCD tooling process—from proposal and tool design to manufacturing at our state-of-the-art facility—ensuring solutions that meet the customer's performance and production requirements.
               </p>
-              <h2 id="why-pcd" className={`section-heading-title ${styles.subCatTitle}`}>Why PCD?</h2>
+              <h3 id="why-pcd" className={styles.pcdSubTitle}>Why PCD?</h3>
               {WHY_PCD.map(paragraph => <p key={paragraph.slice(0, 24)} className={styles.catIntro}>{paragraph}</p>)}
-              <h2 className={`section-heading-title ${styles.subCatTitle}`}>Benefits</h2>
+              <h3 className={styles.pcdSubTitle}>Benefits</h3>
               <ul className={styles.applicationList}>
                 {BENEFITS.map(benefit => <li key={benefit}>{benefit}</li>)}
               </ul>
+              <a href="#pcd-technology" className={styles.pcdNextLink} onClick={event => {
+                const target = document.getElementById('pcd-technology');
+                if (!target) return;
+                event.preventDefault();
+                target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+                history.replaceState(null, '', '#pcd-technology');
+              }}>Next: how an RMTT PCD tool is built <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
           </div>
         </div>

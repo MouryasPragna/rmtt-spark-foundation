@@ -2,6 +2,9 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import ImageSlider from '../components/ImageSlider';
 import PCDToolsSection from './PCDTools';
 import PCDTechnologySection from './PCDTechnology';
+import SectionNav from '../components/SectionNav';
+
+const PCD_SECTIONS = [{ id: 'pcd-tooling', label: 'PCD Tools' }, { id: 'pcd-technology', label: 'PCD Technology' }];
 import { useEffect } from 'react';
 import { useParams, useLocation, Link, Navigate } from 'react-router-dom';
 import { ArrowRight, CircleCheck } from 'lucide-react';
@@ -140,10 +143,7 @@ export default function CategoryPage() {
 
       {/* PCD: the PCD Tools and PCD Technology content lives on this page (the old sub-pages redirect here). */}
       {cat.id === 'pcd' && <>
-        <nav className={`container ${styles.pcdSectionNav}`} aria-label="On this page">
-          <a href="#pcd-tooling" className={styles.jumpLink}>PCD Tools</a>
-          <a href="#pcd-technology" className={styles.jumpLink}>PCD Technology</a>
-        </nav>
+        <SectionNav sections={PCD_SECTIONS} />
         <PCDToolsSection />
         <PCDTechnologySection />
       </>}
