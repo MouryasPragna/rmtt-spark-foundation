@@ -108,7 +108,8 @@ export default function PcdAnatomy() {
                 <button key={`m${c.n}`} type="button" className={`${styles.marker} ${active === c.n ? styles.active : ''}`}
                   style={{ ['--x' as string]: `${x}%`, ['--y' as string]: `${y}%`, ['--px' as string]: `${((x - fig.photo.left) / fig.photo.width) * 100}%`, ['--py' as string]: `${((y - fig.photo.top) / fig.photo.height) * 100}%`, ['--i' as string]: c.n }}
                   aria-label={`${c.n}. ${c.title}: ${c.desc}`} aria-pressed={pinned === c.n} {...bind(c.n)}>
-                  {c.n}
+                  {/* Desktop: a plain dot on the tool, the number sits beside the label. Phones (no labels): the number stays on the photo. */}
+                  <span className={styles.markerNum}>{c.n}</span>
                 </button>
               ) : (
                 <span key={`m${c.n}-${pi}`} aria-hidden="true" className={`${styles.marker} ${styles.dot} ${active === c.n ? styles.active : ''}`}
@@ -121,7 +122,11 @@ export default function PcdAnatomy() {
                 style={{ left: `${c.label[0]}%`, top: `${c.label[1]}%`, ['--i' as string]: c.n }}
                 onMouseEnter={() => setHovered(c.n)} onMouseLeave={() => leave(c.n)}
                 onClick={() => toggle(c.n)}>
-                <span className={styles.labelTitle}>{c.title}</span>
+                <span className={styles.labelTitle}>
+                  {c.align !== 'right' && <span className={styles.labelNum}>{c.n}</span>}
+                  <span>{c.title}</span>
+                  {c.align === 'right' && <span className={styles.labelNum}>{c.n}</span>}
+                </span>
                 <span className={styles.labelDesc}>{c.desc}</span>
               </div>
             ))}
