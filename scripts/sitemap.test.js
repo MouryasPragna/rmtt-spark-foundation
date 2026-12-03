@@ -11,7 +11,7 @@ test('sitemap covers all current public category, family, product and published 
   const paths = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match => new URL(match[1]).pathname);
   expect(xml).not.toContain('/#/');
   const expected = [
-    '/', '/about', '/products', '/services', '/contact', '/faq', '/privacy', '/terms', '/products/pcd/pcd-tooling', '/products/pcd/pcd-technology', '/industries', '/tool-finder',
+    '/', '/about', '/products', '/services', '/contact', '/faq', '/privacy', '/terms', '/industries', '/tool-finder',
     ...industryPages.map(page => `/industries/${page.slug}`),
     ...categories.flatMap(category => category.id === 'pcd' ? [`/products/${category.id}`] : [`/products/${category.id}`, ...category.subcategories.map(family => `/products/${category.id}/${family.id}`)]),
     ...products.filter(product => product.category !== 'pcd').map(product => `/products/${product.slug}`).filter(path => !PRODUCT_REDIRECTS[path]),

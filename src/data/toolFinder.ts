@@ -97,7 +97,7 @@ export const finderEntries: FinderEntry[] = [
   scFamily('sc-reamers', 'solid-carbide-reamers', ['reaming']),
   scFamily('sc-drills', 'solid-carbide-drills', ['drilling']),
   {
-    href: '/products/pcd/pcd-tooling',
+    href: '/products/pcd#pcd-tooling',
     title: 'PCD Tool Solutions',
     text: categories.find(cat => cat.id === 'pcd')?.intro ?? '',
     image: rangePhotos.pcd.src,

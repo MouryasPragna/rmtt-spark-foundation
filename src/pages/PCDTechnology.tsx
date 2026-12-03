@@ -1,70 +1,22 @@
-import Breadcrumbs from '../components/Breadcrumbs';
-import { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
 import styles from './Products.module.css';
 import PcdAnatomy from '../components/PcdAnatomy';
 
-/** Approved copy only: the PCD Tooling Technology blurb and the Manufacturing technology capability block. */
-const TECHNOLOGY = [
-  {
-    title: 'PCD material',
-    body: 'PCD combines very high hardness, an ultra-fine microstructure, smooth chip surfaces and sharp cutting edges. Aluminium can adhere at a hot cutting edge and form built-up edge, impairing machining performance. PCD reduces this effect compared with solid carbide and supports high speeds, feeds and long tool life.',
-  },
-  {
-    title: 'Manufacturing technology',
-    body: 'Wire EDM, lapping and grinding of cutting edges on solid carbide or steel tool bodies, with seamless brazing, high-quality pocket seats and smooth flutes.',
-  },
-];
-
-/** PCD Technology page: how an RMTT PCD tool is built (anatomy) first, then the material and manufacturing story. */
-export default function PCDTechnology() {
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) {
-      const el = document.querySelector(hash);
-      if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 110;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-        return;
-      }
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [hash]);
-
+/**
+ * PCD Technology section of /products/pcd (was its own page at /products/pcd/pcd-technology, now a
+ * redirect here): how an RMTT PCD tool is built. Each point is said once on the page: the anatomy
+ * covers the manufacturing steps (wire EDM + lapping and grinding, seamless brazing, pocket seats,
+ * flutes, carbide and steel bodies), and what PCD material does is under "Why PCD?" in PCD Tools.
+ */
+export default function PCDTechnologySection() {
   return (
-    <div className={styles.main}>
-      <section className={styles.productIntro}>
-        <div className="container">
-          <Breadcrumbs items={[{ label: 'Products', to: '/products' }, { label: 'PCD Tools', to: '/products/pcd' }, { label: 'PCD Technology', to: '/products/pcd/pcd-technology' }]} />
-          <h1 className={styles.pageTitle}>PCD Tooling Technology</h1>
-          <p className={styles.pageSubtitle}>
-            Polycrystalline diamond tooling for highly productive machining of aluminium parts in automotive and aerospace applications.
-          </p>
-          <p className={styles.pageSubtitleSecond}>
-            RMTT starts with the customer's component and application requirements, then develops a proposal, tool design and manufacturing solution to meet production and performance requirements for drilling, milling and precision boring.
-          </p>
-          <div className={styles.jumpLinks}>
-            <Link to="/products/pcd/pcd-tooling" className={styles.jumpLink}>PCD Tools</Link>
-            <Link to="/products/pcd/pcd-technology" className={styles.jumpLink} style={{ background: 'rgba(30, 51, 68,0.08)' }} aria-current="page">PCD Technology</Link>
-          </div>
+    <section id="pcd-technology" className={`${styles.catalogueSection} ${styles.pcdTechSection}`} aria-labelledby="pcd-technology-heading">
+      <div className="container">
+        <div className={`section-heading ${styles.sectionHeadRow}`}>
+          <h2 id="pcd-technology-heading" className={styles.catTitle}>PCD Technology</h2>
+          <p className={styles.sectionHeadSub}>How an RMTT PCD tool is built: seven details, from the PCD grade to the tool body, that decide how long a PCD tool cuts accurately.</p>
         </div>
-      </section>
-
-      <section className={styles.catalogueSection} aria-labelledby="pcd-technology-heading">
-        <div className="container">
-          <PcdAnatomy />
-          <h2 id="pcd-technology-heading" className="visually-hidden">PCD technology detail</h2>
-          <div className={`${styles.techBlocks} ${styles.afterAnatomy}`}>
-            {TECHNOLOGY.map(block => (
-              <div key={block.title}>
-                <h2 className={`section-heading-title ${styles.subCatTitle}`}>{block.title}</h2>
-                <p className={styles.catIntro}>{block.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+        <PcdAnatomy />
+      </div>
+    </section>
   );
 }

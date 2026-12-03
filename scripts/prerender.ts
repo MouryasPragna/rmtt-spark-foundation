@@ -70,18 +70,19 @@ for (const path of routes) {
 // and a link) to the family page that replaced it. Static hosts can't send a real 301.
 const base = (process.env.VITE_BASE ?? '').replace(/\/$/, '') || new URL(canonicalUrl('/')).pathname.replace(/\/$/, '');
 for (const [from, to] of Object.entries(PRODUCT_REDIRECTS as Record<string, string>)) {
-  const target = attr(canonicalUrl(to));
+  const page = to.split('#')[0];
+  const target = attr(canonicalUrl(page));
   const local = attr(`${base}${to}`);
   const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Moved to ${attr(getRouteMeta(to).title)} | ${SITE_NAME}</title>
+  <title>Moved to ${attr(getRouteMeta(page).title)} | ${SITE_NAME}</title>
   <meta name="robots" content="noindex">
   <link rel="canonical" href="${target}">
   <meta http-equiv="refresh" content="0; url=${local}">
 </head>
-<body><p>This page has moved to <a href="${local}">${attr(getRouteMeta(to).title)}</a>.</p></body>
+<body><p>This page has moved to <a href="${local}">${attr(getRouteMeta(page).title)}</a>.</p></body>
 </html>
 `;
   const file = fileFor(from);

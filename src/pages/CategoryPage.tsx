@@ -1,5 +1,10 @@
 import Breadcrumbs from '../components/Breadcrumbs';
 import ImageSlider from '../components/ImageSlider';
+import PCDToolsSection from './PCDTools';
+import PCDTechnologySection from './PCDTechnology';
+import SectionNav from '../components/SectionNav';
+
+const PCD_SECTIONS = [{ id: 'pcd-tooling', label: 'PCD Tools' }, { id: 'pcd-technology', label: 'PCD Technology' }];
 import { useEffect } from 'react';
 import { useParams, useLocation, Link, Navigate } from 'react-router-dom';
 import { ArrowRight, CircleCheck } from 'lucide-react';
@@ -59,7 +64,7 @@ export default function CategoryPage() {
           )}
           {cat.story ? <h2 className={`section-heading-title ${styles.storyHeading}`}>{cat.story.heading}</h2> : null}
           <p className={styles.pageSubtitle}>{cat.intro}</p>
-          {cat.intro2 ? <p className={styles.pageSubtitleSecond}>{cat.intro2}</p> : null}
+          {cat.intro2 && cat.id !== 'pcd' ? <p className={styles.pageSubtitleSecond}>{cat.intro2}</p> : null}
           <div className={styles.jumpLinks}>
             {categories.map(c => (
               <Link
@@ -136,31 +141,16 @@ export default function CategoryPage() {
         </div>
       </section>}
 
-      {/* PCD overview — families stay hidden; these cards link to the PCD Tools page */}
-      {cat.id === 'pcd' && <section id={cat.id} className={styles.catSection} aria-labelledby="pcd-overview-heading">
-        <div className="container">
-          <div className={`section-heading ${styles.sectionHeadRow}`}>
-            <h2 id="pcd-overview-heading" className={styles.catTitle}>PCD tools and technology</h2>
-          </div>
-          <div className={styles.familiesGrid}>
-            {[
-              { id: 'tools', title: 'PCD Tools', blurb: 'Application-based individual solutions for drilling, milling and precision boring PCD tools — from proposal and tool design to manufacturing.', href: '/products/pcd/pcd-tooling', action: 'View the tools' },
-              { id: 'technology', title: 'PCD Technology', blurb: cat.subcategories.find(sub => sub.id === 'pcd-tools')?.blurb, href: '/products/pcd/pcd-technology', action: 'View the technology' },
-            ].map(block => (
-              <Link key={block.id} to={block.href} className={styles.familyCard}>
-                <h3 className={styles.familyTitle}>{block.title}</h3>
-                <p className={styles.familyBlurb}>{block.blurb}</p>
-                <span className={styles.solutionLink} style={{ color: cat.color }}>
-                  {block.action} <ArrowRight size={15} aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>}
+      {/* PCD: the PCD Tools and PCD Technology content lives on this page (the old sub-pages redirect here). */}
+      {cat.id === 'pcd' && <>
+        <SectionNav sections={PCD_SECTIONS} />
+        <PCDToolsSection />
+        <PCDTechnologySection />
+      </>}
 
       {/* Key capability blocks — MAPAL key-info pattern */}
-      {cat.capabilities.length > 0 && <section className={styles.capSection} aria-labelledby="capabilities-heading">
+      {/* PCD: every capability is already said once in the PCD Tools or PCD Technology section above. */}
+      {cat.capabilities.length > 0 && cat.id !== 'pcd' && <section className={styles.capSection} aria-labelledby="capabilities-heading">
         <div className="container">
           <div className={`section-heading ${styles.sectionHeadRow}`}>
             <h2 id="capabilities-heading" className={styles.catTitle}>Key capabilities</h2>

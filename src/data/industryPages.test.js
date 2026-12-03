@@ -24,7 +24,7 @@ describe('industry pages', () => {
       expect(products.some(product => product.industries.includes(page.label))).toBe(true);
       const tools = industryTools(page.label);
       expect(tools.length).toBeGreaterThan(0);
-      for (const tool of tools) expect(routes).toContain(tool.href);
+      for (const tool of tools) expect(routes).toContain(tool.href.split('#')[0]);
       if (page.highlight) expect(routes).toContain(page.highlight.link.to);
       expect(industryMaterials(page.label).length).toBeGreaterThan(0);
       expect(page.metaDescription.length).toBeGreaterThanOrEqual(120);

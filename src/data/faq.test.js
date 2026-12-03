@@ -10,7 +10,7 @@ test('every FAQ item has a question, an answer and, if linked, a real page', () 
     expect(item.question.endsWith('?')).toBe(true);
     expect(item.answer.length).toBeGreaterThan(0);
     for (const paragraph of item.answer) expect(paragraph.trim().length).toBeGreaterThan(20);
-    if (item.link) expect(routes.has(item.link.to)).toBe(true);
+    if (item.link) expect(routes.has(item.link.to.split('#')[0])).toBe(true);
   }
 });
 

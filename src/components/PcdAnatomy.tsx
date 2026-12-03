@@ -16,7 +16,7 @@ const FIGURES: Figure[] = [
     src: carbide.url, alt: 'RMTT PCD tool with a solid carbide body, showing PCD cutting tips and smooth flutes',
     ratio: 0.733, photo: { left: 0, top: 0, width: 40, height: 100 },
     callouts: [
-      { n: 1, title: 'Well-balanced PCD material', desc: 'PCD grade selected to suit the workpiece material and application.', points: [[5.4, 3.6]], label: [48, 4], align: 'left' },
+      { n: 1, title: 'Well-balanced PCD material', desc: 'PCD grade selected to suit the workpiece material and application.', points: [[7.6, 4.6]], label: [48, 4], align: 'left' },
       { n: 2, title: 'High-quality pocket seats', desc: 'Precisely machined seats hold each PCD tip securely in position.', points: [[6.4, 14]], label: [48, 27], align: 'left' },
       { n: 3, title: 'Perfect smooth flutes', desc: 'Polished flutes guide chips cleanly away from the cutting zone.', points: [[12.4, 35]], label: [48, 50], align: 'left' },
       { n: 4, title: 'Solid carbide body', desc: 'A rigid carbide body for stable, vibration-resistant cutting.', points: [[20.8, 74]], label: [48, 74], align: 'left' },
@@ -81,11 +81,9 @@ export default function PcdAnatomy() {
 
   return (
     <section ref={ref} className={`${styles.anatomy} ${armed ? styles.armed : ''} ${inView ? styles.inView : ''}`} aria-labelledby="pcd-anatomy-heading">
-      <header className={`section-heading ${styles.heading}`}>
-        <div className="section-eyebrow">Tool construction</div>
-        <h2 id="pcd-anatomy-heading">How an RMTT PCD tool is built</h2>
-        <p>Seven details, from the PCD grade to the tool body, that decide how long a PCD tool cuts accurately.<span className={styles.hint}> Select a number or a label to see each detail.</span></p>
-      </header>
+      {/* Part of the PCD Technology section, whose heading and sub-line introduce it; only the how-to hint stays here. */}
+      <h3 id="pcd-anatomy-heading" className="visually-hidden">How an RMTT PCD tool is built</h3>
+      <p className={`${styles.heading} ${styles.hint}`}>Select a number or a label to see each detail.</p>
       <div className={styles.figures}>
         {FIGURES.map((fig, fi) => (
           <figure key={fig.src} className={styles.figure} style={{ ['--ratio' as string]: String(fig.ratio), ['--photo-ratio' as string]: String(fig.ratio * fig.photo.width / fig.photo.height), ['--fi' as string]: fi }}>
@@ -108,7 +106,8 @@ export default function PcdAnatomy() {
                 <button key={`m${c.n}`} type="button" className={`${styles.marker} ${active === c.n ? styles.active : ''}`}
                   style={{ ['--x' as string]: `${x}%`, ['--y' as string]: `${y}%`, ['--px' as string]: `${((x - fig.photo.left) / fig.photo.width) * 100}%`, ['--py' as string]: `${((y - fig.photo.top) / fig.photo.height) * 100}%`, ['--i' as string]: c.n }}
                   aria-label={`${c.n}. ${c.title}: ${c.desc}`} aria-pressed={pinned === c.n} {...bind(c.n)}>
-                  {c.n}
+                  {/* Desktop: a plain dot on the tool, the number sits beside the label. Phones (no labels): the number stays on the photo. */}
+                  <span className={styles.markerNum}>{c.n}</span>
                 </button>
               ) : (
                 <span key={`m${c.n}-${pi}`} aria-hidden="true" className={`${styles.marker} ${styles.dot} ${active === c.n ? styles.active : ''}`}
@@ -121,7 +120,11 @@ export default function PcdAnatomy() {
                 style={{ left: `${c.label[0]}%`, top: `${c.label[1]}%`, ['--i' as string]: c.n }}
                 onMouseEnter={() => setHovered(c.n)} onMouseLeave={() => leave(c.n)}
                 onClick={() => toggle(c.n)}>
-                <span className={styles.labelTitle}>{c.title}</span>
+                <span className={styles.labelTitle}>
+                  {c.align !== 'right' && <span className={styles.labelNum}>{c.n}</span>}
+                  <span>{c.title}</span>
+                  {c.align === 'right' && <span className={styles.labelNum}>{c.n}</span>}
+                </span>
                 <span className={styles.labelDesc}>{c.desc}</span>
               </div>
             ))}

@@ -1,6 +1,4 @@
-import Breadcrumbs from '../components/Breadcrumbs';
-import { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { ArrowDown } from 'lucide-react';
 import ImageSlider from '../components/ImageSlider';
 import styles from './Products.module.css';
 import pcdToolingRange from '../assets/pcd-tool-range-photo.webp.asset.json';
@@ -25,44 +23,15 @@ const BENEFITS = [
   'Multi-operations can be combined into a single tool, thus eliminating the need for multiple tools, lowering production costs, and achieving the highest process capability.',
 ];
 
-/** PCD Tools page in the Solid Carbide family-page pattern: intro, then image beside the approved copy. */
-export default function PCDTools() {
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) {
-      const el = document.querySelector(hash);
-      if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 110;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-        return;
-      }
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [hash]);
-
+/** PCD Tools section of /products/pcd (was its own page at /products/pcd/pcd-tooling, now a redirect here). */
+export default function PCDToolsSection() {
   return (
-    <div className={styles.main}>
-      <section className={styles.productIntro}>
+      <section id="pcd-tooling" className={styles.catalogueSection} aria-labelledby="pcd-tooling-heading">
         <div className="container">
-          <Breadcrumbs items={[{ label: 'Products', to: '/products' }, { label: 'PCD Tools', to: '/products/pcd' }, { label: 'PCD Tool Solutions', to: '/products/pcd/pcd-tooling' }]} />
-          <h1 className={styles.pageTitle}>Precision PCD Tooling for High-Performance Machining</h1>
-          <p className={styles.pageSubtitle}>
-            PCD (Polycrystalline Diamond) tools are the top choice for highly productive machining of aluminium parts in the automotive and aerospace industries.
-          </p>
-          <p className={styles.pageSubtitleSecond}>
-            RIDDHI adapts its extensive experience and know-how, offering application-based individual solutions for drilling, milling, and precision boring PCD tools.
-          </p>
-          <div className={styles.jumpLinks}>
-            <Link to="/products/pcd/pcd-tooling" className={styles.jumpLink} style={{ background: 'rgba(30, 51, 68,0.08)' }} aria-current="page">PCD Tools</Link>
-            <Link to="/products/pcd/pcd-technology" className={styles.jumpLink}>PCD Technology</Link>
+          <div className={`section-heading ${styles.sectionHeadRow}`}>
+            <h2 id="pcd-tooling-heading" className={styles.catTitle}>PCD Tools</h2>
+            <p className={styles.sectionHeadSub}>RIDDHI adapts its extensive experience and know-how, offering application-based individual solutions for drilling, milling, and precision boring PCD tools.</p>
           </div>
-        </div>
-      </section>
-
-      <section className={styles.catalogueSection} aria-labelledby="pcd-tooling-heading">
-        <div className="container">
-          <h2 id="pcd-tooling-heading" className="visually-hidden">PCD tooling detail</h2>
           <div className={styles.detailGrid}>
             <div className={styles.detailImage}>
               <ImageSlider slides={SLIDES} ratio="495 / 840" width={495} height={840} label="PCD tool images" eager />
@@ -71,16 +40,22 @@ export default function PCDTools() {
               <p className={styles.catIntro}>
                 Our approach begins with understanding the customer's component and application requirements. Based on these insights, we provide application-specific engineering solutions, covering the complete PCD tooling process—from proposal and tool design to manufacturing at our state-of-the-art facility—ensuring solutions that meet the customer's performance and production requirements.
               </p>
-              <h2 id="why-pcd" className={`section-heading-title ${styles.subCatTitle}`}>Why PCD?</h2>
+              <h3 id="why-pcd" className={styles.pcdSubTitle}>Why PCD?</h3>
               {WHY_PCD.map(paragraph => <p key={paragraph.slice(0, 24)} className={styles.catIntro}>{paragraph}</p>)}
-              <h2 className={`section-heading-title ${styles.subCatTitle}`}>Benefits</h2>
+              <h3 className={styles.pcdSubTitle}>Benefits</h3>
               <ul className={styles.applicationList}>
                 {BENEFITS.map(benefit => <li key={benefit}>{benefit}</li>)}
               </ul>
+              <a href="#pcd-technology" className={styles.pcdNextLink} onClick={event => {
+                const target = document.getElementById('pcd-technology');
+                if (!target) return;
+                event.preventDefault();
+                target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+                history.replaceState(null, '', '#pcd-technology');
+              }}>Next: how an RMTT PCD tool is built <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
           </div>
         </div>
       </section>
-    </div>
   );
 }

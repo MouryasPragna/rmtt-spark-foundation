@@ -425,6 +425,6 @@ export const productNavigation = categories.map(area => ({
   families: area.id === 'solid-carbide'
     ? area.subcategories.map(family => ({ label: family.title, href: `/products/${area.id}/${family.id}` }))
     : area.id === 'pcd'
-      ? [{ label: 'PCD Tool Solutions', href: '/products/pcd/pcd-tooling' }, { label: 'PCD Technology', href: '/products/pcd/pcd-technology' }]
+      ? [{ label: 'PCD Tools', href: '/products/pcd#pcd-tooling' }, { label: 'PCD Technology', href: '/products/pcd#pcd-technology' }]
       : [],
 }));

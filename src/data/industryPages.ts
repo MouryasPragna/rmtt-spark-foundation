@@ -121,7 +121,7 @@ function toolFor(product: Product): IndustryTool | undefined {
   if (product.category === 'pcd') {
     const pcd = categories.find(cat => cat.id === 'pcd');
     return {
-      href: '/products/pcd/pcd-tooling',
+      href: '/products/pcd#pcd-tooling',
       title: 'PCD Tool Solutions',
       text: pcd?.intro ?? '',
       image: rangePhotos.pcd.src,
