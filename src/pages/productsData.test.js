@@ -10,8 +10,8 @@ describe('MAPAL-pattern competence data', () => {
       const category = categories.find(item => area.href === `/products/${item.id}`);
       expect(category).toBeDefined();
       for (const family of area.families) {
-        expect(family.href.startsWith(`${area.href}/`)).toBe(true);
-        expect(routes.has(family.href)).toBe(true);
+        expect(family.href.startsWith(`${area.href}/`) || family.href.startsWith(`${area.href}#`)).toBe(true);
+        expect(routes.has(family.href.split('#')[0])).toBe(true);
       }
     }
   });

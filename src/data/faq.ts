@@ -70,7 +70,7 @@ export const faqGroups: FaqGroup[] = [
           'For aluminium. Aluminium can stick to a hot cutting edge and form built-up edge. PCD combines very high hardness, an ultra-fine microstructure and sharp cutting edges, which reduces this effect compared with solid carbide and supports high cutting speeds, feeds and long tool life.',
           'Several operations can also be combined into one PCD tool, reducing tool changes and production costs.',
         ],
-        link: { to: '/products/pcd/pcd-technology', label: 'PCD tooling technology' },
+        link: { to: '/products/pcd#pcd-technology', label: 'PCD tooling technology' },
       },
       {
         id: 'brazed',

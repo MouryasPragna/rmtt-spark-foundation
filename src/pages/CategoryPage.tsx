@@ -1,5 +1,7 @@
 import Breadcrumbs from '../components/Breadcrumbs';
 import ImageSlider from '../components/ImageSlider';
+import PCDToolsSection from './PCDTools';
+import PCDTechnologySection from './PCDTechnology';
 import { useEffect } from 'react';
 import { useParams, useLocation, Link, Navigate } from 'react-router-dom';
 import { ArrowRight, CircleCheck } from 'lucide-react';
@@ -136,28 +138,15 @@ export default function CategoryPage() {
         </div>
       </section>}
 
-      {/* PCD overview — families stay hidden; these cards link to the PCD Tools page */}
-      {cat.id === 'pcd' && <section id={cat.id} className={styles.catSection} aria-labelledby="pcd-overview-heading">
-        <div className="container">
-          <div className={`section-heading ${styles.sectionHeadRow}`}>
-            <h2 id="pcd-overview-heading" className={styles.catTitle}>PCD tools and technology</h2>
-          </div>
-          <div className={styles.familiesGrid}>
-            {[
-              { id: 'tools', title: 'PCD Tools', blurb: 'Application-based individual solutions for drilling, milling and precision boring PCD tools — from proposal and tool design to manufacturing.', href: '/products/pcd/pcd-tooling', action: 'View the tools' },
-              { id: 'technology', title: 'PCD Technology', blurb: cat.subcategories.find(sub => sub.id === 'pcd-tools')?.blurb, href: '/products/pcd/pcd-technology', action: 'View the technology' },
-            ].map(block => (
-              <Link key={block.id} to={block.href} className={styles.familyCard}>
-                <h3 className={styles.familyTitle}>{block.title}</h3>
-                <p className={styles.familyBlurb}>{block.blurb}</p>
-                <span className={styles.solutionLink} style={{ color: cat.color }}>
-                  {block.action} <ArrowRight size={15} aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>}
+      {/* PCD: the PCD Tools and PCD Technology content lives on this page (the old sub-pages redirect here). */}
+      {cat.id === 'pcd' && <>
+        <nav className={`container ${styles.pcdSectionNav}`} aria-label="On this page">
+          <a href="#pcd-tooling" className={styles.jumpLink}>PCD Tools</a>
+          <a href="#pcd-technology" className={styles.jumpLink}>PCD Technology</a>
+        </nav>
+        <PCDToolsSection />
+        <PCDTechnologySection />
+      </>}
 
       {/* Key capability blocks — MAPAL key-info pattern */}
       {cat.capabilities.length > 0 && <section className={styles.capSection} aria-labelledby="capabilities-heading">

@@ -1,6 +1,3 @@
-import Breadcrumbs from '../components/Breadcrumbs';
-import { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
 import styles from './Products.module.css';
 import PcdAnatomy from '../components/PcdAnatomy';
 
@@ -16,45 +13,16 @@ const TECHNOLOGY = [
   },
 ];
 
-/** PCD Technology page: how an RMTT PCD tool is built (anatomy) first, then the material and manufacturing story. */
-export default function PCDTechnology() {
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) {
-      const el = document.querySelector(hash);
-      if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 110;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-        return;
-      }
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [hash]);
-
+/** PCD Technology section of /products/pcd (was its own page at /products/pcd/pcd-technology, now a redirect here):
+ *  how an RMTT PCD tool is built (anatomy), then the material and manufacturing story. */
+export default function PCDTechnologySection() {
   return (
-    <div className={styles.main}>
-      <section className={styles.productIntro}>
+      <section id="pcd-technology" className={`${styles.catalogueSection} ${styles.pcdTechSection}`} aria-labelledby="pcd-technology-heading">
         <div className="container">
-          <Breadcrumbs items={[{ label: 'Products', to: '/products' }, { label: 'PCD Tools', to: '/products/pcd' }, { label: 'PCD Technology', to: '/products/pcd/pcd-technology' }]} />
-          <h1 className={styles.pageTitle}>PCD Tooling Technology</h1>
-          <p className={styles.pageSubtitle}>
-            Polycrystalline diamond tooling for highly productive machining of aluminium parts in automotive and aerospace applications.
-          </p>
-          <p className={styles.pageSubtitleSecond}>
-            RMTT starts with the customer's component and application requirements, then develops a proposal, tool design and manufacturing solution to meet production and performance requirements for drilling, milling and precision boring.
-          </p>
-          <div className={styles.jumpLinks}>
-            <Link to="/products/pcd/pcd-tooling" className={styles.jumpLink}>PCD Tools</Link>
-            <Link to="/products/pcd/pcd-technology" className={styles.jumpLink} style={{ background: 'rgba(30, 51, 68,0.08)' }} aria-current="page">PCD Technology</Link>
+          <div className={`section-heading ${styles.sectionHeadRow}`}>
+            <h2 id="pcd-technology-heading" className={styles.catTitle}>PCD Technology</h2>
           </div>
-        </div>
-      </section>
-
-      <section className={styles.catalogueSection} aria-labelledby="pcd-technology-heading">
-        <div className="container">
           <PcdAnatomy />
-          <h2 id="pcd-technology-heading" className="visually-hidden">PCD technology detail</h2>
           <div className={`${styles.techBlocks} ${styles.afterAnatomy}`}>
             {TECHNOLOGY.map(block => (
               <div key={block.title}>
@@ -65,6 +33,5 @@ export default function PCDTechnology() {
           </div>
         </div>
       </section>
-    </div>
   );
 }

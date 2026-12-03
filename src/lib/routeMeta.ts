@@ -6,7 +6,6 @@ import { INDUSTRIES_META_DESCRIPTION, industryPages } from '../data/industryPage
 const pages: Record<string, [string, string]> = {
   '/': ['Precision cutting tools', 'Riddhi Machine Tool Technology manufactures solid carbide, PCD and brazed carbide cutting tools in Bengaluru.'],
   '/products': ['Product range', 'Explore solid carbide, PCD, brazed carbide and specialized cutting tools for milling, drilling, reaming and precision boring.'],
-  '/products/pcd/pcd-technology': ['PCD Tooling Technology', 'PCD material and manufacturing technology — wire EDM, lapping, grinding, brazing and pocket seats, with the anatomy of an RMTT PCD tool.'],
   '/about': ['About Riddhi', 'Discover Riddhi Machine Tool Technology, our journey and manufacturing equipment.'],
   '/applications': ['Applications', 'Explore cutting tool applications for automotive, aerospace and precision machining.'],
   '/services': ['Technology & services', 'Application engineering, custom solutions and the SAACKE, VOLLMER and Walter Helicheck equipment behind our tools.'],
@@ -33,7 +32,6 @@ const overrides: Record<string, [string | null, string]> = {
   "/products/pcd-form-tool": [null, "RIDDHI PCD form tool: purpose-designed PCD form geometry for accurate profiles and long machining cycles on aluminium parts, made in Bengaluru."],
   "/products/pcd-special-tool": [null, "RIDDHI PCD special tool: a custom PCD cutting solution for aluminium machining, manufactured in Bengaluru to the component and process requirements."],
   "/products/stepped-special-tool": [null, "RIDDHI stepped special tool: a brazed carbide tool with stepped geometry, made in Bengaluru to suit the required machining sequence and component."],
-  "/products/pcd/pcd-tooling": ["PCD Tool Solutions", "Application-based PCD drilling, milling, reaming and boring tools for aluminium machining, designed and manufactured by RIDDHI in Bengaluru."],
   "/products/solid-carbide/sc-end-mills": ["Solid Carbide End Mills", "RIDDHI solid carbide end mills, 2–32 mm with 2–6 flutes: multi-helix, edge-honed and coated for steel, cast iron, titanium, Inconel and aluminium."],
   "/products/solid-carbide/sc-reamers": ["Solid Carbide Reamers", "RIDDHI solid carbide reamers, 2–32 mm, with internal coolant and H6/H7 tolerances for precision bores in cast iron, steel, titanium and Inconel."],
   "/products/solid-carbide/sc-drills": ["Solid Carbide Drills & Step Drills", "RIDDHI solid carbide drills and step drills, 2–25 mm, with internal coolant from 4 mm, for cast iron, steels, titanium and aerospace aluminium."],

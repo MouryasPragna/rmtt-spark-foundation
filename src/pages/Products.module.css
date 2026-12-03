@@ -635,3 +635,8 @@
 .storySlider { width: 100%; max-width: 460px; }
 .storyGrid:has(.storySlider) { align-items: start; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 @media (max-width: 900px) { .storySlider { max-width: none; justify-self: stretch; } }
+
+/* PCD page: a jump row to its two sections, then PCD Tools and PCD Technology one after the other. */
+.pcdSectionNav { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+#pcd-tooling, #pcd-technology { scroll-margin-top: 110px; }
+.pcdTechSection { background: var(--white); }

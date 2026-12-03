@@ -8,7 +8,7 @@ describe('tool finder', () => {
     const routes = publicRoutes();
     expect(routes).toContain('/tool-finder');
     for (const entry of finderEntries) {
-      expect(routes).toContain(entry.href);
+      expect(routes).toContain(entry.href.split('#')[0]); // a #section link goes to that page
       expect(entry.operations.length).toBeGreaterThan(0);
       for (const op of entry.operations) expect(OPERATIONS.some(item => item.id === op)).toBe(true);
     }
@@ -17,7 +17,7 @@ describe('tool finder', () => {
     const reaming = findTools({ op: 'reaming', material: 'titanium' }).matches.map(e => e.href);
     expect(reaming).toEqual(['/products/solid-carbide/sc-reamers']);
     const alu = findTools({ op: 'milling', material: 'aluminium' }).matches.map(e => e.href);
-    expect(alu).toContain('/products/pcd/pcd-tooling');
+    expect(alu).toContain('/products/pcd#pcd-tooling');
     expect(alu).toContain('/products/solid-carbide/sc-end-mills');
   });
   test('tools without materials show for every material choice', () => {
@@ -30,7 +30,7 @@ describe('tool finder', () => {
   test('industry filter uses product tags', () => {
     const drills = findTools({ op: 'drilling', industry: 'Automotive' }).matches.map(e => e.href);
     expect(drills).not.toContain('/products/solid-carbide/sc-drills');
-    expect(drills).toContain('/products/pcd/pcd-tooling');
+    expect(drills).toContain('/products/pcd#pcd-tooling');
   });
   test('only known values are read from the address bar', () => {
     const q = parseQuery(new URLSearchParams('op=<script>&material=steel&industry=Mars'), industryNames);
