@@ -50,8 +50,9 @@ const slides: Slide[] = [
     imageAlt:
       "Four RIDDHI solid carbide tools: a coated tapered ball-nose end mill, a step tool, a multi-flute end mill and a coated T-slot cutter",
     category: "Solid Carbide Tool",
-    // title: 'Step Drills & Solid Carbide Drills',
-    // subtitle: 'High-polish flute geometry for single-pass multi-diameter drilling. Internal coolant options available for aluminium die casting and steel.',
+    title: "Step Drills & Solid Carbide Drills",
+    subtitle:
+      "High-polish flute geometry for single-pass multi-diameter drilling. Internal coolant options available for aluminium die casting and steel.",
     tag: "Aluminium · Steel · Multi-diameter",
     href: "/products/solid-carbide",
   },
@@ -63,8 +64,8 @@ const slides: Slide[] = [
     imageAlt:
       "Close-up of RIDDHI PCD tools: a PCD milling cutter, form tools and a boring tool with brazed PCD cutting edges",
     category: "PCD Tools",
-    // title: 'PCD Form Grooving Cutters',
-    // subtitle: 'Purpose-designed PCD form geometry for accurate profiles and long machining cycles.',
+    title: "PCD Form Grooving Cutters",
+    subtitle: "Purpose-designed PCD form geometry for accurate profiles and long machining cycles.",
     tag: "Two-wheeler · Aluminium die casting",
     href: "/products/pcd",
   },
@@ -75,8 +76,9 @@ const slides: Slide[] = [
     mobileImage: `${import.meta.env.BASE_URL}images/hero/brazed-closeup-mobile.webp`,
     imageAlt: "Close-up of RIDDHI brazed carbide-tipped tools, with carbide tips brazed onto heat-treated steel bodies",
     category: "Brazed Carbide Tools",
-    // title: 'Special Brazed Tools',
-    // subtitle: 'Carbide-tipped tools on steel bodies — T-slot cutters, reamers and customer-specific forms engineered for your component.',
+    title: "Special Brazed Tools",
+    subtitle:
+      "Carbide-tipped tools on steel bodies — T-slot cutters, reamers and customer-specific forms engineered for your component.",
     tag: "T-slot cutters · Reamers · Custom forms",
     href: "/products/brazed",
   },
@@ -94,8 +96,9 @@ const slides: Slide[] = [
     imageAlt:
       "A RIDDHI PCD tool before and after re-tipping, with close-ups of the worn, chipped PCD tip and the new tip",
     category: "Tool Reconditioning",
-    // title: 'Regrinding & Reconditioning',
-    // subtitle: 'Worn solid carbide, PCD and brazed tools reground and reconditioned to restore cutting geometry and extend tool life.',
+    title: "Regrinding & Reconditioning",
+    subtitle:
+      "Worn solid carbide, PCD and brazed tools reground and reconditioned to restore cutting geometry and extend tool life.",
     tag: "Regrinding · Edge preparation · Inspection",
     href: "/services",
   },
@@ -227,9 +230,9 @@ export default function ProductShowcase(): JSX.Element {
       <div className={styles.contentWrap}>
         {/* Left — page headline (fixed) above the rotating slide text */}
         <div className={`${styles.copyColumn} ${slide.brand ? "" : styles.copyColumnSplit}`}>
-          {/* <h1 className={`${styles.heroHeading} ${slide.brand ? styles.heroHeadingBrand : ''}`}>
-          Precision cutting tools: solid carbide, PCD and brazed carbide, made in Bengaluru
-        </h1> */}
+          <h1 className={`${styles.heroHeading} ${slide.brand ? styles.heroHeadingBrand : ""}`}>
+            Precision cutting tools: solid carbide, PCD and brazed carbide, made in Bengaluru
+          </h1>
           <div
             className={`${styles.textBlock} ${slide.brand ? styles.textBlockBrand : ""} ${animating ? styles.textHide : styles.textShow}`}
             key={current}
