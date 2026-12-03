@@ -1,11 +1,9 @@
 import PageHero from '../components/PageHero';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import styles from './Technology.module.css';
-import ZoomImage from '../components/ZoomImage';
 import ContentPending from '../components/ContentPending';
 import CaseStudies from '../components/CaseStudies';
-import { equipment } from '../data/equipment';
 import { serviceBlocks } from '../data/services';
 import { SHOW_PENDING } from '../lib/contentPending';
 import vollmerClosePhoto from '../assets/process-vollmer.webp';
@@ -104,38 +102,6 @@ export default function Technology() {
         </div>
       </section>
 
-      {/* Machines */}
-      <section className={styles.machinesSection}>
-        <div className="container">
-          <h2 className="section-heading-title">Equipment</h2>
-          <div className={styles.machinesGrid}>
-            {equipment.map(m => (
-              <article key={m.num} className={`${styles.machineCard} ${m.image ? '' : styles.machineCardText}`}>
-                {m.image && (
-                  <div className={styles.machineImg}>
-                    <ZoomImage src={m.image} alt={m.imageAlt} width={1000} height={700} />
-                  </div>
-                )}
-                <div className={styles.machineBody}>
-                  <h2 className={styles.machineName}>{m.name}</h2>
-                  <p className={styles.machineDetail}>{m.detail}</p>
-                  {m.uses && (
-                    <ul className={styles.machineSpecs}>
-                      {m.uses.map(u => (
-                        <li key={u} className={styles.machineSpec}>
-                          <Check size={15} className={styles.specIcon} aria-hidden="true" />
-                          {u}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CTA */}
       <section className={styles.ctaSection}>
