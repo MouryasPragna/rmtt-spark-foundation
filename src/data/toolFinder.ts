@@ -8,7 +8,6 @@
 import { products } from './products';
 import { categories } from '../pages/productsData';
 import { rangePhotos } from './rangePhotos';
-import { productPath } from '../lib/redirects';
 
 export const OPERATIONS = [
   { id: 'milling', label: 'Milling' },
@@ -16,8 +15,6 @@ export const OPERATIONS = [
   { id: 'reaming', label: 'Reaming' },
   { id: 'boring', label: 'Boring' },
   { id: 'form', label: 'Form / profile machining' },
-  { id: 'combination', label: 'Several operations in one tool' },
-  { id: 'special', label: 'Custom / special tool' },
 ] as const;
 export type OperationId = (typeof OPERATIONS)[number]['id'];
 
@@ -61,7 +58,6 @@ function fromProducts(slugs: string[]) {
 
 const solidCarbide = categories.find(cat => cat.id === 'solid-carbide');
 const family = (id: string) => solidCarbide?.subcategories.find(sub => sub.id === id);
-const product = (slug: string) => products.find(item => item.slug === slug);
 const brazed = categories.find(cat => cat.id === 'brazed');
 
 function scFamily(id: string, slug: string, operations: OperationId[]): FinderEntry {
@@ -72,19 +68,6 @@ function scFamily(id: string, slug: string, operations: OperationId[]): FinderEn
     text: sub?.blurb ?? '',
     image: sub?.cardImage,
     imageAlt: sub?.cardImageAlt ?? sub?.title ?? id,
-    operations,
-    ...fromProducts([slug]),
-  };
-}
-
-function productEntry(slug: string, operations: OperationId[]): FinderEntry {
-  const item = product(slug);
-  return {
-    href: productPath(slug),
-    title: item?.name ?? slug,
-    text: item?.description ?? '',
-    image: item?.image,
-    imageAlt: item?.name ?? slug,
     operations,
     ...fromProducts([slug]),
   };
@@ -106,9 +89,6 @@ export const finderEntries: FinderEntry[] = [
     operations: ['drilling', 'milling', 'reaming', 'boring'],
     ...fromProducts(PCD_RANGE),
   },
-  productEntry('pcd-combination-tool', ['combination']),
-  productEntry('pcd-form-tool', ['form']),
-  productEntry('pcd-special-tool', ['special']),
   {
     href: '/products/brazed',
     title: 'Brazed Carbide Tools',
@@ -121,9 +101,6 @@ export const finderEntries: FinderEntry[] = [
     materials: [],
     industries: [],
   },
-  productEntry('brazed-carbide-form-tool', ['form']),
-  productEntry('stepped-special-tool', ['special']),
-  productEntry('special-carbide-tool', ['special']),
 ];
 
 export type FinderQuery = { op?: OperationId; material?: MaterialChoice; industry?: string };

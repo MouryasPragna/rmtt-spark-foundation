@@ -19,7 +19,7 @@ test('sitemap covers all current public category, family, product and published 
   for (const from of Object.keys(PRODUCT_REDIRECTS)) expect(paths).not.toContain(from);
   expect(paths.sort()).toEqual([...new Set(expected)].sort());
   expect(paths).toContain('/products/solid-carbide/sc-end-mills');
-  expect(paths).toContain('/products/specialized');
+  expect(paths).not.toContain('/products/specialized');
   expect(paths).toContain('/products/pcd');
   for (const hidden of ['/applications', '/news', '/products/pcd/pcd-tools', '/products/pcd/pcd-reamers', '/products/pcd/pcd-milling']) expect(paths).not.toContain(hidden);
   expect(paths.some(p => p.startsWith('/news/'))).toBe(false);

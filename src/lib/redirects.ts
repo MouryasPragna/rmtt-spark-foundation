@@ -8,6 +8,15 @@ export const PRODUCT_REDIRECTS: Record<string, string> = {
   '/products/finishing-application-solid-carbide-endmill': '/products/solid-carbide/sc-end-mills',
   '/products/solid-carbide-reamers': '/products/solid-carbide/sc-reamers',
   '/products/solid-carbide-drills': '/products/solid-carbide/sc-drills',
+  // Specialized Solutions was withdrawn (client request, 4 Dec 2026): its pages land on the product range.
+  '/products/specialized': '/products',
+  '/products/specialized/special-solutions': '/products',
+  '/products/pcd-special-tool': '/products',
+  '/products/pcd-combination-tool': '/products',
+  '/products/pcd-form-tool': '/products',
+  '/products/stepped-special-tool': '/products',
+  '/products/brazed-carbide-form-tool': '/products',
+  '/products/special-carbide-tool': '/products',
   // PCD Tools and PCD Technology now sit on the PCD page itself.
   '/products/pcd/pcd-tooling': '/products/pcd#pcd-tooling',
   '/products/pcd/pcd-technology': '/products/pcd#pcd-technology',

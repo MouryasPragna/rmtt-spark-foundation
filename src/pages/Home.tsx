@@ -143,7 +143,7 @@ export default function Home() {
       <section className={styles.numbersBand} data-surface="dark" aria-label="Riddhi in numbers">
         <div className="container">
           <dl className={styles.figures}>
-            {facts.filter(fact => fact.label !== 'CNC tool grinding').map(fact => (
+            {facts.map(fact => (
               <div key={fact.label} className={styles.figure}>
                 <dt className={styles.figureLabel}>{fact.label}</dt>
                 <dd className={styles.figureValue}><CountUpText text={fact.value} count={fact.count} /></dd>
