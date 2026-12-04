@@ -235,7 +235,8 @@ export default function ProductShowcase(): JSX.Element {
       <div className={styles.contentWrap}>
         {/* Left — page headline (fixed) above the rotating slide text */}
         <div className={`${styles.copyColumn} ${slide.brand ? "" : styles.copyColumnSplit}`}>
-          <h1 className={`${styles.heroHeading} ${slide.brand ? styles.heroHeadingBrand : ""}`}>
+          {/* Not shown on screen at client request (4 Dec 2026); kept for search engines and screen readers as the page's one h1. */}
+          <h1 className="visually-hidden">
             Precision cutting tools: solid carbide, PCD and brazed carbide, made in Bengaluru
           </h1>
           <div
