@@ -166,8 +166,8 @@ export default function CategoryPage() {
                 <Link to={`/products/${c.id}`} className={styles.otherFamilyCard}>
                   <c.icon size={22} aria-hidden="true" className={styles.otherFamilyIcon} />
                   <span className={styles.otherFamilyText}>
-                    <span className={styles.otherFamilyName}>{c.label}</span>
-                    <span className={styles.otherFamilyLine}>{c.headline}</span>
+                    <span className={styles.otherFamilyName}>{areaName(c.id)}</span>
+                    {c.headline !== areaName(c.id) ? <span className={styles.otherFamilyLine}>{c.headline}</span> : null}
                   </span>
                   <ArrowRight size={18} aria-hidden="true" className={styles.otherFamilyArrow} />
                 </Link>

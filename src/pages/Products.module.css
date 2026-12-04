@@ -689,3 +689,6 @@
 .otherFamilyCard:hover .otherFamilyArrow { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) { .otherFamilyCard, .otherFamilyArrow { transition: none; } .otherFamilyCard:hover .otherFamilyArrow { transform: none; } }
 @media (max-width: 700px) { .otherFamiliesGrid { grid-template-columns: 1fr; } }
+/* Equal-height cards when one has no second line. */
+.otherFamiliesGrid > li { display: flex; }
+.otherFamiliesGrid > li > .otherFamilyCard { flex: 1; }
