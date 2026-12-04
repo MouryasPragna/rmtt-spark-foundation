@@ -65,19 +65,6 @@ export default function CategoryPage() {
           {cat.story ? <h2 className={`section-heading-title ${styles.storyHeading}`}>{cat.story.heading}</h2> : null}
           <p className={styles.pageSubtitle}>{cat.intro}</p>
           {cat.intro2 && cat.id !== 'pcd' ? <p className={styles.pageSubtitleSecond}>{cat.intro2}</p> : null}
-          <div className={styles.jumpLinks}>
-            {categories.map(c => (
-              <Link
-                key={c.id}
-                to={`/products/${c.id}`}
-                className={styles.jumpLink}
-                style={c.id === cat.id ? { background: 'rgba(30, 51, 68,0.08)' } : undefined}
-              >
-                <c.icon size={14} />
-                {c.label}
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -142,11 +129,12 @@ export default function CategoryPage() {
       </section>}
 
       {/* PCD: the PCD Tools and PCD Technology content lives on this page (the old sub-pages redirect here). */}
-      {cat.id === 'pcd' && <>
+      {/* Wrapper bounds the sticky tabs: they let go once the PCD Technology section ends. */}
+      {cat.id === 'pcd' && <div>
         <SectionNav sections={PCD_SECTIONS} />
         <PCDToolsSection />
         <PCDTechnologySection />
-      </>}
+      </div>}
 
       {/* Key capability blocks — MAPAL key-info pattern */}
       {/* PCD: every capability is already said once in the PCD Tools or PCD Technology section above. */}
@@ -167,6 +155,26 @@ export default function CategoryPage() {
           </div>
         </div>
       </section>}
+
+      {/* Other product families: placed at the end so it reads as "what next", not as a filter on this page. */}
+      <section className={styles.otherFamilies} aria-labelledby="other-families-heading">
+        <div className="container">
+          <h2 id="other-families-heading" className={`section-heading-title ${styles.otherFamiliesTitle}`}>Other product families</h2>
+          <ul className={styles.otherFamiliesGrid}>
+            {categories.filter(c => c.id !== cat.id).map(c => (
+              <li key={c.id}>
+                <Link to={`/products/${c.id}`} className={styles.otherFamilyCard}>
+                  <c.icon size={18} aria-hidden="true" className={styles.otherFamilyIcon} />
+                  <span className={styles.otherFamilyText}>
+                    <span className={styles.otherFamilyName}>{areaName(c.id)}</span>
+                  </span>
+                  <ArrowRight size={16} aria-hidden="true" className={styles.otherFamilyArrow} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className={styles.bottomCta}>
         <div className="container">

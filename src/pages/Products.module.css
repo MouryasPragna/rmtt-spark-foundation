@@ -645,3 +645,39 @@
 :global(#main-content) h3.pcdSubTitle { font-size: var(--type-small-heading-size); font-weight: 700; color: var(--navy); line-height: 1.25; margin: 32px 0 12px; }
 .pcdNextLink { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 600; color: var(--btn-bg); }
 .pcdNextLink:hover { color: var(--btn-bg-hover); }
+
+/* Other product families: compact links to the sibling category pages, at the end of a category page. */
+.otherFamilies {
+  background: var(--surface);
+  border-top: 1px solid var(--border-light);
+  padding: 48px 0;
+}
+.otherFamiliesTitle { margin-bottom: 20px; }
+.otherFamiliesGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.otherFamilyCard {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 18px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.otherFamilyCard:hover { border-color: var(--navy); box-shadow: 0 4px 12px rgba(30, 51, 68, 0.08); }
+.otherFamilyCard:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.otherFamilyIcon { flex: none; color: var(--steel); }
+.otherFamilyArrow { flex: none; transition: transform 0.2s ease; }
+.otherFamilyCard:hover .otherFamilyArrow { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .otherFamilyCard, .otherFamilyArrow { transition: none; } .otherFamilyCard:hover .otherFamilyArrow { transform: none; } }
