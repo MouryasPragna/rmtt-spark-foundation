@@ -164,12 +164,11 @@ export default function CategoryPage() {
             {categories.filter(c => c.id !== cat.id).map(c => (
               <li key={c.id}>
                 <Link to={`/products/${c.id}`} className={styles.otherFamilyCard}>
-                  <c.icon size={22} aria-hidden="true" className={styles.otherFamilyIcon} />
+                  <c.icon size={18} aria-hidden="true" className={styles.otherFamilyIcon} />
                   <span className={styles.otherFamilyText}>
                     <span className={styles.otherFamilyName}>{areaName(c.id)}</span>
-                    {c.headline !== areaName(c.id) ? <span className={styles.otherFamilyLine}>{c.headline}</span> : null}
                   </span>
-                  <ArrowRight size={18} aria-hidden="true" className={styles.otherFamilyArrow} />
+                  <ArrowRight size={16} aria-hidden="true" className={styles.otherFamilyArrow} />
                 </Link>
               </li>
             ))}

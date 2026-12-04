@@ -101,6 +101,6 @@
 
 ## Category pages: family switcher moved to the end (client feedback)
 - The Solid Carbide | PCD Tools | Brazed Carbide tab row under the category intro was removed: it read as a filter for the page and sat between topic sections (stacked on the PCD "On this page" tabs).
-- Replaced by an "Other product families" row just above "Don't see what you need?": text cards (icon, full name such as "Solid Carbide Tools", plus the page headline when it says more than the name) for the two other categories. No photos, so no image is repeated.
+- Replaced by an "Other product families" row just above "Don't see what you need?": compact buttons sized to their text (icon, full name such as "Solid Carbide Tools", arrow) for the two other categories. No photos, so no image is repeated.
 - The PCD SectionNav is wrapped with its two sections so the sticky tabs let go once PCD Technology ends.
 - Family pages (/products/solid-carbide/<family>) still have their own family tab row; not changed.
