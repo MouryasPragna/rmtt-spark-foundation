@@ -27,22 +27,21 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         id: 'range',
-        // productsData.tsx: the four solution areas.
+        // productsData.tsx: the three product families.
         question: 'What cutting tools does RMTT manufacture?',
         answer: [
-          'Four product areas: solid carbide end mills, reamers, drills and step drills; PCD (polycrystalline diamond) tools for drilling, milling, reaming and precision boring; brazed carbide-tipped tools; and specialized solutions — combination, form and stepped tools made to customer requirements.',
+          'Three product families: solid carbide end mills, reamers, drills and step drills; PCD (polycrystalline diamond) tools for drilling, milling, reaming and precision boring; and brazed carbide-tipped tools.',
         ],
         link: { to: '/products', label: 'See the product range' },
       },
       {
         id: 'custom',
-        // services.ts (custom solutions, application engineering); productsData.tsx (specialized).
+        // services.ts (custom solutions, application engineering).
         question: 'Can you make a special tool to my drawing?',
         answer: [
           'Yes. Special machining tasks require special tools, so custom tools are individually tailored to your requirements. You share the part drawing, material, machine type and cycle requirements; we analyse them and design the tool geometry, applying Design for Manufacturability to balance performance and cost.',
-          'Combination tools can consolidate several machining operations into one tool to reduce tool changes and production cost.',
         ],
-        link: { to: '/products/specialized', label: 'Specialized solutions' },
+        link: { to: '/contact#enquiry', label: 'Send your drawing' },
       },
       {
         id: 'materials',

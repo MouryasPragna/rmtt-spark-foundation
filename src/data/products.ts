@@ -8,22 +8,9 @@ import pcdTool1 from '../assets/home-pcd-boring.webp.asset.json';
 import pcdTool2 from '../assets/pcd-tool-2.webp.asset.json';
 import pcdTool4 from '../assets/pcd-tool-4.webp.asset.json';
 import pcdTool5 from '../assets/pcd-tool-5.webp.asset.json';
-import pcdTool6 from '../assets/pcd-tool-6.png.asset.json';
-import pcdTool7 from '../assets/pcd-tool-7.webp.asset.json';
 import pcdTool1Throttle from '../assets/pcd-tool-1.webp.asset.json';
-import pcdTool8 from '../assets/pcd-tool-8.webp.asset.json';
-import brazedTool6 from '../assets/brazed-tool-6.webp.asset.json';
-import brazedTool7 from '../assets/brazed-tool-7.webp.asset.json';
-import brazedTool8 from '../assets/brazed-tool-8.webp.asset.json';
-import model00200 from '../assets/final-brazed-7.webp.asset.json';
-import model00220 from '../assets/final-brazed-9.webp.asset.json';
-import model00232 from '../assets/final-brazed-13.webp.asset.json';
-import model006302 from '../assets/final-brazed-15.webp.asset.json';
-import model00229 from '../assets/final-brazed-17.webp.asset.json';
-import model00227 from '../assets/final-brazed-19.webp.asset.json';
-import model006301 from '../assets/final-brazed-21.webp.asset.json';
 
-export type ProductCategory = 'solid-carbide' | 'pcd' | 'brazed' | 'specialized';
+export type ProductCategory = 'solid-carbide' | 'pcd' | 'brazed';
 export type Product = {
   slug: string;
   name: string;
@@ -209,39 +196,6 @@ export const products: Product[] = [
             applications: ['Aluminium milling operations'],
           },
 {
-    slug: 'pcd-special-tool',
-    category: 'specialized',
-    subcategory: 'special-solutions',
-    materials: ['aluminium'],
-    industries: ['Automotive', 'Aerospace'],
-            name: 'PCD Special Tool',
-            description: 'Custom PCD cutting solution manufactured to the component and process requirements.',
-            image: pcdTool6.url,
-            applications: ['Customer-specific aluminium machining'],
-          },
-{
-    slug: 'pcd-combination-tool',
-    category: 'specialized',
-    subcategory: 'special-solutions',
-    materials: ['aluminium'],
-    industries: ['Automotive', 'Aerospace'],
-            name: 'PCD Combination Tool',
-            description: 'Combination tooling can consolidate multiple machining operations into one tool to reduce tool changes and production cost.',
-            image: pcdTool7.url,
-            applications: ['Multi-operation automotive and aerospace components'],
-          },
-{
-    slug: 'pcd-form-tool',
-    category: 'specialized',
-    subcategory: 'special-solutions',
-    materials: ['aluminium'],
-    industries: ['Automotive', 'Aerospace'],
-            name: 'PCD Form Tool',
-            description: 'Purpose-designed PCD form geometry for accurate profiles and long machining cycles.',
-            image: pcdTool8.url,
-            applications: ['Application-specific profile machining'],
-          },
-{
     slug: 'pcd-tool-range',
     category: 'pcd',
     subcategory: 'pcd-milling',
@@ -258,51 +212,6 @@ export const products: Product[] = [
               'Multi-operations can be combined into a single tool, eliminating the need for multiple tools, lowering production costs and achieving the highest process capability',
             ],
           },
-{
-    slug: 'stepped-special-tool',
-    category: 'specialized',
-    subcategory: 'special-solutions',
-    materials: [],
-    industries: [],
-            name: 'Stepped Special Tool',
-            description: 'Brazed carbide tool with stepped geometry made to suit the required machining sequence.',
-            image: brazedTool6.url,
-            markings: [{ label: 'Model', value: 'RDH60-00229' }, { label: 'Size marked (mm)', value: 'Ø21.55 / Ø15.76 × 100.0' }],
-            applications: ['Customer-specific stepped machining'],
-          },
-{
-    slug: 'brazed-carbide-form-tool',
-    category: 'specialized',
-    subcategory: 'special-solutions',
-    materials: [],
-    industries: [],
-            name: 'Brazed Carbide Form Tool',
-            description: 'Profiled carbide tips brazed to a steel body and ground to the required form.',
-            image: brazedTool7.url,
-            markings: [{ label: 'Model', value: 'RDH60-00227' }, { label: 'Size marked (mm)', value: 'Ø42 / Ø52.8 × 180.0' }],
-            applications: ['Special form milling and turning operations'],
-          },
-{
-    slug: 'special-carbide-tool',
-    category: 'specialized',
-    subcategory: 'special-solutions',
-    materials: [],
-    industries: [],
-            name: 'Special Carbide Tool',
-            description: 'Application-engineered brazed tool manufactured to customer-specific requirements.',
-            image: brazedTool8.url,
-            markings: [{ label: 'Model', value: 'RDH60-00062-01' }, { label: 'Size marked (mm)', value: 'Ø22 m5 × 260.0' }],
-            examples: [
-              { model: 'RDH60-00229', image: model00229.url },
-              { model: 'RDH60-00062-01', image: model006301.url },
-              { model: 'RDH60-00135', image: model006302.url },
-              { model: 'RDH60-00200', image: model00200.url },
-              { model: 'RDH60-00220', image: model00220.url },
-              { model: 'RDH60-00227', image: model00227.url },
-              { model: 'RDH60-00232', image: model00232.url },
-            ],
-            applications: ['Customer-specific machining operations'],
-          }
 ];
 
 // Category-level details quoted from the FINAL catalogue (PCD page 11, Brazed Carbide page 13).

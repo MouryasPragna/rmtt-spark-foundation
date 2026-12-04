@@ -104,7 +104,7 @@ export type IndustryTool = {
 /**
  * Where each tagged product is shown on the site, one card per destination: Solid Carbide products
  * → their family page, PCD products → PCD Tool Solutions (their own pages are not public),
- * Specialized products → their product page.
+ * any other product → its product page.
  */
 function toolFor(product: Product): IndustryTool | undefined {
   if (product.category === 'solid-carbide') {

@@ -521,7 +521,9 @@
 .solutionNavLink:hover, .solutionNavFamily:hover { text-decoration: underline; text-underline-offset: 4px; }
 .solutionNavFamilies { padding: 0 0 10px 16px; }
 .solutionNavFamily { min-height: 44px; padding: 8px 0; border-top: 1px solid var(--accent); }
-.solutionTiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.solutionTiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (min-width: 1101px) { .solutionTile { display: grid; grid-template-rows: 4.2em auto; } .solutionTileTitle { align-items: flex-start; } }
+@media (max-width: 1100px) { .solutionTiles { grid-template-columns: minmax(0, 1fr); } }
 .solutionTile { min-width: 0; border: 1px solid var(--border-light); border-top: 3px solid var(--navy); background: var(--white); }
 .solutionTile:hover { border-color: var(--navy-mid); }
 .solutionTileTitle { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px 0; margin: 0; color: var(--navy); overflow-wrap: anywhere; }

@@ -5,7 +5,7 @@ import { publicRoutes } from '../lib/publicRoutes';
 describe('MAPAL-pattern competence data', () => {
   test('product navigation has four destinations and every nested link is a real page in its area', () => {
     const routes = new Set(publicRoutes());
-    expect(productNavigation.map(area => area.href)).toEqual(['/products/solid-carbide', '/products/pcd', '/products/brazed', '/products/specialized']);
+    expect(productNavigation.map(area => area.href)).toEqual(['/products/solid-carbide', '/products/pcd', '/products/brazed']);
     for (const area of productNavigation) {
       const category = categories.find(item => area.href === `/products/${item.id}`);
       expect(category).toBeDefined();
@@ -30,7 +30,7 @@ describe('MAPAL-pattern competence data', () => {
     expect(brazed?.story?.solutions.items).toHaveLength(5);
   });
   test('the overview has exactly the four approved solution groups', () => {
-    expect(categories.map(category => category.id)).toEqual(['solid-carbide', 'pcd', 'brazed', 'specialized']);
+    expect(categories.map(category => category.id)).toEqual(['solid-carbide', 'pcd', 'brazed']);
   });
   test('Solid Carbide contains End Milling, Reamers and Drills families', () => {
     expect(categories.find(category => category.id === 'solid-carbide')?.subcategories.map(family => family.id))

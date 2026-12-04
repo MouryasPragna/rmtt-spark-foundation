@@ -25,7 +25,7 @@ describe('tool finder', () => {
       const made = findTools({ op: 'reaming', material: group.id }).madeToOrder.map(e => e.href);
       expect(made).toContain('/products/brazed');
     }
-    expect(findTools({ op: 'special', material: 'inconel', industry: 'Aerospace' }).madeToOrder.length).toBeGreaterThan(0);
+    expect(findTools({ op: 'form', material: 'inconel', industry: 'Aerospace' }).madeToOrder.length).toBeGreaterThan(0);
   });
   test('industry filter uses product tags', () => {
     const drills = findTools({ op: 'drilling', industry: 'Automotive' }).matches.map(e => e.href);

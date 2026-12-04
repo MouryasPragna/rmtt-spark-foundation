@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Settings, Gem, Layers, Sparkles } from 'lucide-react';
+import { ArrowRight, Settings, Gem, Layers } from 'lucide-react';
 import styles from './Home.module.css';
 import ProductShowcase from './ProductShowcase';
 import { serviceBlocks } from '../data/services';
@@ -51,19 +51,6 @@ const products = [
     bg: 'var(--cat-brazed-bg)',
     image: rangePhotos['brazed'].src,
     backdrop: rangePhotos['brazed'].backdrop as string | undefined,
-  },
-  {
-    id: 'specialized',
-    icon: Sparkles,
-    category: 'Specialized Solutions',
-    name: 'Special & Combination Tools',
-    description:
-      'Application-engineered special, form and combination tools manufactured to customer-specific requirements.',
-    imageAlt: rangePhotos['specialized'].alt,
-    color: 'var(--cat-specialized)',
-    bg: 'var(--cat-specialized-bg)',
-    image: rangePhotos['specialized'].src,
-    backdrop: rangePhotos['specialized'].backdrop as string | undefined,
   },
 ];
 

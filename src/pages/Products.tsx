@@ -3,7 +3,7 @@ import { ArrowRight, ChevronRight } from 'lucide-react';
 import { areaName, categories, productNavigation } from './productsData';
 import styles from './Products.module.css';
 
-/** MAPAL products-overview pattern: the four solution areas, each linking to its competence page. */
+/** MAPAL products-overview pattern: the three solution areas, each linking to its competence page. */
 export default function Products() {
   return <div className={styles.main}>
     <section className={styles.productIntro}><div className="container">
@@ -19,7 +19,7 @@ export default function Products() {
     <section className={styles.solutionsSection} aria-labelledby="solutions-heading"><div className="container">
       <div className={`section-heading ${styles.sectionHeadRow}`}>
         <h2 id="solutions-heading" className={styles.catTitle}>Solution areas</h2>
-        <p className={styles.sectionHeadSub}>Four tool technologies, one manufacturing standard — choose a competence to explore its programme.</p>
+        <p className={styles.sectionHeadSub}>Three tool technologies, one manufacturing standard — choose a competence to explore its programme.</p>
       </div>
       <Link to="/tool-finder" className={styles.finderLink}>Not sure which tool? Use the tool finder <ArrowRight size={16} aria-hidden="true" /></Link>
       <div className={styles.productsLayout}>

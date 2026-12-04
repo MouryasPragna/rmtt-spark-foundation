@@ -1,9 +1,8 @@
 import { products, type Product } from '../data/products';
-import { Settings, Gem, Layers, Sparkles } from 'lucide-react';
+import { Settings, Gem, Layers } from 'lucide-react';
 import { rangePhotos } from '../data/rangePhotos';
 import pcdOverview from '../assets/home-pcd-boring.webp.asset.json';
 import solidCarbideReamers from '../assets/solid-carbide-reamers-range.webp.asset.json';
-import specializedOverview from '../assets/brazed-tool-8.webp.asset.json';
 import solidCarbideHero from '../assets/sc-hero-group.webp';
 import scEndMillsCard from '../assets/sc-end-mills-group-card.webp';
 import scReamersCard from '../assets/sc-reamers-group-card.webp';
@@ -55,7 +54,7 @@ export type CategoryStory = {
 };
 
 export type Category = {
-  id: 'solid-carbide' | 'pcd' | 'brazed' | 'specialized';
+  id: 'solid-carbide' | 'pcd' | 'brazed';
   icon: typeof Settings;
   color: string;
   bg: string;
@@ -342,77 +341,11 @@ export const categories: Category[] = [
     capabilities: [],
     subcategories: [],
   },
-  {
-    id: 'specialized',
-    icon: Sparkles,
-    color: 'var(--cat-specialized)',
-    bg: 'var(--cat-specialized-bg)',
-    label: 'Specialized Solutions',
-    headline: 'Specialized Solutions & Custom Tooling',
-    intro:
-      'Application-engineered special tools manufactured to customer-specific component and process requirements.',
-    intro2:
-      'Combination tools consolidate multiple machining operations into a single tool to reduce tool changes and production cost; form and stepped tools are purpose-designed around the required profile and machining sequence.',
-    image: rangePhotos['specialized'].src,
-    imageAlt: rangePhotos['specialized'].alt,
-    imageBackdrop: rangePhotos['specialized'].backdrop,
-    features: [
-      'Combination tools consolidating multiple operations',
-      'Purpose-designed PCD and carbide form tools',
-      'Stepped special tools matched to the machining sequence',
-      'Manufactured to customer-specific requirements',
-      'PCD and brazed carbide constructions',
-      'Engineered from the component, material and production requirements',
-    ],
-    featured: {
-      title: 'Special Carbide Tools',
-      blurb:
-        'Application-engineered special tools manufactured to customer-specific requirements — from stepped and form tools to combination tooling that consolidates several machining operations into one tool.',
-      image: specializedOverview.url,
-      imageAlt: 'Special carbide tool — example from the Specialized Solutions range',
-      href: '/products/specialized/special-solutions',
-    },
-    capabilities: [
-      {
-        id: 'combined',
-        title: 'Combined operations',
-        body:
-          'Combination tooling can consolidate multiple machining operations into one tool to reduce tool changes and production cost.',
-      },
-      {
-        id: 'form',
-        title: 'Form and stepped tools',
-        body:
-          'Purpose-designed form geometry and stepped tools are manufactured to suit the required profile and machining sequence.',
-      },
-      {
-        id: 'custom',
-        title: 'Engineered to the component',
-        body:
-          'Special machining tasks are engineered individually from the customer’s component, material and production requirements.',
-      },
-      {
-        id: 'constructions',
-        title: 'PCD and brazed carbide constructions',
-        body:
-          'Special solutions are built as PCD tools for high-speed aluminium machining or as brazed carbide tools on heat-treated tool-steel bodies.',
-      },
-    ],
-    subcategories: [
-      {
-        id: 'special-solutions',
-        title: 'Special & Combination Tools',
-        blurb:
-          'Custom PCD and carbide special tools — combination, form and stepped tools designed around the component and its production requirements.',
-        products: products.filter(product => product.subcategory === 'special-solutions'),
-      },
-    ],
-  },
 ];
 
 /** Shared two-level navigation; family pages keep their fuller range titles. */
 /** Navigation names: one name per page, used by the header menus, footer, overview and breadcrumbs. */
-const AREA_NAMES: Record<string, string> = { 'solid-carbide': 'Solid Carbide Tools', pcd: 'PCD Tools', brazed: 'Brazed Carbide Tools', specialized: 'Specialized Solutions' };
+const AREA_NAMES: Record<string, string> = { 'solid-carbide': 'Solid Carbide Tools', pcd: 'PCD Tools', brazed: 'Brazed Carbide Tools' };
 export const areaName = (id: string) => AREA_NAMES[id] ?? categories.find(area => area.id === id)?.label ?? id;
 
 export const productNavigation = categories.map(area => ({
