@@ -3,12 +3,15 @@ import { useCarouselPlayback } from "../hooks/useCarouselPlayback";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import styles from "./ProductShowcase.module.css";
+import { rangePhotos } from "../data/rangePhotos";
 
 // ── TYPES ────────────────────────────────────────────────────────────────────
 interface Slide {
   id: string;
   image: string;
   mobileImage?: string; // optional smaller file for narrow screens
+  mobileFit?: "contain"; // phones: show the whole photo on `mobileBackdrop` instead of filling the frame
+  mobileBackdrop?: string; // studio gradient the phone photo sits on (continues the photo's own backdrop)
   mobileRatio?: number; // width / height of the phone photo (default 16:9); the phone frame takes this shape so nothing is cropped
   imageSrcSet?: string; // optional widths of the same photo, so phones download a smaller file
   imageAlt: string;
@@ -48,7 +51,11 @@ const slides: Slide[] = [
     // gradient as the PCD and Brazed slides (16:9, blurred continuation behind the text).
     focus: "50% 45%",
     image: `${import.meta.env.BASE_URL}images/hero/sc-tools.webp`,
-    mobileImage: `${import.meta.env.BASE_URL}images/hero/sc-tools-mobile.webp`,
+    // Phones show the whole studio photo (all three tools), not the close-up crop.
+    mobileImage: rangePhotos['solid-carbide'].src,
+    mobileFit: "contain",
+    mobileBackdrop: rangePhotos['solid-carbide'].backdrop,
+    mobileRatio: 4 / 3,
     imageAlt:
       "Four RIDDHI solid carbide tools: a coated tapered ball-nose end mill, a step tool, a multi-flute end mill and a coated T-slot cutter",
     category: "Solid Carbide Tool",
@@ -63,7 +70,11 @@ const slides: Slide[] = [
     id: "pcd-hsk-reamer",
     focus: "70% 50%",
     image: `${import.meta.env.BASE_URL}images/hero/pcd-closeup.webp`,
-    mobileImage: `${import.meta.env.BASE_URL}images/hero/pcd-closeup-mobile.webp`,
+    // Phones show the whole studio photo (all three tools), not the close-up crop.
+    mobileImage: rangePhotos['pcd'].src,
+    mobileFit: "contain",
+    mobileBackdrop: rangePhotos['pcd'].backdrop,
+    mobileRatio: 4 / 3,
     imageAlt:
       "Close-up of RIDDHI PCD tools: a PCD milling cutter, form tools and a boring tool with brazed PCD cutting edges",
     category: "PCD Tools",
@@ -77,7 +88,11 @@ const slides: Slide[] = [
     id: "brazed-tools",
     focus: "55% 55%",
     image: `${import.meta.env.BASE_URL}images/hero/brazed-closeup.webp`,
-    mobileImage: `${import.meta.env.BASE_URL}images/hero/brazed-closeup-mobile.webp`,
+    // Phones show the whole studio photo (all three tools), not the close-up crop.
+    mobileImage: rangePhotos['brazed'].src,
+    mobileFit: "contain",
+    mobileBackdrop: rangePhotos['brazed'].backdrop,
+    mobileRatio: 4 / 3,
     imageAlt: "Close-up of RIDDHI brazed carbide-tipped tools, with carbide tips brazed onto heat-treated steel bodies",
     category: "Brazed Carbide Tools",
     toolName: "Brazed Carbide Tools",
@@ -210,6 +225,7 @@ export default function ProductShowcase(): JSX.Element {
                 }}
               />
             )}
+            {s.mobileBackdrop && <div aria-hidden="true" className={styles.bgMobileBackdrop} style={{ background: s.mobileBackdrop }} />}
             <div className={s.brand ? styles.photoFull : styles.photoSide}>
               <picture>
                 {s.mobileImage && <source media="(max-width: 768px)" srcSet={s.mobileImage} />}
@@ -218,7 +234,7 @@ export default function ProductShowcase(): JSX.Element {
                   srcSet={s.imageSrcSet}
                   sizes={s.imageSrcSet ? "100vw" : undefined}
                   alt={s.imageAlt}
-                  className={styles.bgImg}
+                  className={`${styles.bgImg} ${s.mobileFit ? styles.bgImgContain : ""}`}
                   style={s.focus ? { objectPosition: s.focus } : undefined}
                   width={1600}
                   height={900}

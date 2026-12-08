@@ -115,6 +115,7 @@
     padding: 20px 20px 28px;
     gap: 16px;
   }
+  .bgImgContain { object-fit: contain; position: relative; }
   .vignette { display: none; }
   .textBlock { max-width: 100%; }
   .controls { position: static; transform: none; width: 100%; justify-content: center; }
@@ -521,6 +522,7 @@
 .bgBlur, .bgBlurFill { display: none; }
 /* Composed studio slides: the text side shows the photo's own plain backdrop. */
 .bgBackdrop { position: absolute; inset: 0; }
+.bgMobileBackdrop { display: none; }
 @media (min-width: 769px) {
   .photoSide { left: var(--hero-split); }
   .showcase { container-type: size; }
@@ -561,4 +563,5 @@
 }
 @media (max-width: 768px) {
   .vignetteSplit { display: none; }
+  .bgMobileBackdrop { display: block; position: absolute; inset: 0; }
 }
