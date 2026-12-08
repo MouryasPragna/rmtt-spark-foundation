@@ -65,25 +65,47 @@ export function getRouteMeta(pathname: string): { title: string; description: st
   return override ? { title: override[0] ?? title, description: override[1] } : { title, description };
 }
 
-/** LocalBusiness structured data built only from details already published on the site. */
+/**
+ * Site-wide structured data (one @graph on every indexable page), built only from details already
+ * published on the site: the address, phone and email, LinkedIn, the 2013 founding year (About /
+ * Home facts) and the tool ranges named on the Products page. Nothing here is shown on screen.
+ */
 export function localBusinessJsonLd(): Record<string, unknown> {
+  const site = `${siteConfig.siteUrl}/`;
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: SITE_NAME,
-    url: `${siteConfig.siteUrl}/`,
-    logo: `${siteConfig.siteUrl}/1.png`,
-    image: `${siteConfig.siteUrl}/1.png`,
-    email: siteConfig.email,
-    telephone: siteConfig.phoneHref.replace('tel:', ''),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: siteConfig.address.street,
-      addressLocality: 'Bengaluru',
-      addressRegion: 'Karnataka',
-      postalCode: '560082',
-      addressCountry: 'IN',
-    },
-    sameAs: [siteConfig.linkedin],
+    '@graph': [
+      {
+        '@type': ['Organization', 'LocalBusiness'],
+        '@id': `${site}#organization`,
+        name: SITE_NAME,
+        alternateName: ['RMTT', 'Riddhi', 'RIDDHI'],
+        description: 'Riddhi Machine Tool Technology manufactures solid carbide, PCD and brazed carbide cutting tools in Bengaluru.',
+        url: site,
+        logo: `${siteConfig.siteUrl}/1.png`,
+        image: `${siteConfig.siteUrl}/1.png`,
+        email: siteConfig.email,
+        telephone: siteConfig.phoneHref.replace('tel:', ''),
+        foundingDate: '2013',
+        knowsAbout: ['Solid carbide cutting tools', 'PCD cutting tools', 'Brazed carbide tools', 'Tool regrinding and reconditioning'],
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: siteConfig.address.street,
+          addressLocality: 'Bengaluru',
+          addressRegion: 'Karnataka',
+          postalCode: '560082',
+          addressCountry: 'IN',
+        },
+        sameAs: [siteConfig.linkedin],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${site}#website`,
+        url: site,
+        name: SITE_NAME,
+        inLanguage: 'en',
+        publisher: { '@id': `${site}#organization` },
+      },
+    ],
   };
 }
