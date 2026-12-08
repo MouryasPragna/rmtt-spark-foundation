@@ -16,8 +16,8 @@ const products = [
   {
     id: 'solid-carbide',
     icon: Settings,
-    category: 'Solid Carbide',
-    name: 'Solid Carbide Tools',
+    category: 'Solid Carbide Tools',
+    name: 'End Mills, Reamers & Drills',
     description:
       'Solid carbide tools for milling, precision bores and drilling, with application-specific geometries.',
     imageAlt: rangePhotos['solid-carbide'].alt,
@@ -42,8 +42,8 @@ const products = [
   {
     id: 'brazed',
     icon: Layers,
-    category: 'Brazed Carbide',
-    name: 'Brazed Carbide Tools',
+    category: 'Brazed Carbide Tools',
+    name: 'Special Brazed Tools',
     description:
       'Carbide-tipped tools on steel bodies, including T-slot cutters, reamers and customer-specific forms.',
     imageAlt: rangePhotos['brazed'].alt,
