@@ -1,42 +1,6 @@
-.topBar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 101;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  background: var(--white);
-  border-bottom: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
-}
-
-.topBarInner {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 24px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 20px;
-  font-size: var(--text-sm);
-  color: var(--navy);
-}
-
-.topBarLink {
-  color: var(--navy);
-  font-weight: 400;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: opacity 0.15s;
-}
-.topBarLink:hover { opacity: 0.65; }
 .header {
   position: fixed;
-  top: 36px;
+  top: 0;
   left: 0;
   right: 0;
   z-index: 100;
@@ -58,7 +22,7 @@
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 24px;
-  height: 64px;
+  height: 80px;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -76,7 +40,7 @@
 }
 
 .logoImg {
-  height: 40px;
+  height: 54px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -84,7 +48,8 @@
 
 @media (max-width: 600px) {
   .logo { padding: 4px 10px; }
-  .logoImg { height: 32px; }
+  .logoImg { height: 44px; }
+  .inner { height: 72px; }
 }
 
 .nav {
@@ -186,8 +151,6 @@
 }
 
 @media (max-width: 600px) {
-  .topBar { display: none; }
-  .header { top: 0; }
 }
 
 .quoteCount { min-width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; background: var(--white); color: var(--navy); border-radius: var(--radius-sm); font-size: var(--text-xs); }
@@ -272,17 +235,13 @@
 @media (prefers-reduced-motion: reduce) { .drawer, .drawerView, .overlay, .mega, .chevron, .megaThumb img { transition: none; animation: none; } }
 .megaLinks { display: inline-flex; align-items: center; gap: 24px; }
 
-/* Shrink on scroll: the quick-contact bar slides away, the header moves up into its place and gets
-   slimmer, and the logo scales down. Both bars are fixed, so nothing on the page moves. */
-.topBar { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-.topBarHidden { transform: translateY(-100%); }
-.topBarHidden:focus-within { transform: none; }
-.header.scrolled { transform: translateY(-36px); box-shadow: 0 6px 24px rgba(30, 51, 68, 0.08); }
+/* Shrink on scroll: the header slims down and the logo scales down. The header is fixed, so nothing on the page moves. */
+.header.scrolled { box-shadow: 0 6px 24px rgba(30, 51, 68, 0.08); }
 .inner { transition: height 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-.header.scrolled .inner { height: 56px; }
+.header.scrolled .inner { height: 64px; }
 .logoImg { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: left center; }
-.header.scrolled .logoImg { transform: scale(0.88); }
-@media (max-width: 600px) { .header.scrolled { transform: none; } }
+.header.scrolled .logoImg { transform: scale(0.85); }
+@media (max-width: 600px) { .header.scrolled .inner { height: 60px; } }
 
 /* Mega menu: area cards and the footer row come in one after another. */
 @keyframes megaItemIn { from { opacity: 0; transform: translateY(10px); } }
@@ -305,6 +264,6 @@
 .drawerView > :nth-child(n+7) { animation-delay: 320ms; }
 
 @media (prefers-reduced-motion: reduce) {
-  .topBar, .header, .inner, .logoImg { transition: none; }
+  .header, .inner, .logoImg { transition: none; }
   .megaInner > *, .megaFoot, .drawerView > * { animation: none !important; }
 }

@@ -1,4 +1,4 @@
-.main { padding-top: 100px; }
+.main { padding-top: 80px; }
 .intro { padding: 48px 0 32px; background: var(--surface); border-bottom: 1px solid var(--border); }
 .pageTitle { font-size: var(--type-title-size); font-weight: 700; color: var(--navy); letter-spacing: -0.02em; margin-bottom: 12px; }
 .pageSubtitle { color: var(--text-secondary); font-size: var(--text-lg); max-width: 720px; margin: 0; }

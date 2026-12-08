@@ -6,10 +6,10 @@
 .showcase {
   position: relative;
   width: 100%;
-  height: calc(88vh - 100px);
+  height: calc(88vh - 80px);
   min-height: 640px;
   max-height: 780px;
-  margin-top: 100px;
+  margin-top: 80px;
   overflow: hidden;
   background:  var(--blue-xlight);           /* 1. WHITE background */
 }
@@ -92,7 +92,7 @@
     height: auto;
     min-height: 0;
     max-height: none;
-    margin-top: 96px;
+    margin-top: 72px;
   }
   .bgLayer {
     position: relative;

@@ -76,21 +76,10 @@ export default function Navbar() {
 
   return (
     <>
-      <div className={`${styles.topBar} ${scrolled ? styles.topBarHidden : ''}`} role="region" aria-label="Quick contact">
-        <div className={styles.topBarInner}>
-          <a href={siteConfig.phoneHref} className={styles.topBarLink}>
-            <Phone size={13} /> {siteConfig.phone}
-          </a>
-          <a href={`mailto:${siteConfig.email}`} className={styles.topBarLink}>
-            <Mail size={13} /> {siteConfig.email}
-          </a>
-        </div>
-      </div>
-
       <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
         <div className={styles.inner}>
           <Link to="/" className={styles.logo} aria-label="Riddhi Machine Tool Technology home">
-            <img src={`${import.meta.env.BASE_URL}logo-header.webp`} srcSet={`${import.meta.env.BASE_URL}logo-header.webp 2x, ${import.meta.env.BASE_URL}logo-header@3x.webp 3x`} alt="Riddhi Machine Tool Technology" width={122} height={40} loading="eager" fetchPriority="high" className={styles.logoImg} />
+            <img src={`${import.meta.env.BASE_URL}logo-header.webp`} srcSet={`${import.meta.env.BASE_URL}logo-header.webp 1x, ${import.meta.env.BASE_URL}logo-header@2x.webp 2x, ${import.meta.env.BASE_URL}logo-header@3x.webp 3x`} alt="Riddhi Machine Tool Technology" width={200} height={54} loading="eager" fetchPriority="high" className={styles.logoImg} />
           </Link>
 
           <nav className={styles.nav} aria-label="Main navigation">

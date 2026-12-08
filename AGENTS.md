@@ -20,7 +20,7 @@
 - Render journey milestones once in a responsive chronological list; use shared section-heading classes and semantic accent/rule tokens across content sections, excluding page, card and carousel titles, to keep the reference treatment consistent and themeable.
 
 - Use BrowserRouter with real paths (no `/#/`). Every public route in `src/lib/publicRoutes.ts` is pre-rendered at build time (`src/entry-server.tsx` + `scripts/prerender.ts`) to `dist/<path>.html` with its own title, description, canonical URL and LocalBusiness JSON-LD, plus a noindex `404.html`; `main.tsx` hydrates only when the HTML matches the current path and rewrites legacy `/#/` links to real paths. Add new pages to `publicRoutes` so the sitemap and pre-render stay in step. Resolve category IDs and product slugs through the shared product route to preserve existing links.
-- There is no side enquiry tab (removed on all screen sizes): the header top bar, the WhatsApp button (no pulse animation) and each page's own call to action carry enquiries. No quote buttons or add-to-quote selection exist.
+- There is no side enquiry tab (removed on all screen sizes): the header "Send an enquiry" pill, the WhatsApp button (no pulse animation) and each page's own call to action carry enquiries. No quote buttons or add-to-quote selection exist.
 - Render the shared catalogue download on Contact; redirect legacy /downloads links to /contact so existing bookmarks still reach the catalogue without a separate Downloads page.
 - Preserve the quote context identity through Vite hot-update data so mounted providers and refreshed consumers cannot diverge during preview updates.
 - Validate quote fields and attachments in src/lib/rfq.ts and call its single submitRfq boundary; future delivery connects here without changing the form.
@@ -104,3 +104,5 @@
 - Replaced by an "Other product families" row just above "Don't see what you need?": compact buttons sized to their text (icon, full name such as "Solid Carbide Tools", arrow) for the two other categories. No photos, so no image is repeated.
 - The PCD SectionNav is wrapped with its two sections so the sticky tabs let go once PCD Technology ends.
 - Family pages (/products/solid-carbide/<family>) still have their own family tab row; not changed.
+
+- Header (8 Dec 2026, client request): the phone/email quick-contact top bar is removed; the header is fixed at top 0, 80px tall (64px once scrolled, 72/60px on phones) with the client's new Riddhi logo (`logo-header.webp` 200w, `@2x` 400w, `@3x` 600w, transparent; `logo-footer.webp` is the same artwork in white/steel blue for the navy footer), shown at 54px high (44px on phones). Page tops that cleared the old 100px header use 80px; sticky tabs sit at 64px. Phone and email remain on Contact, in the footer and in the phone menu drawer. `1.png` (JSON-LD) and `og-image.jpg` still carry the old logo.
