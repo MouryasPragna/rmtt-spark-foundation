@@ -14,7 +14,8 @@ export default function Footer() {
               <Link to="/" aria-label="Riddhi Machine Tool Technology home" className={styles.logoLink}>
                 <img src={`${import.meta.env.BASE_URL}logo-footer.webp`} alt="Riddhi Machine Tool Technology" width={440} height={117} loading="lazy" className={styles.logoImg} />
               </Link>
-              <p className={styles.tagline}>Engineering confidence in every cut. Solid carbide, PCD and brazed carbide cutting tools, made in Bengaluru.</p>
+              <p className={styles.tagline}>Engineering confidence in every cut.</p>
+              <p className={styles.about}>Solid Carbide Tools, PCD Tools and brazed carbide cutting tools, made in Bengaluru.</p>
               <div className={styles.brandRow}>
                 <span className={styles.makeInIndia}>
                   <img src={`${import.meta.env.BASE_URL}make-in-india.webp`} alt="Make in India" width={400} height={188} loading="lazy" />

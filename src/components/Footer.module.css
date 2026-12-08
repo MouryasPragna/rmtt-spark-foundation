@@ -9,7 +9,8 @@
 
 .logoLink { display: inline-block; }
 .logoImg { display: block; height: 52px; width: auto; }
-.tagline { margin: 18px 0 0; max-width: 360px; font-size: var(--text-sm); line-height: 1.7; color: var(--on-dark-muted); }
+.tagline { margin: 8px 0 0; max-width: 360px; font-size: var(--text-sm); line-height: 1.7; color: var(--on-dark-muted); }
+.about { margin: 14px 0 0; max-width: 360px; font-size: var(--text-sm); line-height: 1.7; color: var(--on-dark-muted); }
 .brandRow { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
 
 /* The Make in India mark is dark on transparent: shown on its own white tile so it stays legible. */
