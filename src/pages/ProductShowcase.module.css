@@ -565,3 +565,11 @@
   .vignetteSplit { display: none; }
   .bgMobileBackdrop { display: block; position: absolute; inset: 0; }
 }
+
+/* One plain-language sentence under a product slide's name. #main-content beats the global body-text rule. */
+.blurb { margin: 0; max-width: 420px; color: var(--text); line-height: 1.6; }
+:global(#main-content) .blurb { font-size: var(--text-lg); font-weight: 500; line-height: 1.6; color: var(--text); }
+@media (max-width: 768px) {
+  .blurb { max-width: 100%; }
+  :global(#main-content) .blurb { font-size: var(--text-md); }
+}

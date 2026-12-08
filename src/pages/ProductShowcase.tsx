@@ -24,7 +24,8 @@ interface Slide {
   focus?: string; // object-position keeping the tool in frame on the photo side
   ratio?: number; // photo width / height (default 16:9); lines the blurred copy up with the sharp crop
   titleAccent?: string; // trailing part of the title, shown in orange
-  toolName?: string; // product slides: the one line shown on the slide
+  toolName?: string; // product slides: the range name shown on the slide
+  blurb?: string; // product slides: one plain-language sentence under the name (wording from approved site copy)
   linkText?: string;
   backdrop?: string; // composed studio image: plain backdrop behind the text panel instead of the blurred photo
 }
@@ -60,6 +61,7 @@ const slides: Slide[] = [
       "Four RIDDHI solid carbide tools: a coated tapered ball-nose end mill, a step tool, a multi-flute end mill and a coated T-slot cutter",
     category: "Solid Carbide Tool",
     toolName: "Solid Carbide Tools",
+    blurb: "Solid carbide tools for milling, drilling and precision bores, shaped to suit your application.",
     title: "Step Drills & Solid Carbide Drills",
     subtitle:
       "High-polish flute geometry for single-pass multi-diameter drilling. Internal coolant options available for aluminium die casting and steel.",
@@ -79,6 +81,7 @@ const slides: Slide[] = [
       "Close-up of RIDDHI PCD tools: a PCD milling cutter, form tools and a boring tool with brazed PCD cutting edges",
     category: "PCD Tools",
     toolName: "PCD Tools",
+    blurb: "PCD tools for machining aluminium, including precision boring, reaming and milling.",
     title: "PCD Form Grooving Cutters",
     subtitle: "Purpose-designed PCD form geometry for accurate profiles and long machining cycles.",
     tag: "Two-wheeler · Aluminium die casting",
@@ -96,6 +99,7 @@ const slides: Slide[] = [
     imageAlt: "Close-up of RIDDHI brazed carbide-tipped tools, with carbide tips brazed onto heat-treated steel bodies",
     category: "Brazed Carbide Tools",
     toolName: "Brazed Carbide Tools",
+    blurb: "Carbide-tipped tools on steel bodies, including T-slot cutters, reamers and forms made to your drawing.",
     title: "Special Brazed Tools",
     subtitle:
       "Carbide-tipped tools on steel bodies — T-slot cutters, reamers and customer-specific forms engineered for your component.",
@@ -118,6 +122,7 @@ const slides: Slide[] = [
       "A RIDDHI PCD tool before and after re-tipping, with close-ups of the worn, chipped PCD tip and the new tip",
     category: "Tool Reconditioning",
     toolName: "Regrinding & Reconditioning",
+    blurb: "We regrind and recondition worn tools to restore the cutting edge and extend tool life.",
     title: "Regrinding & Reconditioning",
     subtitle:
       "Worn solid carbide, PCD and brazed tools reground and reconditioned to restore cutting geometry and extend tool life.",
@@ -280,7 +285,10 @@ export default function ProductShowcase(): JSX.Element {
             ) : (
               // Product slides show only the tool range's name (client request, 4 Dec 2026); the
               // range page behind the button carries the detail.
-              <h2 className={styles.title}>{slide.toolName ?? slide.category}</h2>
+              <>
+                <h2 className={styles.title}>{slide.toolName ?? slide.category}</h2>
+                {slide.blurb && <p className={styles.blurb}>{slide.blurb}</p>}
+              </>
             )}
             {slide.brand && (
               <div className={styles.tag}>
