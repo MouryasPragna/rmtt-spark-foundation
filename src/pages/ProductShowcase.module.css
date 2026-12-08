@@ -380,6 +380,7 @@
   border-radius: 999px;
   padding: 6px 14px;
   margin-bottom: 18px;
+  transform: translateY(-14px); /* sits a little higher, clear of the title */
 }
 
 .brandPill::before {
@@ -399,7 +400,9 @@
   text-transform: none;
   letter-spacing: 0;
   color: var(--white);
+  font-style: italic;
   line-height: 1.45;
+  margin-top: -18px; /* tucked up under the title */
   margin-bottom: 18px;
   max-width: 560px;
 }
@@ -431,6 +434,7 @@
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
+  font-style: italic;
   line-height: 1.45;
 }
 
