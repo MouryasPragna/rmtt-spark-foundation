@@ -96,13 +96,16 @@
   }
   .bgLayer {
     position: relative;
-    height: var(--hero-img-h, 240px);
+    inset: auto;
+    height: auto;
+    /* The frame takes the photo's own shape on phones, so the whole picture shows (no side crop). */
+    aspect-ratio: var(--hero-ar, 16 / 9);
   }
   .bgSlide { position: absolute; }
   .bgImg {
     object-position: center;
     padding: 0;
-    height: var(--hero-img-h, 240px);
+    height: 100%;
   }
   .contentWrap {
     position: relative;

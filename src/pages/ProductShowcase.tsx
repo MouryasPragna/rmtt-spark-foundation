@@ -8,7 +8,8 @@ import styles from "./ProductShowcase.module.css";
 interface Slide {
   id: string;
   image: string;
-  mobileImage?: string; // optional crop for narrow screens
+  mobileImage?: string; // optional smaller file for narrow screens
+  mobileRatio?: number; // width / height of the phone photo (default 16:9); the phone frame takes this shape so nothing is cropped
   imageSrcSet?: string; // optional widths of the same photo, so phones download a smaller file
   imageAlt: string;
   category: string;
@@ -97,6 +98,7 @@ const slides: Slide[] = [
     backdrop: "linear-gradient(180deg, #D4D6D8 0%, #ECEDEE 68%, #F6F6F6 100%)",
     image: `${import.meta.env.BASE_URL}images/hero/regrind-hero.webp`,
     mobileImage: `${import.meta.env.BASE_URL}images/hero/regrind-hero-mobile.webp`,
+    mobileRatio: 960 / 835,
     imageAlt:
       "A RIDDHI PCD tool before and after re-tipping, with close-ups of the worn, chipped PCD tip and the new tip",
     category: "Tool Reconditioning",
@@ -155,7 +157,7 @@ export default function ProductShowcase(): JSX.Element {
   return (
     <section
       className={`${styles.showcase} ${slide.brand ? styles.showcaseBrand : ""}`}
-      style={{ "--hero-img-h": slide.mobileImage ? "340px" : "240px" } as React.CSSProperties}
+      style={{ "--hero-ar": String(slide.mobileRatio ?? 16 / 9) } as React.CSSProperties}
       role="region"
       aria-roledescription="carousel"
       {...playback.interactionProps}
