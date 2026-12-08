@@ -38,7 +38,7 @@ const slides: Slide[] = [
     title: "Riddhi Machine Tool Technology",
     titleAccent: "Machine Tool Technology",
     subtitle: "Engineering confidence in every cut",
-    tag: "Solid Carbide · PCD · Brazed · Reconditioning",
+    tag: "Solid Carbide Tools · PCD Tools · Brazed Carbide Tools · Reconditioning",
     href: "/products",
     linkText: "Explore products",
   },
